@@ -1,0 +1,141 @@
+---
+import { Image } from "astro:assets";
+import { playlists, route } from "../data/playlists";
+import { posterOf } from "../data/posters";
+import { duration, playsHere, talkUrl } from "../data/talks";
+
+const first = route[0];
+---
+
+<section aria-labelledby="empieza">
+  <h2 id="empieza">Empieza por los meteoritos</h2>
+
+  <div class="columns">
+    <a class="first" href={`${talkUrl(first)}${playsHere(first) ? "#ver" : ""}`}>
+      <Image
+        src={posterOf(first)}
+        alt=""
+        widths={[480, 720, 960]}
+        sizes="(max-width: 860px) 100vw, 58vw"
+      />
+      <span class="play">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M6 3.5v17L20.5 12z"></path>
+        </svg>
+        Ver la charla, {duration([first])}
+      </span>
+      <span class="title">{first.title}</span>
+      <span class="facts">{first.speaker}</span>
+    </a>
+
+    <div>
+      <h3>O elige otra lista</h3>
+      <ul>
+        {playlists.slice(1).map((playlist) => (
+          <li>
+            <a href={talkUrl(playlist.talks[0])}>
+              <span>{playlist.name}</span>
+              <span>{playlist.talks.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--section) var(--edge);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 40px clamp(32px, 5vw, 88px);
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+
+  .first {
+    position: relative;
+    display: block;
+    align-self: start;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .play {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    padding: 16px 28px 16px 22px;
+    background: var(--strong);
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 150ms ease-out;
+  }
+
+  .first:hover .play {
+    background: #ff8a45;
+  }
+
+  path {
+    fill: currentColor;
+  }
+
+  .title {
+    display: block;
+    margin-top: 20px;
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .facts {
+    color: var(--ink-soft);
+  }
+
+  h3 {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  ul {
+    margin-top: 16px;
+    border-top: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    color: var(--strong-deep);
+    text-decoration: underline;
+  }
+
+  li span:last-child {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

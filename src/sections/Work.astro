@@ -1,0 +1,98 @@
+---
+import { route } from "../data/playlists";
+
+const work = [
+  {
+    name: "Charlas",
+    about:
+      "Especialistas del Perú y del extranjero cuentan en qué investigan. Todas quedan grabadas.",
+    url: "/charlas/",
+    link: `Ver las ${route.length} charlas`,
+  },
+  {
+    name: "Entrevistas",
+    about:
+      "En Generando Lazos conversamos con los grupos que investigan y divulgan ciencia en el Perú.",
+    url: "/charlas/#investigacion",
+    link: "Conocer a los grupos",
+  },
+  {
+    name: "Artículos",
+    about: "Textos de física, química, biología y matemática para leer sin prisa.",
+    url: "/articulos/",
+    link: "Leer los artículos",
+  },
+  {
+    name: "Jornadas",
+    about:
+      "En setiembre de 2026 organizamos la JOPICF con AEPIF en la Facultad de Ciencias de la UNI.",
+    url: "/jopicf/",
+    link: "Ver el programa",
+  },
+];
+---
+
+<section aria-labelledby="hacemos">
+  <h2 id="hacemos">Qué hacemos</h2>
+  <ul>
+    {work.map(({ name, about, url, link }) => (
+      <li>
+        <h3>{name}</h3>
+        <p>{about}</p>
+        <a href={url}>{link}</a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    padding: var(--section) var(--edge);
+  }
+
+  ul {
+    margin-top: clamp(32px, 5vw, 72px);
+    border-bottom: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2fr 3fr 13rem;
+    align-items: baseline;
+    gap: 8px 48px;
+    padding: 24px 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  p {
+    max-width: 46ch;
+  }
+
+  a {
+    justify-self: end;
+    padding-block: 10px;
+    font-weight: 600;
+  }
+
+  a:hover {
+    color: var(--strong-deep);
+  }
+
+  @media (max-width: 860px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    a {
+      justify-self: start;
+    }
+  }
+</style>

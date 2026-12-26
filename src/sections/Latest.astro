@@ -1,0 +1,78 @@
+---
+import { articleUrl, latestArticles } from "../data/articles";
+
+const articles = await latestArticles(3);
+---
+
+<section aria-labelledby="escrito">
+  <h2 id="escrito">Escrito por la red</h2>
+  <ul>
+    {articles.map((article) => (
+      <li>
+        <a href={articleUrl(article)}>
+          <span class="title">{article.data.title}</span>
+          <span class="facts">
+            {article.data.author}, {article.data.date.getUTCFullYear()}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a class="all" href="/articulos/">
+    Ver todos los artículos
+  </a>
+</section>
+
+<style>
+  section {
+    padding: var(--section) var(--edge);
+  }
+
+  ul {
+    margin-top: clamp(32px, 5vw, 64px);
+    border-bottom: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: baseline;
+    gap: 6px 48px;
+    padding: 24px 0;
+    border-top: 2px solid var(--ink);
+    text-decoration: none;
+  }
+
+  .title {
+    max-width: 30ch;
+    font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  li a:hover .title {
+    color: var(--strong-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .facts {
+    color: var(--ink-soft);
+  }
+
+  .all {
+    display: inline-block;
+    margin-top: 32px;
+    padding-block: 10px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    li a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

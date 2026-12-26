@@ -1,20 +1,31 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.webp";
+
+const pages = [
+  { name: "Charlas", url: "/charlas/" },
+  { name: "Artículos", url: "/articulos/" },
+  { name: "JOPICF", url: "/jopicf/" },
+  { name: "Nosotros", url: "/nosotros/" },
+];
 ---
 
 <nav aria-label="Principal">
   <a class="logo" href="/" aria-label="RIdeC, inicio">
     <Image src={logo} alt="" width={176} densities={[1, 2]} loading="eager" />
   </a>
-  <a href="/#charlas">Charlas</a>
-  <a class="wide" href="/#articulos">
-    Artículos
+  <ul>
+    {pages.map(({ name, url }) => (
+      <li>
+        <a href={url} aria-current={Astro.url.pathname.startsWith(url) ? "true" : undefined}>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a class="write" href="#contacto">
+    Escríbenos
   </a>
-  <a class="wide" href="/#jopicf">
-    JOPICF 2026
-  </a>
-  <a href="#contacto">Escríbenos</a>
 </nav>
 
 <style>
@@ -22,20 +33,29 @@ import logo from "../assets/logo.webp";
     position: relative;
     z-index: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: clamp(16px, 2.5vw, 40px);
+    gap: 0 clamp(16px, 2.5vw, 40px);
     padding: 20px var(--edge);
     font-size: var(--text-small);
     font-weight: 600;
   }
 
   a {
+    display: block;
     padding-block: 10px;
     text-decoration: none;
   }
 
   a:hover {
     text-decoration: underline;
+  }
+
+  a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--strong);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
   }
 
   .logo {
@@ -48,13 +68,25 @@ import logo from "../assets/logo.webp";
     height: auto;
   }
 
+  ul {
+    display: flex;
+    gap: clamp(16px, 2.5vw, 40px);
+    list-style: none;
+  }
+
+  .write {
+    margin-left: auto;
+  }
+
   @media (max-width: 720px) {
-    .logo {
-      margin-right: auto;
+    nav {
+      padding-block: 12px 8px;
     }
 
-    .wide {
-      display: none;
+    ul {
+      order: 1;
+      justify-content: space-between;
+      width: 100%;
     }
   }
 </style>
