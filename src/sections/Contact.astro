@@ -1,0 +1,75 @@
+---
+const channels = [
+  { name: "Instagram", url: "https://www.instagram.com/ridecperu/" },
+  { name: "Facebook", url: "https://www.facebook.com/RIDECPERUOFICIAL" },
+  {
+    name: "YouTube",
+    url: "https://www.youtube.com/channel/UCK3tRQHPUYkB6C_D35J-FtA",
+  },
+  {
+    name: "Spotify",
+    url: "https://open.spotify.com/show/5QTwQVlBz6FKKmBYBFxqB1",
+  },
+];
+---
+
+<footer id="contacto">
+  <h2>¿Investigas, estudias o tienes un grupo?</h2>
+  <p>Cuéntanos qué haces. La próxima charla puede ser contigo.</p>
+  <a class="mail" href="mailto:ridecperu@gmail.com">
+    ridecperu@gmail.com
+  </a>
+
+  <ul>
+    {channels.map(({ name, url }) => (
+      <li>
+        <a href={url}>{name}</a>
+      </li>
+    ))}
+  </ul>
+</footer>
+
+<style>
+  footer {
+    padding: var(--section) var(--edge) 40px;
+    background: var(--strong);
+  }
+
+  h2 {
+    max-width: 15ch;
+  }
+
+  p {
+    margin-top: 24px;
+    font-weight: 500;
+  }
+
+  .mail {
+    display: block;
+    margin-top: clamp(40px, 6vw, 96px);
+    font-size: clamp(1.9rem, 8.1vw, 8.6rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+
+  .mail:hover {
+    color: var(--sheet);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-top: clamp(40px, 6vw, 96px);
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding-block: 10px;
+    font-weight: 600;
+  }
+</style>

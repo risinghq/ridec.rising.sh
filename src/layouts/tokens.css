@@ -1,0 +1,72 @@
+:root {
+  --ground: #eef0f5;
+  --sheet: #fbfcfe;
+  /* The lightest orange that keeps 3:1 with the ground, for the headline. */
+  --strong: #f25500;
+  --strong-deep: #c23c00;
+  --ink: #16161f;
+  --ink-soft: #50515f;
+  --rule: #c9ccd8;
+
+  --edge: clamp(20px, 4vw, 64px);
+  --section: clamp(72px, 10vw, 152px);
+
+  --text-small: 1rem;
+  --text-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-title: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-heading: clamp(2.5rem, 1.6rem + 4vw, 5.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-cabin);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
