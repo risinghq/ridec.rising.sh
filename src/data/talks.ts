@@ -3,8 +3,12 @@ import recordings from "./talks.json";
 export type Talk = {
   /** The YouTube video ID. */
   id: string;
+  /** The address of its page. It stays the same when the title changes. */
+  slug: string;
   series: string;
   title: string;
+  /** Only when RIdeC published what the talk is about. */
+  about?: string;
   speaker?: string;
   /** Only when the recording or its description gives the year. */
   heldIn?: number;
@@ -59,11 +63,30 @@ export const series: Series[] = [
   },
 ];
 
-export function watchUrl(talk: Talk): string {
+/** RIdeC's channel does not let other sites play these. */
+const onlyOnYouTube = new Set(["crsbKX06hg8"]);
+
+export function playsHere(talk: Talk): boolean {
+  return !onlyOnYouTube.has(talk.id);
+}
+
+export function talkUrl(talk: Talk): string {
+  return `/charlas/${talk.slug}/`;
+}
+
+export function youtubeUrl(talk: Talk): string {
   return `https://www.youtube.com/watch?v=${talk.id}`;
 }
 
-export function totalHours(): number {
-  const seconds = talks.reduce((sum, talk) => sum + talk.seconds, 0);
-  return Math.floor(seconds / 3600);
+export function seriesOf(talk: Talk): Series {
+  return series.find((entry) => entry.id === talk.series)!;
+}
+
+export function year(talk: Talk): string {
+  return talk.heldIn ? String(talk.heldIn) : `publicada en ${talk.published.slice(0, 4)}`;
+}
+
+export function duration(someTalks: Talk[]): string {
+  const minutes = Math.round(someTalks.reduce((sum, talk) => sum + talk.seconds, 0) / 60);
+  return minutes < 100 ? `${minutes} min` : `${Math.round(minutes / 60)} horas`;
 }

@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Font } from "astro:assets";
 import favicon from "../assets/favicon.svg?url";
 import shareCard from "../assets/share-card.jpg";
@@ -7,9 +8,11 @@ import "./tokens.css";
 type Props = {
   title: string;
   description: string;
+  /** The picture people see when they share the page. */
+  image?: ImageMetadata;
 };
 
-const { title, description } = Astro.props;
+const { title, description, image = shareCard } = Astro.props;
 const address = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -26,7 +29,7 @@ const address = new URL(Astro.url.pathname, Astro.site);
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={address} />
     <meta property="og:url" content={address} />
-    <meta property="og:image" content={new URL(shareCard.src, Astro.site)} />
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

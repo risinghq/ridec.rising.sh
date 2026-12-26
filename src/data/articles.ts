@@ -20,11 +20,19 @@ export function writtenOn(article: Article): string {
   return longDate.format(article.data.date);
 }
 
+async function newestFirst(): Promise<Article[]> {
+  const articles = await getCollection("articles");
+  return articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export async function latestArticles(count: number): Promise<Article[]> {
+  const articles = await newestFirst();
+  return articles.slice(0, count);
+}
+
 /** Subjects with the most articles first, and each one's newest article first. */
 export async function articlesBySubject(): Promise<Subject[]> {
-  const articles = await getCollection("articles");
-  articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
+  const articles = await newestFirst();
   const subjects = Map.groupBy(articles, (article) => article.data.subject);
 
   return [...subjects]

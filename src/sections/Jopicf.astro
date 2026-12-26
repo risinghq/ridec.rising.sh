@@ -2,10 +2,10 @@
 import { days, recapUrl } from "../data/jopicf";
 ---
 
-<section id="jopicf" aria-labelledby="jopicf-titulo">
+<section>
   <div class="sheet">
     <header>
-      <h2 id="jopicf-titulo">JOPICF 2026</h2>
+      <h1>JOPICF 2026</h1>
       <p>
         Jornada de Proyectos de Ingeniería y Ciencias Físicas. La organizamos con AEPIF en la
         Facultad de Ciencias de la UNI, con charlas y una feria de pósteres.
@@ -14,10 +14,10 @@ import { days, recapUrl } from "../data/jopicf";
 
     {days.map((day) => (
       <div class="day">
-        <h3>
+        <h2>
           <time datetime={day.date}>{day.name}</time>
           <span>de setiembre</span>
-        </h3>
+        </h2>
         <ol>
           {day.sessions.map((session) => (
             <li>
@@ -40,7 +40,7 @@ import { days, recapUrl } from "../data/jopicf";
 
 <style>
   section {
-    padding: 0 var(--edge) var(--section);
+    padding: clamp(8px, 2vw, 32px) var(--edge) var(--section);
   }
 
   .sheet {
@@ -56,8 +56,9 @@ import { days, recapUrl } from "../data/jopicf";
     gap: 20px 48px;
   }
 
-  h2 {
+  h1 {
     font-size: clamp(3rem, 0.6rem + 9.2vw, 9rem);
+    font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 0.85;
   }
@@ -69,14 +70,14 @@ import { days, recapUrl } from "../data/jopicf";
     margin-top: clamp(40px, 5vw, 72px);
   }
 
-  h3 {
+  h2 {
     color: var(--strong);
     font-size: var(--text-title);
-    font-weight: 700;
+    letter-spacing: normal;
     line-height: 1.15;
   }
 
-  h3 span {
+  h2 span {
     display: block;
   }
 
