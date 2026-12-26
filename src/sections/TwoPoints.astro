@@ -1,0 +1,237 @@
+---
+import { CHART, diverge, DURATION } from "../lorenz/divergence";
+
+const gaps = [
+  { value: 0.1, label: "0,1" },
+  { value: 0.001, label: "0,001" },
+  { value: 0.00001, label: "0,00001" },
+];
+const initialGap = gaps[1].value;
+
+const { first, second, splitsAt } = diverge(initialGap);
+
+const formattedSplit = splitsAt.toLocaleString("es", {
+  maximumFractionDigits: 1,
+});
+---
+
+<section aria-labelledby="dos-puntos" data-two-points>
+  <div class="heading">
+    <h2 id="dos-puntos">Dos puntos salen casi del mismo lugar</h2>
+    <p>
+      Al inicio van juntos. Luego una diferencia mínima los separa. Es el sistema de Lorenz, el
+      dibujo de nuestro logo.
+    </p>
+  </div>
+
+  <div class="chart" style={`--split: ${splitsAt / DURATION}`}>
+    <svg
+      viewBox={`0 0 ${CHART.width} ${CHART.height}`}
+      preserveAspectRatio="none"
+      role="img"
+      aria-label="Las posiciones de los dos puntos en el tiempo. Las dos líneas coinciden y después se separan."
+    >
+      <path data-path="second" class="second" d={second}></path>
+      <path data-path="first" class="first" d={first}></path>
+    </svg>
+    <p class="split" aria-live="polite">
+      Se separan en el tiempo <output data-split>{formattedSplit}</output>
+    </p>
+  </div>
+
+  <fieldset>
+    <legend>Distancia entre los dos al salir</legend>
+    {gaps.map(({ value, label }) => (
+      <label>
+        <input type="radio" name="gap" value={value} checked={value === initialGap} />
+        <span>{label}</span>
+      </label>
+    ))}
+  </fieldset>
+</section>
+
+<script>
+  import { diverge, DURATION } from "../lorenz/divergence";
+
+  const section = document.querySelector<HTMLElement>("[data-two-points]");
+  const chart = section?.querySelector<HTMLElement>(".chart");
+  const drawing = chart?.querySelector("svg");
+  const split = section?.querySelector("[data-split]");
+
+  function show(gap: number): void {
+    const { first, second, splitsAt } = diverge(gap);
+
+    chart?.querySelector('[data-path="first"]')?.setAttribute("d", first);
+    chart?.querySelector('[data-path="second"]')?.setAttribute("d", second);
+    chart?.style.setProperty("--split", String(splitsAt / DURATION));
+
+    if (split) {
+      split.textContent = splitsAt.toLocaleString("es", {
+        maximumFractionDigits: 1,
+      });
+    }
+  }
+
+  function run(): void {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    drawing?.animate(
+      { clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] },
+      { duration: 3200, easing: "linear" },
+    );
+  }
+
+  section?.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+
+    show(Number(event.target.value));
+    run();
+  });
+</script>
+
+<style>
+  section {
+    padding-block: var(--section);
+    background: var(--strong);
+  }
+
+  .heading {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 24px 64px;
+    padding-inline: var(--edge);
+  }
+
+  .heading p {
+    max-width: 36ch;
+    font-weight: 500;
+  }
+
+  .chart {
+    position: relative;
+    margin-top: clamp(32px, 5vw, 72px);
+    padding-bottom: 40px;
+  }
+
+  .chart::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 32px;
+    left: calc(var(--split) * 100%);
+    border-left: 2px dashed var(--ink);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 32vw, 480px);
+  }
+
+  path {
+    fill: none;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .first {
+    stroke: var(--ink);
+    stroke-width: 3px;
+  }
+
+  .second {
+    stroke: var(--sheet);
+    stroke-width: 5px;
+  }
+
+  .split {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--split) * 100%);
+    padding-inline: var(--edge);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    /* Slides back by the share it moved, so it never leaves the page. */
+    transform: translateX(calc(var(--split) * -100%));
+  }
+
+  .split output {
+    font-variant-numeric: tabular-nums;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 40px 0 0;
+    padding: 0 var(--edge);
+    border: 0;
+  }
+
+  legend {
+    float: left;
+    margin-right: 16px;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    font: inherit;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label span {
+    display: block;
+    padding: 12px 20px;
+    border: 2px solid var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 150ms ease-out;
+  }
+
+  label:hover span {
+    background: #ff8a45;
+  }
+
+  input:checked + span {
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .heading {
+      grid-template-columns: 1fr;
+    }
+
+    legend {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    label {
+      flex: 1;
+      text-align: center;
+    }
+
+    label span {
+      padding-inline: 8px;
+    }
+  }
+</style>

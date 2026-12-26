@@ -1,0 +1,144 @@
+---
+import { days, recapUrl } from "../data/jopicf";
+---
+
+<section id="jopicf" aria-labelledby="jopicf-titulo">
+  <div class="sheet">
+    <header>
+      <h2 id="jopicf-titulo">JOPICF 2026</h2>
+      <p>
+        Jornada de Proyectos de Ingeniería y Ciencias Físicas. La organizamos con AEPIF en la
+        Facultad de Ciencias de la UNI, con charlas y una feria de pósteres.
+      </p>
+    </header>
+
+    {days.map((day) => (
+      <div class="day">
+        <h3>
+          <time datetime={day.date}>{day.name}</time>
+          <span>de setiembre</span>
+        </h3>
+        <ol>
+          {day.sessions.map((session) => (
+            <li>
+              <time datetime={`${day.date}T${session.starts}-05:00`}>{session.starts}</time>
+              <div>
+                <p class="title">{session.title}</p>
+                <p class="speaker">{session.speaker}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+
+    <a class="recap" href={recapUrl}>
+      Mira cómo fue en Instagram
+    </a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 0 var(--edge) var(--section);
+  }
+
+  .sheet {
+    padding: clamp(24px, 4.5vw, 72px);
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 20px 48px;
+  }
+
+  h2 {
+    font-size: clamp(3rem, 0.6rem + 9.2vw, 9rem);
+    letter-spacing: -0.045em;
+    line-height: 0.85;
+  }
+
+  .day {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) 4fr;
+    gap: 16px 48px;
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  h3 {
+    color: var(--strong);
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  h3 span {
+    display: block;
+  }
+
+  ol {
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 5.2ch 1fr;
+    gap: 32px;
+    padding: 20px 0;
+    border-top: 1px solid #4a4b5a;
+  }
+
+  li time {
+    font-size: var(--text-title);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .title {
+    max-width: 44ch;
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  .speaker {
+    margin-top: 6px;
+    color: #c3c5d2;
+  }
+
+  .recap {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 28px;
+    background: var(--strong);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+
+  .recap:hover {
+    background: #ff8a45;
+  }
+
+  .recap:focus-visible {
+    outline-color: var(--sheet);
+  }
+
+  @media (max-width: 860px) {
+    header,
+    .day {
+      grid-template-columns: 1fr;
+    }
+
+    li {
+      gap: 16px;
+    }
+  }
+</style>

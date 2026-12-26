@@ -1,0 +1,147 @@
+---
+import { talks } from "../data/talks";
+import Nav from "./Nav.astro";
+---
+
+<header class="hero">
+  <Nav />
+
+  <h1>
+    <span class="above">Cambia</span>
+    <span class="below">tu órbita</span>
+  </h1>
+
+  <canvas
+    data-attractor
+    role="img"
+    aria-label="El atractor de Lorenz, el dibujo del logo de RIdeC: una línea que gira alrededor de dos centros sin repetir su camino."
+  ></canvas>
+
+  <div class="intro">
+    <p>
+      Somos la Red Interuniversitaria de Ciencias. Estudiantes y profesionales que fomentan las
+      ciencias básicas en el Perú.
+    </p>
+    <a class="action" href="#charlas">
+      Ver las {talks.length} charlas
+    </a>
+  </div>
+</header>
+
+<script>
+  import { mountAttractor } from "../lorenz/attractor";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-attractor]");
+  const hero = canvas?.closest<HTMLElement>(".hero");
+  if (canvas && hero) mountAttractor(canvas, hero);
+</script>
+
+<style>
+  .hero {
+    /* The line where the two grounds meet, and where the two lobes join. */
+    --seam-share: 0.47;
+    --height: clamp(600px, 100svh, 1100px);
+    --seam: calc(var(--height) * var(--seam-share));
+    /* On a short screen the letters leave room for the logo and the intro. */
+    --letters: min(31vw, (var(--height) - 220px) * 0.62);
+
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: var(--height);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    background: linear-gradient(var(--ground) var(--seam), var(--strong) var(--seam));
+  }
+
+  h1 {
+    position: absolute;
+    inset: 0 var(--edge) auto;
+    height: var(--seam);
+    font-size: var(--letters);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.74;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  h1 span {
+    position: absolute;
+    left: -0.04em;
+  }
+
+  .above {
+    bottom: 0.07em;
+    color: var(--strong);
+  }
+
+  .below {
+    top: calc(100% + 0.12em);
+    color: var(--ground);
+    font-size: 0.94em;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero:active {
+    cursor: grabbing;
+  }
+
+  .intro {
+    position: relative;
+    z-index: 2;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+    padding: 0 var(--edge) 32px;
+    pointer-events: none;
+  }
+
+  .intro p {
+    max-width: 44ch;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .action {
+    flex: none;
+    padding: 16px 28px;
+    background: var(--ink);
+    color: var(--sheet);
+    font-weight: 600;
+    text-decoration: none;
+    pointer-events: auto;
+    transition: background-color 150ms ease-out;
+  }
+
+  .action:hover {
+    background: #34343f;
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      --seam-share: 0.44;
+      --letters: 30vw;
+    }
+
+    .intro {
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 24px;
+    }
+
+    .action {
+      text-align: center;
+    }
+  }
+</style>

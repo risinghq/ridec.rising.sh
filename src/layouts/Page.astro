@@ -1,0 +1,39 @@
+---
+import { Font } from "astro:assets";
+import favicon from "../assets/favicon.svg?url";
+import shareCard from "../assets/share-card.jpg";
+import "./tokens.css";
+
+type Props = {
+  title: string;
+  description: string;
+};
+
+const { title, description } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eef0f5" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <!-- A draft until RIdeC approves it. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={address} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={new URL(shareCard.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_PE" />
+    <Font cssVariable="--font-cabin" preload />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,99 @@
+---
+import { articlesBySubject, articleUrl } from "../data/articles";
+
+const subjects = await articlesBySubject();
+---
+
+<section id="articulos" aria-labelledby="articulos-titulo">
+  <h2 id="articulos-titulo">Escrito por la red</h2>
+
+  {subjects.map(({ name, articles }) => (
+    <div class="subject">
+      <h3>{name}</h3>
+      <ul>
+        {articles.map((article) => (
+          <li>
+            <a href={articleUrl(article)}>
+              <span class="title">{article.data.title}</span>
+              <span class="facts">
+                {article.data.author}, {article.data.date.getUTCFullYear()}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  section {
+    padding: 0 var(--edge) var(--section);
+  }
+
+  .subject {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) 3fr;
+    gap: 8px 48px;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+  }
+
+  h3 {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  h3::first-letter {
+    text-transform: uppercase;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  li a {
+    display: block;
+    padding: 16px 0;
+    text-decoration: none;
+  }
+
+  li:first-child a {
+    padding-top: 0;
+  }
+
+  .title {
+    display: block;
+    max-width: 48ch;
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  li a:hover .title {
+    color: var(--strong-deep);
+    text-decoration: underline;
+  }
+
+  .facts {
+    display: block;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 860px) {
+    .subject {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

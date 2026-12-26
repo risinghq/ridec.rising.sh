@@ -1,0 +1,608 @@
+[
+  {
+    "id": "crsbKX06hg8",
+    "series": "explorando",
+    "title": "¿Agujeros negros con pelo?",
+    "speaker": "David Coque",
+    "published": "2020-06-14",
+    "seconds": 3945
+  },
+  {
+    "id": "7GUYT2Pi9XY",
+    "series": "explorando",
+    "title": "Perturbaciones primordiales en teorías modificadas de gravedad teleparalela",
+    "speaker": "Manuel Gonzáles",
+    "published": "2020-06-21",
+    "seconds": 4178
+  },
+  {
+    "id": "gxU-ta7a8Kg",
+    "series": "explorando",
+    "title": "Teorías de campo efectivas y construcción de modelos en física de altas energías",
+    "speaker": "Martin Arteaga",
+    "published": "2020-07-14",
+    "seconds": 3497
+  },
+  {
+    "id": "XVKn6Z2FspM",
+    "series": "explorando",
+    "title": "Biotecnología y estrés salino en tomate",
+    "speaker": "Ramsés Salas Asencios",
+    "published": "2020-07-21",
+    "seconds": 4711
+  },
+  {
+    "id": "UugrAzbHVfM",
+    "series": "explorando",
+    "title": "Modos de pulsación en estrellas extrañas, en un espacio-tiempo de más dimensiones",
+    "speaker": "José Arbañil",
+    "heldIn": 2020,
+    "published": "2020-08-12",
+    "seconds": 2681
+  },
+  {
+    "id": "hT0sZ2Fryos",
+    "series": "explorando",
+    "title": "Correspondencias entre álgebra y geometría",
+    "speaker": "Richard Gonzales",
+    "heldIn": 2020,
+    "published": "2020-08-16",
+    "seconds": 4641
+  },
+  {
+    "id": "h5K5DSRaLz4",
+    "series": "explorando",
+    "title": "Introducción al estudio de las ondas sísmicas y su comportamiento a largo plazo",
+    "speaker": "Paulo Seminario",
+    "heldIn": 2020,
+    "published": "2020-08-31",
+    "seconds": 4614
+  },
+  {
+    "id": "dwnB0r2jODo",
+    "series": "explorando",
+    "title": "Geometría del espacio-tiempo: entre la realidad y la percepción",
+    "speaker": "Renato Tovar",
+    "heldIn": 2020,
+    "published": "2020-09-06",
+    "seconds": 3830
+  },
+  {
+    "id": "MvGFC8CMi24",
+    "series": "explorando",
+    "title": "Estrellas de neutrones: deformación por rotación",
+    "speaker": "Javier Arenas",
+    "published": "2020-09-12",
+    "seconds": 3032
+  },
+  {
+    "id": "8EPkieDDBRs",
+    "series": "explorando",
+    "title": "Tecnologías fotovoltaicas a sol real bajo el clima de Lima",
+    "speaker": "Luis Conde",
+    "heldIn": 2020,
+    "published": "2020-09-19",
+    "seconds": 3561
+  },
+  {
+    "id": "5U-VDTHA_Sw",
+    "series": "divulgacion",
+    "title": "Presentación del ciclo de entrevistas",
+    "published": "2020-09-28",
+    "seconds": 2143
+  },
+  {
+    "id": "-vsP77iuryg",
+    "series": "divulgacion",
+    "title": "Journal Club UNFV",
+    "published": "2020-10-05",
+    "seconds": 3214
+  },
+  {
+    "id": "JU2bj8Ew6c4",
+    "series": "divulgacion",
+    "title": "GEM UNI",
+    "published": "2020-10-13",
+    "seconds": 3122
+  },
+  {
+    "id": "7Mbca2S5dMY",
+    "series": "divulgacion",
+    "title": "Ciencia en tu comunidad",
+    "published": "2020-10-19",
+    "seconds": 2412
+  },
+  {
+    "id": "ZADsj38BPEQ",
+    "series": "divulgacion",
+    "title": "Agrupación Trujillana de Astronomía",
+    "published": "2020-10-26",
+    "seconds": 3520
+  },
+  {
+    "id": "h-MFINmEUsI",
+    "series": "divulgacion",
+    "title": "Grupo Estudiantil de Física Teórica UNI",
+    "published": "2020-11-02",
+    "seconds": 4316
+  },
+  {
+    "id": "6Pwzec4VyQ4",
+    "series": "divulgacion",
+    "title": "SPACE UNMSM",
+    "published": "2020-11-09",
+    "seconds": 4092
+  },
+  {
+    "id": "q2w9sHCY3sc",
+    "series": "explorando",
+    "title": "Detección de pisco adulterado con una nariz electrónica",
+    "speaker": "Jorge Trevejo Pinedo",
+    "published": "2020-11-29",
+    "seconds": 3368
+  },
+  {
+    "id": "QKsAed-NnPo",
+    "series": "explorando",
+    "title": "Una mirada a la teoría de cuerdas",
+    "speaker": "Gaston Giribet",
+    "published": "2020-11-29",
+    "seconds": 4654
+  },
+  {
+    "id": "pCsC0-7DNUs",
+    "series": "divulgacion",
+    "title": "Journal Club UNMSM",
+    "published": "2020-11-30",
+    "seconds": 3546
+  },
+  {
+    "id": "kFyPd4YgY7g",
+    "series": "explorando",
+    "title": "Formación de patrones y estructuras localizadas en sistemas no lineales",
+    "speaker": "Juan Marin",
+    "published": "2020-12-07",
+    "seconds": 4133
+  },
+  {
+    "id": "iY0PXBkVGFw",
+    "series": "divulgacion",
+    "title": "Los Caminos de Feynman",
+    "published": "2020-12-09",
+    "seconds": 4626
+  },
+  {
+    "id": "9n6_ctI-5dI",
+    "series": "stem",
+    "title": "La importancia de la biotecnología, día 1",
+    "speaker": "Eric Mialhe",
+    "published": "2020-12-10",
+    "seconds": 5622
+  },
+  {
+    "id": "E1anAPv5YOQ",
+    "series": "stem",
+    "title": "La importancia de la biotecnología, día 2: recursos hidrobiológicos",
+    "speaker": "Carlos Scotto Espinoza",
+    "published": "2020-12-10",
+    "seconds": 4929
+  },
+  {
+    "id": "ICMjFcV--YA",
+    "series": "stem",
+    "title": "La importancia de la biotecnología, día 3: cultivos transgénicos en Colombia",
+    "speaker": "María Andrea Uscátegui Clavijo",
+    "published": "2020-12-14",
+    "seconds": 3858
+  },
+  {
+    "id": "dXhSsv8Uq9Y",
+    "series": "stem",
+    "title": "La importancia de la biotecnología, día 4: vivir del campo a más de 3500 metros",
+    "speaker": "William Vivanco",
+    "published": "2020-12-14",
+    "seconds": 5782
+  },
+  {
+    "id": "n_ol2JjAoAY",
+    "series": "divulgacion",
+    "title": "BioUTEC",
+    "published": "2020-12-14",
+    "seconds": 2556
+  },
+  {
+    "id": "vBYldprxuy0",
+    "series": "explorando",
+    "title": "Guardando la luz en botella: células fotoelectroquímicas para producir hidrógeno",
+    "speaker": "Sebastian Bold",
+    "published": "2020-12-23",
+    "seconds": 2540
+  },
+  {
+    "id": "qVQOj5EK2mg",
+    "series": "cienciamante",
+    "title": "Desarrollo de una posible vacuna contra la covid-19 en el Perú",
+    "speaker": "Stefany Quiñones",
+    "heldIn": 2021,
+    "published": "2021-01-13",
+    "seconds": 3003
+  },
+  {
+    "id": "DspIy1DNJHM",
+    "series": "divulgacion",
+    "title": "Journal Club UNT",
+    "published": "2021-01-19",
+    "seconds": 2441
+  },
+  {
+    "id": "CI8BOSS8rUE",
+    "series": "divulgacion",
+    "title": "Científicos.pe",
+    "published": "2021-01-25",
+    "seconds": 4568
+  },
+  {
+    "id": "lz4AWLmzFA0",
+    "series": "entrevistas",
+    "title": "Vacunación en Chile y Perú: ¿son casos de éxito?",
+    "speaker": "Antonio Quispe y Margarita K. Lay",
+    "published": "2021-11-20",
+    "seconds": 6622
+  },
+  {
+    "id": "S46EQ2LSyds",
+    "series": "cienciamante",
+    "title": "¿Los peces de consumo transmiten endoparásitos? El caso de los peces amazónicos",
+    "speaker": "Jenny Virhuez",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 2832
+  },
+  {
+    "id": "i5fiHVTvTBM",
+    "series": "cienciamante",
+    "title": "Producir alimentos de primera necesidad en tiempos de la covid-19",
+    "speaker": "Patricia Saenz",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 2901
+  },
+  {
+    "id": "ooFoB21hbQ8",
+    "series": "cienciamante",
+    "title": "Uso de productos naturales en electroquímica",
+    "speaker": "Emily Huarote Garcia",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 3029
+  },
+  {
+    "id": "1EkGcb1thec",
+    "series": "cienciamante",
+    "title": "Consumo y digestibilidad del alimento en alpacas",
+    "speaker": "Ana Obregón",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 3127
+  },
+  {
+    "id": "RsgUZbJ8y24",
+    "series": "cienciamante",
+    "title": "Crianza de cuyes: ¿es posible reemplazar los antibióticos?",
+    "speaker": "Sandra Bezada",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 3569
+  },
+  {
+    "id": "jwCQwraWWEQ",
+    "series": "cienciamante",
+    "title": "Asteroides, meteoros y meteoritos: ¿por qué estudiarlos?",
+    "speaker": "Myriam Pajuelo",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 3582
+  },
+  {
+    "id": "URP_SpSCExM",
+    "series": "cienciamante",
+    "title": "El clima del pasado: ¿puede verse en las conchas de moluscos?",
+    "speaker": "Adelina Castillo",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 3987
+  },
+  {
+    "id": "Q7VLIosF8hE",
+    "series": "cienciamante",
+    "title": "La modelación para tomar decisiones en el manejo de los cultivos",
+    "speaker": "Rossana Porras",
+    "heldIn": 2021,
+    "published": "2022-01-22",
+    "seconds": 4267
+  },
+  {
+    "id": "HGZigCFeEIA",
+    "series": "posgrado",
+    "title": "Impulso de la investigación en el Perú, parte 1",
+    "published": "2022-05-19",
+    "seconds": 117
+  },
+  {
+    "id": "5MG9j_UgSME",
+    "series": "posgrado",
+    "title": "Impulso de la investigación en el Perú, parte 2",
+    "published": "2022-05-19",
+    "seconds": 146
+  },
+  {
+    "id": "PzahY0ofLoc",
+    "series": "posgrado",
+    "title": "Subvención de proyectos, parte 1",
+    "published": "2022-06-17",
+    "seconds": 348
+  },
+  {
+    "id": "m-Ec-GnWCKA",
+    "series": "posgrado",
+    "title": "Subvención de proyectos, parte 2",
+    "published": "2022-06-17",
+    "seconds": 507
+  },
+  {
+    "id": "NiN9tNUdV_U",
+    "series": "posgrado",
+    "title": "Subvención de proyectos, parte 3",
+    "published": "2022-06-17",
+    "seconds": 160
+  },
+  {
+    "id": "3xePTIkB5Bk",
+    "series": "posgrado",
+    "title": "Cómo escribir el personal statement",
+    "speaker": "Daniel Zegarra-Ruiz",
+    "published": "2022-07-06",
+    "seconds": 3814
+  },
+  {
+    "id": "9Eua7wyuL5A",
+    "series": "posgrado",
+    "title": "Cómo armar mi CV",
+    "speaker": "Rocio Espinoza",
+    "published": "2022-08-21",
+    "seconds": 3718
+  },
+  {
+    "id": "vOQM_Q0dbdI",
+    "series": "posgrado",
+    "title": "Subvenciones de las universidades para estudiantes y graduados",
+    "published": "2022-09-17",
+    "seconds": 408
+  },
+  {
+    "id": "uaJB-GMw3SE",
+    "series": "explorando",
+    "title": "Computación cuántica, de la ciencia a la tecnología",
+    "speaker": "Enrique Solano",
+    "heldIn": 2021,
+    "published": "2023-01-03",
+    "seconds": 4156
+  },
+  {
+    "id": "R4OH70iVZqc",
+    "series": "explorando",
+    "title": "Una estrategia hp-adaptativa automática orientada a objetivos",
+    "speaker": "Felipe Vinicio Caro",
+    "heldIn": 2021,
+    "published": "2023-01-05",
+    "seconds": 3462
+  },
+  {
+    "id": "A6MosJ88ODw",
+    "series": "explorando",
+    "title": "La «magia» de los metales nobles a nanoescala",
+    "speaker": "Yulán Hernandez",
+    "heldIn": 2021,
+    "published": "2023-01-06",
+    "seconds": 3603
+  },
+  {
+    "id": "uQB3M5NukQs",
+    "series": "explorando",
+    "title": "Perú, país megadiverso: una visión desde los mamíferos",
+    "speaker": "Dennisse Ruelas",
+    "heldIn": 2021,
+    "published": "2023-01-07",
+    "seconds": 5514
+  },
+  {
+    "id": "12QD27ZqTZo",
+    "series": "explorando",
+    "title": "El modelo estándar y el origen de la masa",
+    "heldIn": 2022,
+    "published": "2023-01-10",
+    "seconds": 4266,
+    "speaker": "Joel Jones Pérez"
+  },
+  {
+    "id": "qnoSsBrI8vQ",
+    "series": "explorando",
+    "title": "¿Cómo ser un(a) inventor(a)? Procedimientos y estrategias",
+    "heldIn": 2022,
+    "published": "2023-01-11",
+    "seconds": 6103,
+    "speaker": "Luz Castañeda"
+  },
+  {
+    "id": "tWJ_92CVjHc",
+    "series": "explorando",
+    "title": "Cuasiconvexidad del ínfimo de una familia de traslaciones de funciones cuasiconvexas",
+    "heldIn": 2022,
+    "published": "2023-01-12",
+    "seconds": 3771,
+    "speaker": "Yboon Victoria García"
+  },
+  {
+    "id": "Mikq1FUFPZg",
+    "series": "explorando",
+    "title": "Oportunidades de investigación en turberas tropicales",
+    "heldIn": 2022,
+    "published": "2023-01-13",
+    "seconds": 4940,
+    "speaker": "Yakov Quinteros Gómez"
+  },
+  {
+    "id": "tx1pO-A-4O0",
+    "series": "explorando",
+    "title": "Desigualdades en análisis real",
+    "speaker": "Aldo Bazán",
+    "published": "2023-12-17",
+    "seconds": 5146,
+    "heldIn": 2023
+  },
+  {
+    "id": "tncNkrwCGiY",
+    "series": "investigacion",
+    "title": "Proyecto Wanka: globos estratosféricos",
+    "published": "2025-06-01",
+    "seconds": 2231
+  },
+  {
+    "id": "BObWXhFlDds",
+    "series": "investigacion",
+    "title": "Grupo de Macroalgas Marinas del Perú",
+    "published": "2025-06-01",
+    "seconds": 2461
+  },
+  {
+    "id": "0kzZRTczXCc",
+    "series": "investigacion",
+    "title": "GICA PUCP: control ambiental y eficiencia energética",
+    "speaker": "Rosario Sun Kou",
+    "published": "2025-06-01",
+    "seconds": 3389
+  },
+  {
+    "id": "prH_b15IG2M",
+    "series": "investigacion",
+    "title": "Instrumentación Física y Aplicada, UNMSM",
+    "published": "2025-06-01",
+    "seconds": 3493
+  },
+  {
+    "id": "ch9yO61rMVg",
+    "series": "investigacion",
+    "title": "Computación Científica, UTEC",
+    "published": "2025-06-01",
+    "seconds": 3513
+  },
+  {
+    "id": "dT7VAy--mM4",
+    "series": "investigacion",
+    "title": "Altas Energías y Simulación Computacional, UNI",
+    "published": "2025-06-01",
+    "seconds": 3781
+  },
+  {
+    "id": "BpXA54vSxMw",
+    "series": "investigacion",
+    "title": "Ciencias Matemáticas para las Ciencias de la Vida, UNMSM",
+    "published": "2025-06-01",
+    "seconds": 3917
+  },
+  {
+    "id": "bTp754I-RvM",
+    "series": "investigacion",
+    "title": "Altas Energías, PUCP",
+    "published": "2025-06-01",
+    "seconds": 4714
+  },
+  {
+    "id": "c9V7qw7Djfo",
+    "series": "investigacion",
+    "title": "GIQCNMIT, UNI",
+    "published": "2025-06-01",
+    "seconds": 5488
+  },
+  {
+    "id": "nTwCq7L8dlg",
+    "series": "cienciamante",
+    "title": "Linux y su importancia en el internet que conocemos hoy",
+    "speaker": "Carolina Herrera",
+    "published": "2025-06-01",
+    "seconds": 3260
+  },
+  {
+    "id": "g6r2VL2zeVg",
+    "series": "cienciamante",
+    "title": "Microplásticos en sistemas acuáticos",
+    "speaker": "Mariella Siña",
+    "published": "2025-06-01",
+    "seconds": 3421
+  },
+  {
+    "id": "I0qmoGg6rH8",
+    "series": "cienciamante",
+    "title": "El rol de la biotecnología en la bioeconomía",
+    "speaker": "Gretty Villena",
+    "published": "2025-06-01",
+    "seconds": 3627
+  },
+  {
+    "id": "yVbmO-Z7r58",
+    "series": "cienciamante",
+    "title": "Supercapacitores para almacenar energía",
+    "speaker": "Angélica Baena",
+    "published": "2025-06-01",
+    "seconds": 3642
+  },
+  {
+    "id": "A0zAEMt1Hsc",
+    "series": "cienciamante",
+    "title": "El despertar de los ovocitos y el ovario artificial",
+    "speaker": "Daysi Dipaz",
+    "published": "2025-06-01",
+    "seconds": 3801
+  },
+  {
+    "id": "Uvj8xj_pn60",
+    "series": "cienciamante",
+    "title": "La radiactividad en nuestro entorno",
+    "speaker": "Patrizia Pereyra",
+    "published": "2025-06-01",
+    "seconds": 4409
+  },
+  {
+    "id": "kK9LZrZxQV8",
+    "series": "entrevistas",
+    "title": "«No siempre quise ser físico»",
+    "speaker": "Tomás Gálvez",
+    "published": "2025-11-14",
+    "seconds": 1655
+  },
+  {
+    "id": "Xkmx9tGWyzM",
+    "series": "entrevistas",
+    "title": "Mi vida de posgrado",
+    "speaker": "Tomás Gálvez",
+    "published": "2025-11-15",
+    "seconds": 382
+  },
+  {
+    "id": "gFlL8ntbKds",
+    "series": "entrevistas",
+    "title": "«No tenía problema de hablar con nadie»",
+    "speaker": "Tomás Gálvez",
+    "published": "2025-11-16",
+    "seconds": 1908
+  },
+  {
+    "id": "Kfd6J-qOkgU",
+    "series": "entrevistas",
+    "title": "11F: Día Internacional de la Mujer y la Niña en la Ciencia",
+    "speaker": "Priscila Portocarrero",
+    "heldIn": 2026,
+    "published": "2026-02-10",
+    "seconds": 2792
+  }
+]

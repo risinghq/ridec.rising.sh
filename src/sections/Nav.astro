@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.webp";
+---
+
+<nav aria-label="Principal">
+  <a class="logo" href="/" aria-label="RIdeC, inicio">
+    <Image src={logo} alt="" width={176} densities={[1, 2]} loading="eager" />
+  </a>
+  <a href="/#charlas">Charlas</a>
+  <a class="wide" href="/#articulos">
+    Artículos
+  </a>
+  <a class="wide" href="/#jopicf">
+    JOPICF 2026
+  </a>
+  <a href="#contacto">Escríbenos</a>
+</nav>
+
+<style>
+  nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 40px);
+    padding: 20px var(--edge);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  a {
+    padding-block: 10px;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .logo {
+    margin-right: clamp(8px, 2vw, 32px);
+  }
+
+  .logo img {
+    display: block;
+    width: clamp(112px, 12vw, 176px);
+    height: auto;
+  }
+
+  @media (max-width: 720px) {
+    .logo {
+      margin-right: auto;
+    }
+
+    .wide {
+      display: none;
+    }
+  }
+</style>
