@@ -1,6 +1,7 @@
 import { textsOf, type Found, type FoundTalk } from "./find";
 import { clock, momentUrl } from "./moment";
-import { rootsIn, type SpokenTalk } from "./words";
+import type { Marker } from "./phrase";
+import type { SpokenTalk } from "./words";
 
 const TALKS_AT_ONCE = 6;
 const MOMENTS_AT_ONCE = 3;
@@ -26,14 +27,14 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
   const talkTemplate = part(section, "talk") as HTMLTemplateElement;
   const momentTemplate = part(section, "moment") as HTMLTemplateElement;
 
-  let words = new Set<string>();
+  let mark: Marker;
   let waiting: FoundTalk[] = [];
   let round = 0;
 
   function moment(talk: SpokenTalk, passage: number, text: string): HTMLElement {
     const said = text.split(" ");
-    const isFound = (word: string) => rootsIn(word).some((root) => words.has(root));
-    const at = Math.max(said.findIndex(isFound), 0);
+    const marked = mark(said);
+    const at = Math.min(...marked);
 
     const start = talk.starts[passage];
     const end = talk.starts[passage + 1] ?? talk.seconds;
@@ -43,11 +44,11 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
     const from = Math.max(at - WORDS_BEFORE, 0);
     const quote = said.slice(from, at + WORDS_AFTER).flatMap((word, index) => {
       const space = index === 0 ? "" : " ";
-      if (!isFound(word)) return [space, word];
+      if (!marked.has(from + index)) return [space, word];
 
-      const mark = document.createElement("mark");
-      mark.textContent = word;
-      return [space, mark];
+      const answer = document.createElement("mark");
+      answer.textContent = word;
+      return [space, answer];
     });
 
     item.querySelector("a")!.href = momentUrl(talk, second);
@@ -105,7 +106,7 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
   return async (found) => {
     round += 1;
     const thisRound = round;
-    words = found.words;
+    mark = found.mark;
     waiting = found.talks;
 
     const items = await showMore();
