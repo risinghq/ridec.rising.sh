@@ -11,7 +11,8 @@ bun run dev
 ```
 
 - An archive of 76 talks, each linked to its recording: `src/data/talks.json`
-- What is said in 67 of them, from the YouTube subtitles: `src/transcripts`
+- What is said in them, from the YouTube subtitles or, for nine talks without
+  any, from Whisper large-v3: `src/transcripts`
 - The search that plays a talk at the second a word is said: `src/search`
 - Articles by members and articles that retell a talk, one Markdown file each:
   `src/articles`

@@ -1,15 +1,15 @@
+import { anyOf, phraseOf, type Marker } from "./phrase";
 import { rootsIn, SHARD_LETTERS, type SearchTable, type SpokenTalk, type WordShard } from "./words";
 
 export type FoundTalk = {
   talk: SpokenTalk;
-  /** The passages of the talk that hold every word. */
+  /** The passages of the talk that answer the question. */
   passages: number[];
 };
 
 export type Found = {
-  /** The roots that were found, to mark them in the text. */
-  words: Set<string>;
   talks: FoundTalk[];
+  mark: Marker;
   /** Every word of the question is too short or too common to look for. */
   tooPlain?: boolean;
 };
@@ -49,31 +49,63 @@ async function lookUp(root: string): Promise<{ words: string[]; passages: Set<nu
   return { words, passages: new Set(words.flatMap((word) => unpack(shard[word]))) };
 }
 
-/** The talks that hold every word of the question in one passage, most passages first. */
-export async function find(question: string, table: SearchTable): Promise<Found> {
-  const roots = rootsIn(question).filter(
-    (root) => root.length >= SHARD_LETTERS && !table.common.includes(root),
-  );
-  if (roots.length === 0) return { words: new Set(), talks: [], tooPlain: true };
-
-  const found = await Promise.all(roots.map(lookUp));
-  const [first, ...others] = found.map(({ passages }) => passages);
-  const together = [...first].filter((number) => others.every((passages) => passages.has(number)));
-
-  const talks: FoundTalk[] = [];
+/** Splits passages counted through all the talks into the passages of each talk. */
+function byTalk(numbers: number[], talks: SpokenTalk[]): FoundTalk[] {
   let before = 0;
 
-  for (const talk of table.talks) {
-    const after = before + talk.starts.length;
-    const passages = together
-      .filter((number) => number >= before && number < after)
-      .map((number) => number - before)
+  return talks.flatMap((talk) => {
+    const first = before;
+    const after = first + talk.starts.length;
+    before = after;
+
+    const passages = numbers
+      .filter((number) => number >= first && number < after)
+      .map((number) => number - first)
       .sort((a, b) => a - b);
 
-    if (passages.length > 0) talks.push({ talk, passages });
-    before = after;
+    return passages.length > 0 ? [{ talk, passages }] : [];
+  });
+}
+
+/** Keeps only the passages where there is something to mark. */
+async function keepMarked(talks: FoundTalk[], mark: Marker): Promise<FoundTalk[]> {
+  const kept = await Promise.all(
+    talks.map(async ({ talk, passages }) => {
+      const texts = await textsOf(talk);
+      const isMarked = (passage: number) => mark(texts[passage].split(" ")).size > 0;
+      return { talk, passages: passages.filter(isMarked) };
+    }),
+  );
+
+  return kept.filter(({ passages }) => passages.length > 0);
+}
+
+function mostFirst(talks: FoundTalk[]): FoundTalk[] {
+  return [...talks].sort((a, b) => b.passages.length - a.passages.length);
+}
+
+/**
+ * The passages that say the question word for word or, when there are none, the
+ * passages that hold all its words.
+ */
+export async function find(question: string, table: SearchTable): Promise<Found> {
+  const asked = rootsIn(question);
+  const telling = asked.filter(
+    (root) => root.length >= SHARD_LETTERS && !table.common.includes(root),
+  );
+  if (telling.length === 0) return { talks: [], mark: anyOf(new Set()), tooPlain: true };
+
+  const found = await Promise.all(telling.map(lookUp));
+  const [first, ...others] = found.map(({ passages }) => passages);
+  const together = [...first].filter((number) => others.every((passages) => passages.has(number)));
+  const talks = byTalk(together, table.talks);
+
+  if (asked.length > 1) {
+    const mark = phraseOf(question);
+    const exact = await keepMarked(talks, mark);
+    if (exact.length > 0) return { talks: mostFirst(exact), mark };
   }
 
-  talks.sort((a, b) => b.passages.length - a.passages.length);
-  return { words: new Set(found.flatMap(({ words }) => words)), talks };
+  const words = new Set(found.flatMap(({ words }) => words));
+  return { talks: mostFirst(talks), mark: anyOf(words) };
 }

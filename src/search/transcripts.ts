@@ -25,7 +25,7 @@ export function passagesOf(talk: Talk): Passage[] {
     });
 }
 
-/** The talks that YouTube has subtitles for, in the order of the orbit. */
+/** The talks that have a transcript, in the order of the orbit. */
 export const spokenTalks: Talk[] = route.filter((talk) => passagesOf(talk).length > 0);
 
 /** The passages that hold each root. They are counted through all the talks. */

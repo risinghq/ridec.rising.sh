@@ -5,7 +5,6 @@ import { searchTable, spokenTalks } from "../search/transcripts";
 
 const ideas = ["Perú", "neutrino", "alpaca", "beca", "agujero negro", "dinero", "agua"];
 const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
-const silent = route.length - spokenTalks.length;
 ---
 
 <div data-search>
@@ -82,8 +81,8 @@ const silent = route.length - spokenTalks.length;
     <ul class="talks" data-list></ul>
     <button class="more" type="button" data-more hidden></button>
     <p class="note">
-      La búsqueda usa los subtítulos de YouTube. Casi todos son automáticos, así que algunos nombres
-      salen mal escritos. {silent} de las {route.length} charlas todavía no tienen subtítulos.
+      La búsqueda usa los subtítulos de YouTube o una transcripción automática cuando la charla no
+      los tiene. Por eso algunos nombres salen mal escritos.
     </p>
   </section>
 </div>
