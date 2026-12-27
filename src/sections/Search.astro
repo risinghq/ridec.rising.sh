@@ -1,0 +1,380 @@
+---
+import { route } from "../data/playlists";
+import { ORBIT_BOX } from "../lorenz/orbit";
+import { searchTable, spokenTalks } from "../search/transcripts";
+
+const ideas = ["Perú", "neutrino", "alpaca", "beca", "agujero negro", "dinero", "agua"];
+const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
+const silent = route.length - spokenTalks.length;
+---
+
+<div data-search>
+  <script is:inline type="application/json" data-table set:html={table} />
+
+  <section class="ask">
+    <form role="search" action="/buscar/">
+      <h1>
+        <label for="palabra">¿Quién dijo</label>
+      </h1>
+      <span class="word">
+        <input
+          id="palabra"
+          name="q"
+          type="text"
+          value="miedo"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+        <span aria-hidden="true">?</span>
+      </span>
+    </form>
+
+    <div class="told">
+      <p class="answer" data-answer aria-live="polite">
+        Buscando en {spokenTalks.length} charlas.
+      </p>
+      <ul>
+        {ideas.map((idea) => (
+          <li>
+            <a href={`/buscar/?q=${encodeURIComponent(idea)}`} data-idea>
+              {idea}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="caption" data-caption></p>
+    </div>
+
+    <div class="orbit">
+      <img src="/orbita.svg" alt="" width="540" height="540" />
+      <svg viewBox={ORBIT_BOX} data-sparks data-stops={route.length} aria-hidden="true">
+        <g></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="results" aria-label="Lo que se dijo" data-results>
+    <template data-talk>
+      <li class="talk">
+        <div class="about">
+          <h2>
+            <a data-title></a>
+          </h2>
+          <p data-facts></p>
+        </div>
+        <div>
+          <ol data-moments></ol>
+          <button type="button" data-others></button>
+        </div>
+      </li>
+    </template>
+    <template data-moment>
+      <li>
+        <a class="moment">
+          <span class="time" data-time></span>
+          <span class="quote" data-quote></span>
+        </a>
+      </li>
+    </template>
+
+    <ul class="talks" data-list></ul>
+    <button class="more" type="button" data-more hidden></button>
+    <p class="note">
+      La búsqueda usa los subtítulos de YouTube. Casi todos son automáticos, así que algunos nombres
+      salen mal escritos. {silent} de las {route.length} charlas todavía no tienen subtítulos.
+    </p>
+  </section>
+</div>
+
+<script>
+  import { mountSearch } from "../search/search";
+
+  mountSearch(document.querySelector<HTMLElement>("[data-search]")!);
+</script>
+
+<style>
+  .ask {
+    display: grid;
+    grid-template-areas: "form orbit" "told orbit";
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 84vh));
+    grid-template-rows: 1fr 1fr;
+    gap: 28px clamp(24px, 3vw, 56px);
+    padding: clamp(24px, 3vw, 48px) var(--edge);
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
+  form {
+    grid-area: form;
+    align-self: end;
+    font-size: clamp(3rem, 1rem + 7.4vw, 8.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  h1 {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .word {
+    display: flex;
+    align-items: baseline;
+    color: var(--strong);
+  }
+
+  input {
+    flex: 0 1 auto;
+    min-width: 2ch;
+    max-width: calc(100% - 0.6em);
+    padding: 0 0 0.06em;
+    border: 0;
+    border-bottom: 0.05em solid currentColor;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    field-sizing: content;
+  }
+
+  input:focus-visible {
+    border-color: var(--sheet);
+    outline: none;
+  }
+
+  input::selection {
+    background: var(--strong);
+    color: var(--ink);
+  }
+
+  .told {
+    grid-area: told;
+  }
+
+  .answer {
+    min-height: 3em;
+    max-width: 38ch;
+    font-size: var(--text-title);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .ask ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: 12px;
+    list-style: none;
+  }
+
+  .ask li a {
+    display: block;
+    padding-block: 10px;
+    font-weight: 600;
+  }
+
+  .ask li a:hover {
+    color: #ff8a45;
+  }
+
+  .caption {
+    min-height: 3em;
+    max-width: 44ch;
+    margin-top: 12px;
+    color: #c3c5d2;
+    font-size: var(--text-small);
+  }
+
+  .ask :focus-visible {
+    outline-color: var(--sheet);
+  }
+
+  .orbit {
+    position: relative;
+    grid-area: orbit;
+    aspect-ratio: 1;
+  }
+
+  img,
+  svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  svg {
+    overflow: visible;
+  }
+
+  svg :global(a) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: light-up 320ms var(--wait) ease-out backwards;
+  }
+
+  svg :global(.target) {
+    r: 1;
+    fill: transparent;
+  }
+
+  svg :global(.glow) {
+    r: 0.95;
+    fill: var(--strong);
+    opacity: 0.28;
+  }
+
+  svg :global(.light) {
+    r: 0.36;
+    fill: #ffb48a;
+    transition: r 150ms ease-out;
+  }
+
+  svg :global(a:hover .light) {
+    r: 0.8;
+    fill: var(--sheet);
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0;
+      transform: scale(3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg :global(a) {
+      animation: none;
+    }
+  }
+
+  .results {
+    padding: clamp(40px, 5vw, 80px) var(--edge) var(--section);
+  }
+
+  .talks,
+  ol {
+    list-style: none;
+  }
+
+  .talk {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px clamp(32px, 5vw, 88px);
+    padding-block: 24px clamp(32px, 4vw, 56px);
+    border-top: 2px solid var(--ink);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    color: var(--strong-deep);
+    text-decoration: underline;
+  }
+
+  .about p {
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .moment {
+    display: grid;
+    grid-template-columns: 4.5em minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 10px;
+    text-decoration: none;
+  }
+
+  .time {
+    color: var(--strong-deep);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .moment:hover .quote {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .quote {
+    overflow-wrap: anywhere;
+  }
+
+  .quote::before {
+    content: "… ";
+  }
+
+  .quote::after {
+    content: "\a0…";
+  }
+
+  .quote :global(mark) {
+    padding-inline: 0.15em;
+    background: var(--strong);
+    color: var(--ink);
+  }
+
+  button {
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  .more {
+    padding: 16px 28px;
+    background: var(--ink);
+    color: var(--sheet);
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+
+  .more:hover {
+    background: #34343f;
+  }
+
+  .note {
+    max-width: 60ch;
+    margin-top: 40px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 860px) {
+    .ask {
+      grid-template-areas: "form" "orbit" "told";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      gap: 20px;
+    }
+
+    .talk {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

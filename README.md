@@ -11,7 +11,10 @@ bun run dev
 ```
 
 - An archive of 76 talks, each linked to its recording: `src/data/talks.json`
-- Articles written by members, one Markdown file each: `src/articles`
+- What is said in 67 of them, from the YouTube subtitles: `src/transcripts`
+- The search that plays a talk at the second a word is said: `src/search`
+- Articles by members and articles that retell a talk, one Markdown file each:
+  `src/articles`
 - The programme of JOPICF 2026: `src/data/jopicf.ts`
 - The attractor and its drawing: `src/lorenz`
 

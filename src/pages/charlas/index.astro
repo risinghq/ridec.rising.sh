@@ -4,6 +4,7 @@ import { playlists, route } from "../../data/playlists";
 import { posterOf } from "../../data/posters";
 import { duration, talkUrl, year } from "../../data/talks";
 import Page from "../../layouts/Page.astro";
+import Ask from "../../sections/Ask.astro";
 import Contact from "../../sections/Contact.astro";
 import Nav from "../../sections/Nav.astro";
 import Orbit from "../../sections/Orbit.astro";
@@ -35,6 +36,10 @@ import Orbit from "../../sections/Orbit.astro";
         </ul>
       </div>
       <Orbit />
+    </div>
+
+    <div class="ask">
+      <Ask />
     </div>
 
     {playlists.map((playlist) => (
@@ -183,6 +188,10 @@ import Orbit from "../../sections/Orbit.astro";
 
   .index span:last-child {
     font-variant-numeric: tabular-nums;
+  }
+
+  .ask {
+    margin-bottom: clamp(56px, 6vw, 96px);
   }
 
   section {
