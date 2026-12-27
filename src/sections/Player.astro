@@ -3,7 +3,11 @@ import { Image } from "astro:assets";
 import { posterOf } from "../data/posters";
 import { duration, playsHere, talkUrl, youtubeUrl, type Talk } from "../data/talks";
 
-type Props = { talk: Talk; next: Talk };
+type Props = {
+  talk: Talk;
+  /** Offered when the talk ends. */
+  next?: Talk;
+};
 
 const { talk, next } = Astro.props;
 const here = playsHere(talk);
@@ -34,13 +38,15 @@ const here = playsHere(talk);
     </span>
   </a>
 
-  <div class="next" data-next hidden>
-    <p>Sigue en la órbita</p>
-    <a href={`${talkUrl(next)}${playsHere(next) ? "#ver" : ""}`}>{next.title}</a>
-    <button type="button" data-again>
-      Ver otra vez
-    </button>
-  </div>
+  {next && (
+    <div class="next" data-next hidden>
+      <p>Sigue en la órbita</p>
+      <a href={`${talkUrl(next)}${playsHere(next) ? "#ver" : ""}`}>{next.title}</a>
+      <button type="button" data-again>
+        Ver otra vez
+      </button>
+    </div>
+  )}
 </div>
 
 <script>

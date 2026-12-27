@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { articleUrl, readingOf } from "../../data/articles";
 import { playlistOf, playlists, route } from "../../data/playlists";
 import { posterOf } from "../../data/posters";
 import {
@@ -32,6 +33,7 @@ const stop = route.indexOf(talk);
 const next = route[(stop + 1) % route.length];
 const nextPlaylist = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
 
+const article = await readingOf(talk);
 const facts = [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).join(", ");
 ---
 
@@ -51,9 +53,10 @@ const facts = [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).jo
         <h1>{talk.title}</h1>
         <p class="facts">{facts}</p>
         {talk.about && <p class="about">{talk.about}</p>}
-        <a class="youtube" href={youtubeUrl(talk)}>
-          Ver en YouTube
-        </a>
+        <p class="links">
+          {article && <a href={articleUrl(article)}>Leer el artículo</a>}
+          <a href={youtubeUrl(talk)}>Ver en YouTube</a>
+        </p>
       </div>
 
       <nav class="playlist" aria-labelledby="lista">
@@ -149,11 +152,16 @@ const facts = [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).jo
     text-wrap: pretty;
   }
 
-  .youtube {
-    display: inline-block;
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
     margin-top: 12px;
-    padding-block: 10px;
     font-weight: 600;
+  }
+
+  .links a {
+    padding-block: 10px;
   }
 
   .playlist {

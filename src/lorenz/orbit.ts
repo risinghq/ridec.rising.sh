@@ -29,6 +29,12 @@ export function stretch(first: number, last: number): string {
   return toPath(line.slice(first * STEPS_BETWEEN_STOPS, last * STEPS_BETWEEN_STOPS + 1));
 }
 
+/** Finds the point for a moment of a talk: a share of the way from its stop to the next. */
+export function momentsOn(stops: number): (stop: number, share: number) => Flat {
+  const line = orbit(stops);
+  return (stop, share) => line[Math.round((stop + share) * STEPS_BETWEEN_STOPS)];
+}
+
 export function stopAt(index: number): Flat {
   return orbit(index)[index * STEPS_BETWEEN_STOPS];
 }

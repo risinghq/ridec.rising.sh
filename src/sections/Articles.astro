@@ -5,11 +5,11 @@ const subjects = await articlesBySubject();
 ---
 
 <section>
-  <h1>Escrito por la red</h1>
+  <h2>Escrito por la red</h2>
 
   {subjects.map(({ name, articles }) => (
     <div class="subject">
-      <h2>{name}</h2>
+      <h3>{name}</h3>
       <ul>
         {articles.map((article) => (
           <li>
@@ -28,16 +28,7 @@ const subjects = await articlesBySubject();
 
 <style>
   section {
-    padding: clamp(32px, 5vw, 80px) var(--edge) var(--section);
-  }
-
-  h1 {
-    max-width: 11ch;
-    color: var(--strong);
-    font-size: clamp(3rem, 1.2rem + 6.4vw, 7.5rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+    padding: 0 var(--edge) var(--section);
   }
 
   .subject {
@@ -49,13 +40,13 @@ const subjects = await articlesBySubject();
     border-top: 2px solid var(--ink);
   }
 
-  h2 {
+  h3 {
     font-size: var(--text-title);
     letter-spacing: -0.015em;
     line-height: 1.2;
   }
 
-  h2::first-letter {
+  h3::first-letter {
     text-transform: uppercase;
   }
 
