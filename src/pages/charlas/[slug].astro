@@ -1,6 +1,6 @@
 ---
-import { posterOf } from "../../data/posters";
-import { factsOf, talks, type Talk } from "../../data/talks";
+import { aboutOf, talks, talkUrl, type Talk } from "../../data/talks";
+import { trail, videoOf } from "../../data/things";
 import Page from "../../layouts/Page.astro";
 import OrbitPlace from "../../sections/OrbitPlace.astro";
 import Transcript from "../../sections/Transcript.astro";
@@ -16,12 +16,12 @@ const { talk } = Astro.props;
 ---
 
 <Page
-  title={`${talk.title} | RIdeC`}
-  description={
-    talk.about ??
-    `${talk.title}. ${factsOf(talk)}. Una charla de la Red Interuniversitaria de Ciencias.`
-  }
-  image={posterOf(talk)}
+  title={talk.title}
+  description={aboutOf(talk)}
+  things={[
+    videoOf(talk),
+    trail({ name: "Charlas", path: "/charlas/" }, { name: talk.title, path: talkUrl(talk) }),
+  ]}
 >
   <Watch talk={talk} />
   <Transcript talk={talk} />

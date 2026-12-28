@@ -1,4 +1,5 @@
 ---
+import { organization, website } from "../data/things";
 import Page from "../layouts/Page.astro";
 import Ask from "../sections/Ask.astro";
 import Doors from "../sections/Doors.astro";
@@ -9,7 +10,7 @@ import Start from "../sections/Start.astro";
 ---
 
 <Page
-  title="RIdeC, Red Interuniversitaria de Ciencias"
+  things={[organization, website]}
   description="Estudiantes y profesionales que fomentan las ciencias básicas en el Perú. Mira nuestras charlas de física, química, biología y matemática."
 >
   <Hero slot="header" />

@@ -17,6 +17,13 @@ export function articleUrl(article: Article): string {
   return `/articulos/${article.id}/`;
 }
 
+export function summaryOf({ data }: Article): string {
+  return (
+    data.fromTalk?.summary ??
+    `${data.title}. Un artículo de ${data.subject} de ${data.author}, de la Red Interuniversitaria de Ciencias.`
+  );
+}
+
 export function writtenOn(article: Article): string {
   return longDate.format(article.data.date);
 }

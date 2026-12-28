@@ -23,6 +23,10 @@ bun run dev
   `src/articles`
 - The programme of JOPICF 2026: `src/data/jopicf.ts`
 - The attractor and its drawing: `src/lorenz`
+- What people and search engines see of a page before they open it: `src/cards`
+  draws the picture for a shared link, and `src/data/things.ts` describes the
+  page in the words of schema.org. While `isDraft` in `src/data/site.ts` is
+  true, search engines stay out.
 
 A page in `src/pages` only places sections in the frame of `src/layouts`. A
 section is one band of a page (`src/sections`), and `src/components` holds the
