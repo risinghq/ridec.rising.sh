@@ -1,0 +1,18 @@
+---
+import { personUrl, speakersIn } from "../data/people";
+import { seriesOf, year, type Talk } from "../data/talks";
+
+type Props = {
+  talk: Talk;
+  class?: string;
+};
+
+const { talk, class: placed, ...rest } = Astro.props;
+---
+
+<p class={placed} {...rest}>
+  {speakersIn(talk).map((person) => (
+    <Fragment><a href={personUrl(person)}>{person.name}</a>, </Fragment>
+  ))}
+  {seriesOf(talk).name}, {year(talk)}
+</p>

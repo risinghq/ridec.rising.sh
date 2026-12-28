@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Player from "../components/Player.astro";
 import Prose from "../components/Prose.astro";
 import { writtenOn, type Article } from "../data/articles";
+import { personNamed, personUrl } from "../data/people";
 import { talkById, talkUrl } from "../data/talks";
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
 const { article } = Astro.props;
 const { title, author, date, fromTalk } = article.data;
 const talk = fromTalk && talkById(fromTalk.talk);
+const writer = personNamed(author);
 const { Content } = await render(article);
 ---
 
@@ -21,7 +23,9 @@ const { Content } = await render(article);
     <div class="aside">
       {talk && <Player class="video" talk={talk} />}
       <p class="facts">
-        {talk ? <a href={talkUrl(talk)}>De la charla de {talk.speaker}</a> : author}
+        {talk && <a href={talkUrl(talk)}>De la charla de {talk.speaker}</a>}
+        {writer && <a href={personUrl(writer)}>{author}</a>}
+        {!talk && !writer && author}
         <time datetime={date.toISOString().slice(0, 10)}>{writtenOn(article)}</time>
       </p>
     </div>

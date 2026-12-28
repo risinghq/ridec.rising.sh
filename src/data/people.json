@@ -1,0 +1,320 @@
+[
+  {
+    "slug": "david-choque",
+    "name": "David Choque",
+    "field": "Agujeros negros y holografía",
+    "about": "Estudió Física en la Universidad Nacional de San Antonio Abad del Cusco e hizo el doctorado en la Universidad Técnica Federico Santa María, en Chile. Siguió con un posdoctorado en la Universidad Adolfo Ibáñez."
+  },
+  {
+    "slug": "manuel-gonzales",
+    "name": "Manuel Gonzáles",
+    "field": "Cosmología e inflación",
+    "about": "Estudió en la Universidad Nacional de Trujillo. Hizo la maestría y el doctorado en Física en la Pontificia Universidad Católica de Valparaíso, en Chile."
+  },
+  {
+    "slug": "martin-arteaga",
+    "name": "Martin Arteaga",
+    "field": "Física de partículas",
+    "about": "Estudió en la Universidad Nacional del Callao y siguió con la maestría y el doctorado en la Universidad de São Paulo. Antes de las partículas trabajó en cuerdas supersimétricas."
+  },
+  {
+    "slug": "ramses-salas-asencios",
+    "name": "Ramsés Salas Asencios",
+    "field": "Genes del tomate y estrés salino",
+    "about": "Estudió Biología y una maestría en Bioquímica en la Universidad Nacional Mayor de San Marcos. Enseña en la Universidad Nacional Federico Villarreal, donde tiene a su cargo el laboratorio de biotecnología."
+  },
+  {
+    "slug": "jose-arbanil",
+    "name": "José Arbañil",
+    "field": "Estrellas compactas",
+    "about": "Estudió en la Universidad Nacional del Callao. Hizo la maestría y el doctorado en la Universidad Federal del ABC y un posdoctorado en el Instituto Tecnológico de Aeronáutica, en Brasil. Investiga en la Universidad Privada del Norte y enseña en San Marcos."
+  },
+  {
+    "slug": "richard-gonzales",
+    "name": "Richard Gonzales",
+    "field": "Geometría algebraica",
+    "about": "Hizo la maestría y el doctorado en la Universidad de Western Ontario, en Canadá, y dio la charla desde la PUCP. Estudia las acciones de grupos y la teoría de intersección."
+  },
+  {
+    "slug": "paulo-seminario",
+    "name": "Paulo Seminario",
+    "field": "Ecuaciones de evolución y ondas",
+    "about": "Estudió en la Universidad Nacional del Callao e hizo la maestría y el doctorado en la Universidad de São Paulo, con una estancia en Sevilla. Siguió con un posdoctorado en la Universidad de Brasilia."
+  },
+  {
+    "slug": "renato-tovar",
+    "name": "Renato Tovar",
+    "field": "Relatividad y gravitación",
+    "about": "Estudió en la Universidad Rusa de la Amistad de los Pueblos. Enseña en la Universidad Nacional Mayor de San Marcos y en la Universidad Nacional de Ingeniería."
+  },
+  {
+    "slug": "javier-arenas",
+    "name": "Javier Arenas",
+    "field": "Estrellas de neutrones",
+    "about": "Cursa el doctorado en la Pontificia Universidad Católica de Valparaíso, en Chile. Estudia cómo la rotación deforma a los púlsares."
+  },
+  {
+    "slug": "luis-conde",
+    "name": "Luis Conde",
+    "field": "Energía solar",
+    "about": "Estudió Ingeniería Electrónica en la Universidad de Ciencias y Humanidades y una maestría en Física en la PUCP. Cursa un doctorado doble entre la PUCP y la Universidad de Jaén, en España."
+  },
+  {
+    "slug": "jorge-trevejo-pinedo",
+    "name": "Jorge Trevejo Pinedo",
+    "field": "Sensores de gases y narices electrónicas",
+    "about": "Estudió la carrera y la maestría en la PUCP, donde integra el grupo GICA. Enseña en la Universidad Peruana Cayetano Heredia."
+  },
+  {
+    "slug": "gaston-giribet",
+    "name": "Gaston Giribet",
+    "field": "Teoría de cuerdas",
+    "about": "Hizo el doctorado en la Universidad de Buenos Aires, donde investiga. Pasó por Nueva York, Bruselas y el Instituto de Estudios Avanzados de Princeton."
+  },
+  {
+    "slug": "juan-marin",
+    "name": "Juan Marin",
+    "field": "Patrones en sistemas no lineales",
+    "about": "Estudió en la Universidad Central de Venezuela e hizo el doctorado en la Pontificia Universidad Católica de Valparaíso. Siguió con un posdoctorado en la Universidad de Santiago de Chile."
+  },
+  {
+    "slug": "eric-mialhe",
+    "name": "Eric Mialhe",
+    "field": "Biotecnología en acuicultura",
+    "about": "Tiene un doctorado en entomología y biología molecular de la Universidad París 6 y otro de Montpellier. Trabajó en el IFREMER, creó la empresa Concepto Azul en Ecuador y trabaja en el Perú desde 2001."
+  },
+  {
+    "slug": "carlos-scotto-espinoza",
+    "name": "Carlos Scotto Espinoza",
+    "field": "Genética de peces ornamentales",
+    "about": "Estudió Biología y una maestría en Producción Animal en la Universidad Nacional Agraria La Molina. Enseña en la Universidad Nacional Federico Villarreal y trabaja con el pez cebra desde 2005."
+  },
+  {
+    "slug": "maria-andrea-uscategui-clavijo",
+    "name": "María Andrea Uscátegui Clavijo",
+    "field": "Cultivos transgénicos",
+    "about": "Estudió Microbiología Industrial y una maestría en la Universidad Técnica de Hamburgo. Dirige Agro-Bio en la región andina."
+  },
+  {
+    "slug": "william-vivanco",
+    "name": "William Vivanco",
+    "field": "Reproducción animal",
+    "about": "Estudió Zootecnia en la Universidad Nacional Agraria La Molina, donde también enseñó. Trabajó en Iquitos y en Ecuador, y pasó por la Universidad Politécnica Estatal de California en Pomona."
+  },
+  {
+    "slug": "sebastian-bold",
+    "name": "Sebastian Bold",
+    "field": "Hidrógeno a partir de luz",
+    "about": "Estudió Química y una maestría en la Universidad Friedrich Schiller de Jena, en Alemania, donde investiga. Antes hizo voluntariado en Ecuador y estudió en Medellín."
+  },
+  {
+    "slug": "stefany-quinones",
+    "name": "Stefany Quiñones",
+    "field": "Vacunas y tuberculosis",
+    "about": "Estudió Ciencias Biológicas en la Universidad Nacional Mayor de San Marcos y cursa una maestría en Bioquímica y Biología Molecular en la Universidad Peruana Cayetano Heredia. Trabaja en Farvet desde 2020."
+  },
+  {
+    "slug": "antonio-quispe",
+    "name": "Antonio Quispe",
+    "field": "Epidemiología",
+    "about": "Estudió Medicina en la Universidad Nacional Mayor de San Marcos e hizo el doctorado en la Universidad Johns Hopkins. Asesoró al Ministerio de Salud en 2020 y enseña en la Universidad Continental y en UTEC."
+  },
+  {
+    "slug": "margarita-lay",
+    "name": "Margarita K. Lay",
+    "field": "Virología",
+    "about": "Estudió Ciencias Biológicas en la Pontificia Universidad Católica de Chile, una maestría en la Universidad Washington en San Luis y un doctorado en Virología Molecular en el Baylor College of Medicine. Enseña en la Universidad de Antofagasta."
+  },
+  {
+    "slug": "jenny-virhuez",
+    "name": "Jenny Virhuez",
+    "field": "Parásitos en peces amazónicos",
+    "about": "Estudió Medicina Veterinaria y Zootecnia en la Universidad Peruana Cayetano Heredia, con el primer puesto de su promoción, y siguió allí la maestría en Sanidad Acuícola. Hizo la tesis con el Instituto de Investigaciones de la Amazonía Peruana."
+  },
+  {
+    "slug": "patricia-saenz",
+    "name": "Patricia Saenz",
+    "field": "Producción de alimentos",
+    "about": "Estudió Ingeniería Química en la Universidad Nacional de Ingeniería. Trabaja en ingeniería de producción en Alicorp."
+  },
+  {
+    "slug": "emily-huarote-garcia",
+    "name": "Emily Huarote Garcia",
+    "field": "Nanopartículas de plata y electroquímica",
+    "about": "Estudió Química en la Universidad Nacional Federico Villarreal y una maestría en la Universidad Nacional de Ingeniería. Prepara nanopartículas de plata con extractos de plantas."
+  },
+  {
+    "slug": "ana-obregon",
+    "name": "Ana Obregón",
+    "field": "Nutrición de alpacas",
+    "about": "Estudió Medicina Veterinaria en la Universidad Nacional Mayor de San Marcos y una maestría en la Universidad Nacional Agraria La Molina."
+  },
+  {
+    "slug": "sandra-bezada",
+    "name": "Sandra Bezada",
+    "field": "Probióticos para cuyes",
+    "about": "Estudió Medicina Veterinaria y una maestría en Farmacología en la Universidad Nacional Mayor de San Marcos."
+  },
+  {
+    "slug": "myriam-pajuelo",
+    "name": "Myriam Pajuelo",
+    "field": "Asteroides y meteoritos",
+    "about": "Estudió Física, hasta la maestría, en la PUCP e hizo el doctorado en Astronomía en el Observatorio de París. Integra la Unión Astronómica Internacional."
+  },
+  {
+    "slug": "adelina-castillo",
+    "name": "Adelina Castillo",
+    "field": "El clima en las conchas de moluscos",
+    "about": "Estudió Biología en la Universidad Nacional Federico Villarreal y una maestría en Ciencias del Mar en la Universidad Peruana Cayetano Heredia."
+  },
+  {
+    "slug": "rossana-porras",
+    "name": "Rossana Porras",
+    "field": "Modelos de cultivos",
+    "about": "Estudió Ingeniería Agrícola y una maestría en Recursos Hídricos en la Universidad Nacional Agraria La Molina, donde cursa el doctorado en Agricultura Sustentable. Trabaja allí y en el INIA."
+  },
+  {
+    "slug": "daniel-zegarra-ruiz",
+    "name": "Daniel Zegarra-Ruiz",
+    "field": "Inmunología",
+    "about": "Estudió Farmacia y Bioquímica en la Universidad Peruana Cayetano Heredia e hizo el doctorado en Yale. Investiga en el Memorial Sloan Kettering, en Nueva York, y tiene el canal Entre mi casa y el lab."
+  },
+  {
+    "slug": "rocio-espinoza",
+    "name": "Rocio Espinoza",
+    "field": "Química medicinal",
+    "about": "Estudió Química en la Universidad Nacional de Ingeniería e hizo la maestría y el doctorado en Unicamp, en Brasil. Busca tratamientos para la enfermedad de Chagas y divulga en Drug Discovery Perú."
+  },
+  {
+    "slug": "enrique-solano",
+    "name": "Enrique Solano",
+    "field": "Computación cuántica",
+    "about": "Estudió la maestría en Física en la PUCP e hizo el doctorado en la Universidad Federal de Río de Janeiro. Dirige Kipu Quantum, en Múnich, e investiga en la Universidad del País Vasco y en la Universidad de Shanghái."
+  },
+  {
+    "slug": "felipe-vinicio-caro",
+    "name": "Felipe Vinicio Caro",
+    "field": "Métodos numéricos",
+    "about": "Estudió Matemática en la Universidad de Guadalajara y una maestría en Oceanografía Física en el CICESE, en Ensenada. Cursa el doctorado en la Universidad del País Vasco."
+  },
+  {
+    "slug": "yulan-hernandez",
+    "name": "Yulán Hernandez",
+    "field": "Nanomateriales de metales nobles",
+    "about": "Estudió Química en la Universidad de Valladolid e hizo el doctorado en la Universidad de Zaragoza, en España. Enseña en la PUCP."
+  },
+  {
+    "slug": "dennisse-ruelas",
+    "name": "Dennisse Ruelas",
+    "field": "Mamíferos del Perú",
+    "about": "Estudió Biología en la Universidad Nacional de San Agustín, en Arequipa, y una maestría en Sistemática y Evolución en San Marcos. Enseña allí e investiga en el Museo de Historia Natural."
+  },
+  {
+    "slug": "joel-jones-perez",
+    "name": "Joel Jones Pérez",
+    "field": "Física de partículas",
+    "about": "Estudió Física, hasta la maestría, en la PUCP. Hizo otra maestría en Cambridge y el doctorado en la Universidad de Valencia."
+  },
+  {
+    "slug": "luz-castaneda",
+    "name": "Luz Castañeda",
+    "field": "Patentes e invención",
+    "about": "Estudió Ingeniería Química en la Universidad Tecnológica de Bratislava, además de Derecho. Tiene un doctorado en Química por San Marcos y otro en Ingeniería Ambiental por la Universidad Nacional Federico Villarreal. Es una de las mujeres con más patentes del Perú."
+  },
+  {
+    "slug": "yboon-victoria-garcia",
+    "name": "Yboon Victoria García",
+    "field": "Optimización y funciones cuasiconvexas"
+  },
+  {
+    "slug": "yakov-quinteros-gomez",
+    "name": "Yakov Quinteros Gómez",
+    "field": "Turberas tropicales",
+    "about": "Estudió Biología en la Universidad Nacional Mayor de San Marcos, donde también enseña, y una maestría en Desarrollo Ambiental en la PUCP. Terminó el doctorado en México en 2020."
+  },
+  {
+    "slug": "aldo-bazan",
+    "name": "Aldo Bazán",
+    "field": "Ecuaciones en derivadas parciales",
+    "about": "Estudió Matemática en la Universidad Nacional del Callao e hizo la maestría y el doctorado en la Universidad Federal de Río de Janeiro."
+  },
+  {
+    "slug": "rosario-sun-kou",
+    "name": "Rosario Sun Kou",
+    "field": "Materiales adsorbentes y sensores",
+    "about": "Estudió una maestría en Ingeniería Química en la Universidad Nacional de Ingeniería, hizo el doctorado en la Universidad Complutense de Madrid y un posdoctorado en Lovaina, en Bélgica. Enseña en la PUCP, donde integra el grupo GICA, y tiene dos patentes."
+  },
+  {
+    "slug": "carolina-herrera",
+    "name": "Carolina Herrera",
+    "field": "Linux y DevOps",
+    "about": "Estudió Ingeniería de Telecomunicaciones y Redes en la UPC. Trabaja en Globant, participó en la fundación de Agente BTC y lleva las comunicaciones de WIT Perú."
+  },
+  {
+    "slug": "mariella-sina",
+    "name": "Mariella Siña",
+    "field": "Microplásticos",
+    "about": "Estudió Ingeniería Química en la Universidad Nacional de San Agustín, en Arequipa, y una maestría en Química Ambiental en Umeå, Suecia. Investigaba en la Universidad Nacional de Taiwán."
+  },
+  {
+    "slug": "gretty-villena",
+    "name": "Gretty Villena",
+    "field": "Hongos y biotecnología",
+    "about": "Estudió Biología, la maestría y el doctorado en la Universidad Nacional Agraria La Molina, donde dirige el Laboratorio de Micología y Biotecnología. Recibió el premio L'Oréal-Concytec en 2012 e integra la Academia Nacional de Ciencias."
+  },
+  {
+    "slug": "angelica-baena",
+    "name": "Angélica Baena",
+    "field": "Supercapacitores",
+    "about": "Estudió Química en la Universidad del Quindío, en Colombia, e hizo el doctorado en la Universidad Nacional de Río Cuarto, en Argentina. Enseña en la Universidad Nacional de Ingeniería."
+  },
+  {
+    "slug": "daysi-dipaz",
+    "name": "Daysi Dipaz",
+    "field": "Ovario artificial",
+    "about": "Estudió Ciencias Biológicas en la Universidad Nacional de San Cristóbal de Huamanga y una maestría en la Universidad Estatal de Ceará, en Brasil. Cursa el doctorado en la Universidad Nacional Agraria La Molina."
+  },
+  {
+    "slug": "patrizia-pereyra",
+    "name": "Patrizia Pereyra",
+    "field": "Radiactividad ambiental y radón",
+    "about": "Hizo el doctorado en Física en la PUCP, donde enseña desde 1992 y fundó el grupo de huellas nucleares. Hizo una estancia en la Universidad Joseph Fourier, en Francia."
+  },
+  {
+    "slug": "tomas-galvez",
+    "name": "Tomás Gálvez",
+    "field": "El universo temprano",
+    "about": "Estudió Física en la Universidad Nacional de Ingeniería, una maestría en el Imperial College de Londres y el doctorado en la Universidad Simon Fraser, en Canadá. Investigó en Misisipi y en Toronto, y enseña en UTEC desde 2022."
+  },
+  {
+    "slug": "priscila-portocarrero",
+    "name": "Priscila Portocarrero",
+    "field": "Dinámica de fluidos",
+    "about": "Estudió en UTEC y cursa el doctorado en Ingeniería Mecánica en la Universidad de Alberta, en Canadá."
+  },
+  {
+    "slug": "alvaro-escudero",
+    "name": "Alvaro Escudero",
+    "field": "Artículos de física"
+  },
+  {
+    "slug": "luz-bello-noa",
+    "name": "Luz Bello Noa",
+    "field": "Artículos de biología"
+  },
+  {
+    "slug": "david-luzquinos",
+    "name": "David Luzquiños",
+    "field": "Artículos de física"
+  },
+  {
+    "slug": "brenda-gordillo",
+    "name": "Brenda Gordillo",
+    "field": "Artículos de biología"
+  },
+  {
+    "slug": "camila-suarez",
+    "name": "Camila Suarez",
+    "field": "Artículos de física"
+  }
+]

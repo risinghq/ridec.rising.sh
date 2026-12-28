@@ -1,26 +1,21 @@
 ---
-import { route } from "../data/playlists";
-import { speakersOf, talkUrl } from "../data/talks";
+import { personUrl, speakers } from "../data/people";
 
-const turns = route.flatMap((talk) => speakersOf(talk).map((name) => ({ name, talk })));
-const people = [...Map.groupBy(turns, ({ name }) => name)]
-  .map(([name, [first]]) => ({ name, talk: first.talk }))
-  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+const people = speakers.toSorted((a, b) => a.name.localeCompare(b.name, "es"));
 ---
 
 <section aria-labelledby="hablaron">
   <h2 id="hablaron">{people.length} personas nos contaron en qué trabajan</h2>
   <ul>
-    {people.map(({ name, talk }) => (
+    {people.map((person) => (
       <li>
-        <a href={talkUrl(talk)} title={talk.title}>
-          {name}
-        </a>
+        <a href={personUrl(person)}>{person.name}</a>
       </li>
     ))}
   </ul>
   <p>
-    También conversamos con grupos que <a href="/charlas/#investigacion">investigan</a> y que{" "}
+    Mira <a href="/personas/">quién investiga qué</a>. También conversamos con grupos que{" "}
+    <a href="/charlas/#investigacion">investigan</a> y que{" "}
     <a href="/charlas/#divulgacion">divulgan</a>.
   </p>
 </section>

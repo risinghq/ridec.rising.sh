@@ -1,6 +1,7 @@
 import { cardAddress } from "../cards/cards";
 import { articleUrl, summaryOf, type Article } from "./articles";
 import { chaptersOf } from "./chapters";
+import { personNamed, personUrl, speakersIn, type Person } from "./people";
 import { posterOf } from "./posters";
 import { channels, fullAddress, site } from "./site";
 import { aboutOf, talkUrl, type Talk } from "./talks";
@@ -61,8 +62,31 @@ function clipsOf(talk: Talk): Thing[] {
   }));
 }
 
+function personThing(person: Person): Thing {
+  const url = fullAddress(personUrl(person));
+
+  return {
+    "@type": "Person",
+    "@id": `${url}#persona`,
+    name: person.name,
+    url,
+    ...(person.about && { description: person.about }),
+    knowsAbout: person.field,
+  };
+}
+
+export function profileOf(person: Person): Thing {
+  return {
+    "@type": "ProfilePage",
+    url: fullAddress(personUrl(person)),
+    inLanguage: "es",
+    mainEntity: personThing(person),
+  };
+}
+
 export function videoOf(talk: Talk): Thing {
   const clips = clipsOf(talk);
+  const speakers = speakersIn(talk).map(personThing);
 
   return {
     "@type": "VideoObject",
@@ -75,13 +99,16 @@ export function videoOf(talk: Talk): Thing {
     url: fullAddress(talkUrl(talk)),
     inLanguage: "es",
     publisher,
+    ...(speakers.length > 0 && { contributor: speakers }),
     ...(clips.length > 0 && { hasPart: clips }),
   };
 }
 
 function authorOf({ data: { author } }: Article): Thing | typeof publisher {
   if (author === site.name) return publisher;
-  return { "@type": author.startsWith("Comisión") ? "Organization" : "Person", name: author };
+
+  const person = personNamed(author);
+  return person ? personThing(person) : { "@type": "Organization", name: author };
 }
 
 export function readingOf(article: Article): Thing {

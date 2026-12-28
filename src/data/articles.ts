@@ -28,7 +28,7 @@ export function writtenOn(article: Article): string {
   return longDate.format(article.data.date);
 }
 
-async function newestFirst(): Promise<Article[]> {
+export async function newestFirst(): Promise<Article[]> {
   const articles = await getCollection("articles");
   return articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }

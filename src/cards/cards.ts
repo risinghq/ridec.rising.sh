@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { articleUrl } from "../data/articles";
+import { people, personUrl, speakers, talksBy, type Person } from "../data/people";
 import { route } from "../data/playlists";
 import { site } from "../data/site";
 import { seriesOf, talkById, talks, talkUrl, year, type Talk } from "../data/talks";
@@ -33,6 +34,14 @@ const sections: [path: string, card: Card][] = [
       title: "Artículos de ciencia para leer con calma",
       by: site.fullName,
       kind: "Física, biología, matemática y química",
+    },
+  ],
+  [
+    "/personas/",
+    {
+      title: "Quién investiga qué",
+      by: `${speakers.length} personas que contaron su trabajo`,
+      kind: "De los agujeros negros a los cuyes",
     },
   ],
   [
@@ -70,12 +79,24 @@ function talkCard(talk: Talk): Card {
   };
 }
 
+function personCard(person: Person): Card {
+  const [talk] = talksBy(person);
+
+  return {
+    title: person.name,
+    by: person.field,
+    kind: talk ? "Mira su charla en RIdeC" : "Lee sus artículos en RIdeC",
+    talk,
+  };
+}
+
 /** The cards by the path of their page. The other pages share `share-card.jpg`. */
 export async function cardsByPage(): Promise<Map<string, Card>> {
   const articles = await getCollection("articles");
 
   return new Map([
     ...sections,
+    ...people.map((person): [string, Card] => [personUrl(person), personCard(person)]),
     ...talks.map((talk): [string, Card] => [talkUrl(talk), talkCard(talk)]),
     ...articles.map((article): [string, Card] => {
       const { title, author, subject, fromTalk } = article.data;

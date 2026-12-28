@@ -16,6 +16,7 @@
     "title": "Perturbaciones primordiales en teorías modificadas de gravedad teleparalela",
     "about": "La relatividad general no explica todo lo que vemos en el universo. Las teorías teleparalelas le agregan torsión al espacio-tiempo. La charla estudia, dentro de ellas, las pequeñas fluctuaciones del universo temprano.",
     "speaker": "Manuel Gonzáles",
+    "heldIn": 2020,
     "published": "2020-06-21",
     "seconds": 4178,
     "startsAt": 151
@@ -802,6 +803,7 @@
     "title": "Supercapacitores para almacenar energía",
     "about": "Los supercapacitores como dispositivos para almacenar energía.",
     "speaker": "Angélica Baena",
+    "heldIn": 2021,
     "published": "2025-06-01",
     "seconds": 3642,
     "startsAt": 241
@@ -813,6 +815,7 @@
     "title": "El despertar de los ovocitos y el ovario artificial",
     "about": "¿Se puede preservar la fertilidad con biotecnologías como el ovario artificial?",
     "speaker": "Daysi Dipaz",
+    "heldIn": 2021,
     "published": "2025-06-01",
     "seconds": 3801,
     "startsAt": 242
@@ -824,6 +827,7 @@
     "title": "La radiactividad en nuestro entorno",
     "about": "¿El ser humano puede manipular la radiactividad de su entorno?",
     "speaker": "Patrizia Pereyra",
+    "heldIn": 2021,
     "published": "2025-06-01",
     "seconds": 4409,
     "startsAt": 331
