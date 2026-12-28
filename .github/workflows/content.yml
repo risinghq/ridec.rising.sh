@@ -1,0 +1,36 @@
+name: content
+
+# Starts working when the repository variable EDITOR_URL holds the address of the editor.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content
+
+jobs:
+  sync:
+    if: vars.EDITOR_URL != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: bun install --frozen-lockfile
+      - run: bun run sync "$EDITOR_URL"
+        env:
+          EDITOR_URL: ${{ vars.EDITOR_URL }}
+      - run: bun run check
+      - run: bun run build
+      - run: bun run commit-content
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

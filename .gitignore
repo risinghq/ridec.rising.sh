@@ -1,4 +1,9 @@
 node_modules
 .astro
 .wrangler
+.cloudflare
+.emdash
+.dev.vars*
 dist
+apps/editor/seed
+apps/editor/emdash-env.d.ts
