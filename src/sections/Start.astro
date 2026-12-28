@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import PlayBadge from "../components/PlayBadge.astro";
 import { playlists, route } from "../data/playlists";
 import { posterOf } from "../data/posters";
 import { duration, playsHere, talkUrl } from "../data/talks";
@@ -18,12 +19,7 @@ const first = route[0];
         widths={[480, 720, 960]}
         sizes="(max-width: 860px) 100vw, 58vw"
       />
-      <span class="play">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <path d="M6 3.5v17L20.5 12z"></path>
-        </svg>
-        Ver la charla, {duration([first])}
-      </span>
+      <PlayBadge>Ver la charla, {duration([first])}</PlayBadge>
       <span class="title">{first.title}</span>
       <span class="facts">{first.speaker}</span>
     </a>
@@ -69,24 +65,8 @@ const first = route[0];
     height: auto;
   }
 
-  .play {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: fit-content;
-    padding: 16px 28px 16px 22px;
-    background: var(--strong);
-    font-weight: 700;
-    line-height: 1.2;
-    transition: background-color 150ms ease-out;
-  }
-
-  .first:hover .play {
-    background: #ff8a45;
-  }
-
-  path {
-    fill: currentColor;
+  .first:hover {
+    --badge: var(--strong-light);
   }
 
   .title {

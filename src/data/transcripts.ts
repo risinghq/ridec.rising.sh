@@ -1,4 +1,4 @@
-import type { Talk } from "./talks";
+import { startOf, type Talk } from "./talks";
 
 export type Passage = {
   second: number;
@@ -13,6 +13,7 @@ const files = import.meta.glob<string>("../transcripts/*.txt", {
   eager: true,
 });
 
+/** What is said from the start of the talk. The files hold the waiting too. */
 export function passagesOf(talk: Talk): Passage[] {
   const file = files[`../transcripts/${talk.id}.txt`] ?? "";
 
@@ -22,7 +23,8 @@ export function passagesOf(talk: Talk): Passage[] {
     .map((line) => {
       const [second, name, text] = line.split("\t");
       return { second: Number(second), name, text };
-    });
+    })
+    .filter(({ second }) => second >= startOf(talk));
 }
 
 /** The people who speak in a talk, from the one who says the most. */

@@ -1,0 +1,120 @@
+---
+import Player from "../components/Player.astro";
+import PlaylistNav from "../components/Playlist.astro";
+import { articlesAbout, articleUrl } from "../data/articles";
+import { playlistOf, route } from "../data/playlists";
+import { factsOf, youtubeUrl, type Talk } from "../data/talks";
+
+type Props = {
+  talk: Talk;
+};
+
+const { talk } = Astro.props;
+const next = route[(route.indexOf(talk) + 1) % route.length];
+const articles = await articlesAbout(talk);
+---
+
+<div class="watch">
+  <Player class="video" talk={talk} next={next} />
+
+  <div class="talk">
+    <h1>{talk.title}</h1>
+    <p class="facts">{factsOf(talk)}</p>
+    {talk.about && <p class="about">{talk.about}</p>}
+    <p class="links">
+      {articles.map((article) => (
+        <a href={articleUrl(article)}>Leer «{article.data.title}»</a>
+      ))}
+      <a href={youtubeUrl(talk)}>Ver en YouTube</a>
+    </p>
+  </div>
+
+  <PlaylistNav class="list" playlist={playlistOf(talk)} current={talk} />
+</div>
+
+<script>
+  import { markWatched } from "../player/progress";
+
+  markWatched();
+  document.addEventListener("ridec:watched", markWatched);
+</script>
+
+<style>
+  .watch {
+    --focus: var(--sheet);
+
+    display: grid;
+    grid-template-areas: "video list" "talk list";
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 440px);
+    grid-template-rows: auto 1fr;
+    gap: 0 clamp(24px, 3vw, 48px);
+    padding: clamp(20px, 3vw, 48px) var(--edge) clamp(40px, 5vw, 80px);
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
+  .video {
+    grid-area: video;
+  }
+
+  .list {
+    grid-area: list;
+  }
+
+  .talk {
+    grid-area: talk;
+    padding-top: clamp(20px, 2.4vw, 36px);
+  }
+
+  h1 {
+    max-width: 24ch;
+    font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .facts {
+    margin-top: 16px;
+    color: var(--sheet-soft);
+    font-weight: 500;
+  }
+
+  .about {
+    max-width: 58ch;
+    margin-top: 16px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+
+  .links a {
+    padding-block: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .watch {
+      grid-template-areas: "video" "talk" "list";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      padding-top: 0;
+    }
+
+    /* From one edge of the screen to the other. */
+    .video {
+      margin-inline: calc(var(--edge) * -1);
+    }
+
+    .list {
+      margin-top: 32px;
+    }
+  }
+</style>

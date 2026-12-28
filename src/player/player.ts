@@ -1,3 +1,4 @@
+import type { Break } from "../data/talks";
 import { mountDock } from "./dock";
 import { resumeAt, saveProgress } from "./progress";
 import { ENDED, loadYouTube, PAUSED, PLAYING, type YouTubePlayer } from "./youtube";
@@ -10,8 +11,10 @@ const ASKS_TO_PLAY = /^#ver(?:-(\d+))?$/;
 
 /** Turns the poster, a link to YouTube, into a player on the page. */
 export function mountPlayer(element: HTMLElement): void {
-  const { player: id = "", seconds, heading = "" } = element.dataset;
+  const { player: id = "", seconds, start, breaks = "[]", heading = "" } = element.dataset;
   const length = Number(seconds);
+  const talkStart = Number(start);
+  const silences: Break[] = JSON.parse(breaks);
 
   const stage = element.querySelector<HTMLElement>("[data-stage]")!;
   const poster = element.querySelector<HTMLAnchorElement>("[data-play]")!;
@@ -38,6 +41,17 @@ export function mountPlayer(element: HTMLElement): void {
     document.dispatchEvent(new CustomEvent("ridec:second", { detail }));
   }
 
+  function skipSilence(): void {
+    const second = video?.getCurrentTime() ?? 0;
+    const silence = silences.find(({ from, to }) => second >= from && second < to);
+    if (silence) video?.seekTo(silence.to, true);
+  }
+
+  function followSecond(): void {
+    skipSilence();
+    tellSecond();
+  }
+
   function followState(state: number): void {
     window.clearInterval(saving);
     window.clearInterval(telling);
@@ -45,9 +59,9 @@ export function mountPlayer(element: HTMLElement): void {
     if (state === PLAYING) {
       if (nextCard) nextCard.hidden = true;
       dock(true);
-      tellSecond();
+      followSecond();
       saving = window.setInterval(save, SAVE_EVERY_MS);
-      telling = window.setInterval(tellSecond, TELL_EVERY_MS);
+      telling = window.setInterval(followSecond, TELL_EVERY_MS);
     }
     if (state === PAUSED || state === ENDED) save();
     if (state === ENDED) {
@@ -93,6 +107,10 @@ export function mountPlayer(element: HTMLElement): void {
     }
   }
 
+  function whereToStart(): number {
+    return Math.max(resumeAt(id, length), talkStart);
+  }
+
   function play(second?: number): void {
     if (video) {
       if (second !== undefined) video.seekTo(second, true);
@@ -100,7 +118,7 @@ export function mountPlayer(element: HTMLElement): void {
     } else if (element.dataset.loading) {
       askedMeanwhile = second;
     } else {
-      void load(second ?? resumeAt(id, length));
+      void load(second ?? whereToStart());
     }
   }
 
@@ -113,8 +131,9 @@ export function mountPlayer(element: HTMLElement): void {
   }
 
   function offerToResume(): void {
-    const minute = Math.floor(resumeAt(id, length) / 60);
-    if (minute > 0) label.textContent = `Seguir en el minuto ${minute}`;
+    const second = whereToStart();
+    const minute = Math.floor(second / 60);
+    if (second > talkStart && minute > 0) label.textContent = `Seguir en el minuto ${minute}`;
   }
 
   poster.addEventListener("click", (event) => {
@@ -123,7 +142,7 @@ export function mountPlayer(element: HTMLElement): void {
     play();
   });
 
-  element.querySelector("[data-again]")?.addEventListener("click", () => play(0));
+  element.querySelector("[data-again]")?.addEventListener("click", () => play(talkStart));
 
   // Handled here and not by the hash, so the same moment can be played twice.
   document.addEventListener("click", (event) => {

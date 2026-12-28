@@ -4,7 +4,8 @@
 56		Un minuto más y listo.
 61	David Choque	Super.
 77		Voy a poner en silencio mi celular. Mm-hmm. Sí, podría en cualquier momento sonar ahí. Claro. Súper, creo que lo tengo listo.
-124	David Choque	Creo que ya ok, entonces comenzamos. Muy buenas tardes con todos. Este. Les doy una bienvenida a todos por estar presentes en esta charla. Les presento al ponente Javier Arenas. Él es candidato a doctor en la Pontificia Universidad Católica de Valparaíso, Chile, cuyo tema de investigación está centrado en la ruptura de la corteza de las estrellas neuronales. Por la rotación.
+124	David Choque	Creo que ya
+128	David Choque	Ok, entonces comenzamos. Muy buenas tardes con todos. Este. Les doy una bienvenida a todos por estar presentes en esta charla. Les presento al ponente Javier Arenas. Él es candidato a doctor en la Pontificia Universidad Católica de Valparaíso, Chile, cuyo tema de investigación está centrado en la ruptura de la corteza de las estrellas neuronales. Por la rotación.
 156	David Choque	Entonces, sin más que agregar, le doy el pase aquí al candidato doctor Javier Arenas.
 166	Javier Arenas	Gracias, Dai. Bueno, ya me presentaron, así que voy a comenzar.
 173	Javier Arenas	Yo trabajo en estrellas de neutrones, principalmente en la deformación rotacional de pulsares, pero voy a dar una introducción un poco a lo que es la física y cómo aparecieron la idea de estrellas de neutrones y cómo se observar se observaron los pulsars.

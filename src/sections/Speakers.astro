@@ -27,6 +27,8 @@ const people = [...Map.groupBy(turns, ({ name }) => name)]
 
 <style>
   section {
+    --focus: var(--sheet);
+
     padding: var(--section) var(--edge);
     background: var(--ink);
     color: var(--sheet);
@@ -48,7 +50,7 @@ const people = [...Map.groupBy(turns, ({ name }) => name)]
   }
 
   li:nth-child(3n + 2) {
-    color: #ff8a45;
+    color: var(--strong-light);
   }
 
   li a {
@@ -63,12 +65,8 @@ const people = [...Map.groupBy(turns, ({ name }) => name)]
     text-decoration-thickness: 0.08em;
   }
 
-  a:focus-visible {
-    outline-color: var(--sheet);
-  }
-
   p {
     margin-top: 32px;
-    color: #c3c5d2;
+    color: var(--sheet-soft);
   }
 </style>

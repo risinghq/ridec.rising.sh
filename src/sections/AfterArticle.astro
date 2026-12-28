@@ -1,7 +1,7 @@
 ---
+import TalkCards from "../components/TalkCards.astro";
 import { articleAfter, articleUrl, type Article } from "../data/articles";
 import { talkById } from "../data/talks";
-import TalkCards from "./TalkCards.astro";
 
 type Props = {
   article: Article;
@@ -15,7 +15,7 @@ const next = await articleAfter(article);
 {related.length > 0 && (
   <section aria-labelledby="ver-tambien">
     <h2 id="ver-tambien">Para seguir en video</h2>
-    <TalkCards talks={related} />
+    <TalkCards class="cards" talks={related} />
   </section>
 )}
 
@@ -39,11 +39,13 @@ const next = await articleAfter(article);
   }
 
   /* Two cards keep the width of the text above them. */
-  section :global(ul) {
+  .cards {
     max-width: var(--reading);
   }
 
   .next {
+    --focus: var(--sheet);
+
     display: block;
     padding: clamp(32px, 4vw, 64px) var(--edge);
     background: var(--ink);
@@ -53,7 +55,7 @@ const next = await articleAfter(article);
 
   .next span {
     display: block;
-    color: #c3c5d2;
+    color: var(--sheet-soft);
     font-weight: 500;
   }
 
@@ -74,7 +76,6 @@ const next = await articleAfter(article);
   }
 
   .next:focus-visible {
-    outline-color: var(--sheet);
     outline-offset: -8px;
   }
 

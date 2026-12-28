@@ -1,0 +1,103 @@
+---
+import Button from "../components/Button.astro";
+import Orbit from "../components/Orbit.astro";
+import { playlists, route } from "../data/playlists";
+import { duration } from "../data/talks";
+---
+
+<div class="chooser" data-chooser>
+  <div>
+    <h1>{route.length} charlas en una sola órbita</h1>
+    <p data-caption>
+      Son {duration(route)} en {playlists.length} listas. Cada punto es una charla.
+    </p>
+    <Button class="resume" href="/charlas/" data-resume hidden />
+
+    <ul>
+      {playlists.map((playlist) => (
+        <li>
+          <a href={`#${playlist.id}`} data-lights={playlist.id}>
+            <span>{playlist.name}</span>
+            <span class="count">{playlist.talks.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <Orbit />
+</div>
+
+<script>
+  import { mountChooser } from "../lorenz/chooser";
+
+  const chooser = document.querySelector<HTMLElement>("[data-chooser]");
+  if (chooser) mountChooser(chooser);
+</script>
+
+<style>
+  .chooser {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px clamp(32px, 5vw, 88px);
+    padding: clamp(24px, 3vw, 48px) var(--edge) var(--section);
+  }
+
+  h1 {
+    max-width: 11ch;
+    color: var(--strong);
+    font-size: clamp(2.75rem, 1.2rem + 5vw, 6.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  p {
+    min-height: 3em;
+    max-width: 40ch;
+    margin-top: 24px;
+    font-weight: 500;
+  }
+
+  .resume {
+    margin-top: 8px;
+  }
+
+  ul {
+    margin-top: 24px;
+    border-top: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+
+  /* Wider than the rules, so it also covers the one above it. */
+  .lit {
+    border-color: transparent;
+    background: var(--strong);
+    box-shadow:
+      -10px 0 var(--strong),
+      10px 0 var(--strong),
+      -10px -2px var(--strong),
+      10px -2px var(--strong);
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 860px) {
+    .chooser {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

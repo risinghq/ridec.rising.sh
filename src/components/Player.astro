@@ -1,24 +1,29 @@
 ---
 import { Image } from "astro:assets";
 import { posterOf } from "../data/posters";
-import { duration, playsHere, talkUrl, youtubeUrl, type Talk } from "../data/talks";
+import { duration, playsHere, startOf, talkUrl, youtubeUrl, type Talk } from "../data/talks";
+import PlayBadge from "./PlayBadge.astro";
 
 type Props = {
   talk: Talk;
   /** Offered when the talk ends. */
   next?: Talk;
+  class?: string;
 };
 
-const { talk, next } = Astro.props;
+const { talk, next, class: placed, ...rest } = Astro.props;
 const here = playsHere(talk);
 ---
 
 <div
-  class="player"
+  class:list={["player", placed]}
   id="ver"
   data-player={here ? talk.id : undefined}
   data-seconds={talk.seconds}
+  data-start={startOf(talk)}
+  data-breaks={JSON.stringify(talk.breaks ?? [])}
   data-heading={talk.title}
+  {...rest}
 >
   <div class="stage" data-stage>
     <a class="poster" href={youtubeUrl(talk)} data-play>
@@ -30,13 +35,10 @@ const here = playsHere(talk);
         loading="eager"
         fetchpriority="high"
       />
-      <span class="play">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <path d="M6 3.5v17L20.5 12z"></path>
-        </svg>
+      <PlayBadge class="play">
         <span data-label>{here ? "Ver la charla" : "Ver en YouTube"}</span>
         <span class="time">{duration([talk])}</span>
-      </span>
+      </PlayBadge>
     </a>
 
     {next && (
@@ -66,7 +68,6 @@ const here = playsHere(talk);
   /* Keeps its place on the page while the stage is in the corner. */
   .player {
     position: relative;
-    grid-area: player;
     aspect-ratio: 16 / 9;
     background: #000;
     scroll-margin-top: 20px;
@@ -111,7 +112,7 @@ const here = playsHere(talk);
   }
 
   .hide:hover {
-    background: #34343f;
+    background: var(--ink-light);
   }
 
   [data-docked] .hide {
@@ -136,23 +137,10 @@ const here = playsHere(talk);
     position: absolute;
     bottom: 0;
     left: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 28px 18px 22px;
-    background: var(--strong);
-    color: var(--ink);
-    font-weight: 700;
-    line-height: 1.2;
-    transition: background-color 150ms ease-out;
   }
 
-  .poster:hover .play {
-    background: #ff8a45;
-  }
-
-  .play path {
-    fill: currentColor;
+  .poster:hover {
+    --badge: var(--strong-light);
   }
 
   .time {
@@ -164,6 +152,8 @@ const here = playsHere(talk);
   }
 
   .next {
+    --focus: var(--ink);
+
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -210,24 +200,10 @@ const here = playsHere(talk);
     cursor: pointer;
   }
 
-  .next :focus-visible {
-    outline-color: var(--ink);
-  }
-
   /* Under the heading of the transcript, where it covers none of the text. */
   @media (min-width: 1320px) and (min-height: 660px) {
     [data-docked] .stage {
       inset: auto auto 24px var(--edge);
-    }
-  }
-
-  @media (max-width: 960px) {
-    .player {
-      margin-inline: calc(var(--edge) * -1);
-    }
-
-    .play {
-      padding: 14px 20px 14px 16px;
     }
   }
 

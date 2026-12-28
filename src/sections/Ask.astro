@@ -1,4 +1,5 @@
 ---
+import Button from "../components/Button.astro";
 import { spokenTalks } from "../search/table";
 ---
 
@@ -18,13 +19,15 @@ import { spokenTalks } from "../search/table";
       />
       <span aria-hidden="true">?</span>
     </span>
-    <button>Buscar</button>
+    <Button class="go" tone="orange" type="submit">Buscar</Button>
   </form>
   <p>Escribe una palabra y escucha el segundo en que se dijo, en {spokenTalks.length} charlas.</p>
 </section>
 
 <style>
   section {
+    --focus: var(--sheet);
+
     padding: clamp(40px, 5vw, 80px) var(--edge);
     background: var(--ink);
     color: var(--sheet);
@@ -72,30 +75,12 @@ import { spokenTalks } from "../search/table";
     outline: none;
   }
 
-  button {
+  .go {
     align-self: center;
-    padding: 16px 28px;
-    border: 0;
-    background: var(--strong);
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--text-body);
-    letter-spacing: 0;
-    line-height: 1.2;
-    cursor: pointer;
-    transition: background-color 150ms ease-out;
-  }
-
-  button:hover {
-    background: #ff8a45;
-  }
-
-  button:focus-visible {
-    outline-color: var(--sheet);
   }
 
   p {
     margin-top: 24px;
-    color: #c3c5d2;
+    color: var(--sheet-soft);
   }
 </style>

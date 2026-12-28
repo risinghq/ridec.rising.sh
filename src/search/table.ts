@@ -56,7 +56,7 @@ export function searchTable(): SearchTable {
     stop: route.indexOf(talk),
     starts: passagesOf(talk).map(({ second }) => second),
     seconds: talk.seconds,
-    youtube: playsHere(talk) ? undefined : youtubeUrl(talk),
+    youtube: playsHere(talk) ? undefined : youtubeUrl(talk, 0),
   }));
 
   return { talks: table, common };

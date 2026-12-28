@@ -1,8 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import everyone from "../assets/jopicf-2026.jpg";
+import Button from "../components/Button.astro";
+import TalkCards from "../components/TalkCards.astro";
 import { days, posterGroups, recapUrl, related } from "../data/jopicf";
-import TalkCards from "./TalkCards.astro";
 ---
 
 <header>
@@ -55,9 +56,7 @@ import TalkCards from "./TalkCards.astro";
         ))}{" "}
         presentaron sus proyectos.
       </p>
-      <a class="recap" href={recapUrl}>
-        Ver el video de la jornada
-      </a>
+      <Button class="recap" tone="orange" href={recapUrl}>Ver el video de la jornada</Button>
     </div>
   </div>
 </section>
@@ -110,6 +109,8 @@ import TalkCards from "./TalkCards.astro";
   }
 
   .programme {
+    --focus: var(--sheet);
+
     margin-top: clamp(40px, 5vw, 80px);
     background: var(--ink);
     color: var(--sheet);
@@ -146,26 +147,11 @@ import TalkCards from "./TalkCards.astro";
 
   .speaker {
     margin-top: 6px;
-    color: #c3c5d2;
+    color: var(--sheet-soft);
   }
 
   .recap {
-    display: inline-block;
     margin-top: 28px;
-    padding: 16px 28px;
-    background: var(--strong);
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 150ms ease-out;
-  }
-
-  .recap:hover {
-    background: #ff8a45;
-  }
-
-  .programme a:focus-visible {
-    outline-color: var(--sheet);
   }
 
   .related h2 {

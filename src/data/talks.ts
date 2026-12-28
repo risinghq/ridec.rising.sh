@@ -13,7 +13,18 @@ export type Talk = {
   /** Only when the recording or its description gives the year. */
   heldIn?: number;
   published: string;
+  /** The length of the whole recording. */
   seconds: number;
+  /** The second of the welcome, when the recording opens with people waiting. */
+  startsAt?: number;
+  /** Long silences, such as a lost connection. The player goes past them. */
+  breaks?: Break[];
+};
+
+/** In seconds of the recording. */
+export type Break = {
+  from: number;
+  to: number;
 };
 
 export type Series = {
@@ -74,13 +85,17 @@ export function talkUrl(talk: Talk): string {
   return `/charlas/${talk.slug}/`;
 }
 
-export function youtubeUrl(talk: Talk): string {
-  return `https://www.youtube.com/watch?v=${talk.id}`;
+export function startOf(talk: Talk): number {
+  return talk.startsAt ?? 0;
+}
+
+export function youtubeUrl(talk: Talk, second = startOf(talk)): string {
+  return `https://www.youtube.com/watch?v=${talk.id}${second > 0 ? `&t=${second}s` : ""}`;
 }
 
 /** Plays the talk from a second, for a link on the talk's own page. */
 export function secondUrl(talk: Talk, second: number): string {
-  return playsHere(talk) ? `#ver-${second}` : `${youtubeUrl(talk)}&t=${second}s`;
+  return playsHere(talk) ? `#ver-${second}` : youtubeUrl(talk, second);
 }
 
 export function seriesOf(talk: Talk): Series {
@@ -102,7 +117,19 @@ export function year(talk: Talk): string {
   return talk.heldIn ? String(talk.heldIn) : `publicada en ${talk.published.slice(0, 4)}`;
 }
 
+/** Who gave the talk, in which series and when. */
+export function factsOf(talk: Talk): string {
+  return [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).join(", ");
+}
+
+/** How long the talk plays, without the waiting that the player skips. */
+function playingSeconds(talk: Talk): number {
+  const breaks = talk.breaks ?? [];
+  const paused = breaks.reduce((sum, { from, to }) => sum + to - from, 0);
+  return talk.seconds - startOf(talk) - paused;
+}
+
 export function duration(someTalks: Talk[]): string {
-  const minutes = Math.round(someTalks.reduce((sum, talk) => sum + talk.seconds, 0) / 60);
+  const minutes = Math.round(someTalks.reduce((sum, talk) => sum + playingSeconds(talk), 0) / 60);
   return minutes < 100 ? `${minutes}\u00a0min` : `${Math.round(minutes / 60)}\u00a0horas`;
 }

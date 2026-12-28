@@ -17,7 +17,8 @@
     "about": "La relatividad general no explica todo lo que vemos en el universo. Las teorías teleparalelas le agregan torsión al espacio-tiempo. La charla estudia, dentro de ellas, las pequeñas fluctuaciones del universo temprano.",
     "speaker": "Manuel Gonzáles",
     "published": "2020-06-21",
-    "seconds": 4178
+    "seconds": 4178,
+    "startsAt": 151
   },
   {
     "id": "gxU-ta7a8Kg",
@@ -27,7 +28,8 @@
     "about": "Las teorías de campo efectivas son modelos aproximados que funcionan dentro de un rango de energía. Sirven para estudiar la física de partículas sin conocer la teoría completa.",
     "speaker": "Martin Arteaga",
     "published": "2020-07-14",
-    "seconds": 3497
+    "seconds": 3497,
+    "startsAt": 111
   },
   {
     "id": "XVKn6Z2FspM",
@@ -37,7 +39,8 @@
     "about": "La sal del suelo estresa a las plantas y frena su germinación y su crecimiento. La charla explica qué le pasa al tomate cuando crece en suelos salinos.",
     "speaker": "Ramsés Salas Asencios",
     "published": "2020-07-21",
-    "seconds": 4711
+    "seconds": 4711,
+    "startsAt": 135
   },
   {
     "id": "UugrAzbHVfM",
@@ -48,7 +51,8 @@
     "speaker": "José Arbañil",
     "heldIn": 2020,
     "published": "2020-08-12",
-    "seconds": 2681
+    "seconds": 2681,
+    "startsAt": 56
   },
   {
     "id": "hT0sZ2Fryos",
@@ -59,7 +63,8 @@
     "speaker": "Richard Gonzales",
     "heldIn": 2020,
     "published": "2020-08-16",
-    "seconds": 4641
+    "seconds": 4641,
+    "startsAt": 190
   },
   {
     "id": "h5K5DSRaLz4",
@@ -70,7 +75,13 @@
     "speaker": "Paulo Seminario",
     "heldIn": 2020,
     "published": "2020-08-31",
-    "seconds": 4614
+    "seconds": 4614,
+    "breaks": [
+      {
+        "from": 4234,
+        "to": 4283
+      }
+    ]
   },
   {
     "id": "dwnB0r2jODo",
@@ -81,7 +92,8 @@
     "speaker": "Renato Tovar",
     "heldIn": 2020,
     "published": "2020-09-06",
-    "seconds": 3830
+    "seconds": 3830,
+    "startsAt": 117
   },
   {
     "id": "MvGFC8CMi24",
@@ -91,7 +103,8 @@
     "about": "Una estrella de neutrones tiene unos diez kilómetros de radio y muchísima masa. Es un laboratorio de gravedad que no se puede repetir en la Tierra. La charla explica qué cambia cuando la estrella rota.",
     "speaker": "Javier Arenas",
     "published": "2020-09-12",
-    "seconds": 3032
+    "seconds": 3032,
+    "startsAt": 128
   },
   {
     "id": "8EPkieDDBRs",
@@ -102,7 +115,8 @@
     "speaker": "Luis Conde",
     "heldIn": 2020,
     "published": "2020-09-19",
-    "seconds": 3561
+    "seconds": 3561,
+    "startsAt": 158
   },
   {
     "id": "5U-VDTHA_Sw",
@@ -120,7 +134,8 @@
     "title": "Journal Club UNFV",
     "published": "2020-10-05",
     "seconds": 3214,
-    "about": "Conocerás qué es un Journal Club, cómo ayuda a leer y discutir artículos científicos, fortalecer habilidades comunicativas y crear redes entre estudiantes. También verás cómo se organizó el Journal Club UNFV, sus clubes de estudio, actividades, planes de expansión y requisitos para participar."
+    "about": "Conocerás qué es un Journal Club, cómo ayuda a leer y discutir artículos científicos, fortalecer habilidades comunicativas y crear redes entre estudiantes. También verás cómo se organizó el Journal Club UNFV, sus clubes de estudio, actividades, planes de expansión y requisitos para participar.",
+    "startsAt": 334
   },
   {
     "id": "JU2bj8Ew6c4",
@@ -129,7 +144,8 @@
     "title": "GEM UNI",
     "published": "2020-10-13",
     "seconds": 3122,
-    "about": "Conocerás cómo el GEM UNI divulga la matemática mediante seminarios, eventos, talleres y minicursos, y cómo busca fomentar la investigación y la colaboración. También descubrirás sus dificultades para llegar a escolares, sus planes de expansión y las condiciones para integrarte al grupo."
+    "about": "Conocerás cómo el GEM UNI divulga la matemática mediante seminarios, eventos, talleres y minicursos, y cómo busca fomentar la investigación y la colaboración. También descubrirás sus dificultades para llegar a escolares, sus planes de expansión y las condiciones para integrarte al grupo.",
+    "startsAt": 97
   },
   {
     "id": "7Mbca2S5dMY",
@@ -138,7 +154,8 @@
     "title": "Ciencia en tu comunidad",
     "published": "2020-10-19",
     "seconds": 2412,
-    "about": "Conocerás cómo nació Ciencia en tu Comunidad para acercar la ciencia a niños de sectores vulnerables y cómo pasó a trabajar con aliados, voluntarios y herramientas virtuales. También conocerás sus retos, servicios, formas de financiamiento y planes para descentralizar la enseñanza en el Perú."
+    "about": "Conocerás cómo nació Ciencia en tu Comunidad para acercar la ciencia a niños de sectores vulnerables y cómo pasó a trabajar con aliados, voluntarios y herramientas virtuales. También conocerás sus retos, servicios, formas de financiamiento y planes para descentralizar la enseñanza en el Perú.",
+    "startsAt": 142
   },
   {
     "id": "ZADsj38BPEQ",
@@ -147,7 +164,8 @@
     "title": "Agrupación Trujillana de Astronomía",
     "published": "2020-10-26",
     "seconds": 3520,
-    "about": "Conocerás cómo la Agrupación Trujillana de Astronomía acerca la astronomía mediante telescopios, charlas, actividades artísticas y visitas a colegios y comunidades. También aprenderás sobre sus retos, alianzas, formas de financiamiento, equipos y planes para impulsar la divulgación y la investigación astronómica."
+    "about": "Conocerás cómo la Agrupación Trujillana de Astronomía acerca la astronomía mediante telescopios, charlas, actividades artísticas y visitas a colegios y comunidades. También aprenderás sobre sus retos, alianzas, formas de financiamiento, equipos y planes para impulsar la divulgación y la investigación astronómica.",
+    "startsAt": 91
   },
   {
     "id": "h-MFINmEUsI",
@@ -156,7 +174,8 @@
     "title": "Grupo Estudiantil de Física Teórica UNI",
     "published": "2020-11-02",
     "seconds": 4316,
-    "about": "Conocerás cómo se organiza la Asociación Estudiantil de Física Teórica de la UNI, además de sus objetivos, seminarios, ferias y actividades de divulgación. También escucharás sus ideas sobre investigación, virtualidad, colaboración, formación matemática y planes futuros."
+    "about": "Conocerás cómo se organiza la Asociación Estudiantil de Física Teórica de la UNI, además de sus objetivos, seminarios, ferias y actividades de divulgación. También escucharás sus ideas sobre investigación, virtualidad, colaboración, formación matemática y planes futuros.",
+    "startsAt": 76
   },
   {
     "id": "6Pwzec4VyQ4",
@@ -165,7 +184,8 @@
     "title": "SPACE UNMSM",
     "published": "2020-11-09",
     "seconds": 4092,
-    "about": "Conocerás la historia y los objetivos de SPACE, sus actividades de divulgación, las escuelas y olimpiadas de astronomía, y la colaboración entre universidades e instituciones. También encontrarás consejos sobre becas, investigación, participación en proyectos y acercamiento de la astronomía a zonas rurales."
+    "about": "Conocerás la historia y los objetivos de SPACE, sus actividades de divulgación, las escuelas y olimpiadas de astronomía, y la colaboración entre universidades e instituciones. También encontrarás consejos sobre becas, investigación, participación en proyectos y acercamiento de la astronomía a zonas rurales.",
+    "startsAt": 149
   },
   {
     "id": "q2w9sHCY3sc",
@@ -175,7 +195,8 @@
     "about": "Una nariz electrónica reúne sensores de gases que responden distinto a cada muestra. La charla explica cómo usarla para reconocer un pisco adulterado.",
     "speaker": "Jorge Trevejo Pinedo",
     "published": "2020-11-29",
-    "seconds": 3368
+    "seconds": 3368,
+    "startsAt": 305
   },
   {
     "id": "QKsAed-NnPo",
@@ -185,7 +206,8 @@
     "about": "Las ideas principales de la teoría de cuerdas y lo que predice sobre el espacio-tiempo: su relación con la relatividad general, las dimensiones extra y el principio holográfico.",
     "speaker": "Gaston Giribet",
     "published": "2020-11-29",
-    "seconds": 4654
+    "seconds": 4654,
+    "startsAt": 108
   },
   {
     "id": "pCsC0-7DNUs",
@@ -194,7 +216,8 @@
     "title": "Journal Club UNMSM",
     "published": "2020-11-30",
     "seconds": 3546,
-    "about": "Conocerás cómo funciona Journal Club San Marcos, desde la discusión de artículos científicos y el desarrollo de habilidades blandas hasta la organización de sus clubes. También sabrás cómo se seleccionan los artículos, quiénes pueden participar y cómo crear un club en otra facultad o universidad."
+    "about": "Conocerás cómo funciona Journal Club San Marcos, desde la discusión de artículos científicos y el desarrollo de habilidades blandas hasta la organización de sus clubes. También sabrás cómo se seleccionan los artículos, quiénes pueden participar y cómo crear un club en otra facultad o universidad.",
+    "startsAt": 267
   },
   {
     "id": "kFyPd4YgY7g",
@@ -204,7 +227,8 @@
     "about": "Muchos sistemas fuera del equilibrio forman solos patrones ordenados y estructuras que resisten perturbaciones. La charla recorre patrones, solitones y burbujas solitónicas en fluidos.",
     "speaker": "Juan Marin",
     "published": "2020-12-07",
-    "seconds": 4133
+    "seconds": 4133,
+    "startsAt": 186
   },
   {
     "id": "iY0PXBkVGFw",
@@ -213,7 +237,18 @@
     "title": "Los Caminos de Feynman",
     "published": "2020-12-09",
     "seconds": 4626,
-    "about": "Conocerás cómo nació Caminos de Feynman y cómo usa entrevistas y artículos para mostrar oportunidades académicas a estudiantes de física e ingeniería. También encontrarás recomendaciones para elegir un tema, buscar programas en el extranjero y explorar distintos campos de la física."
+    "about": "Conocerás cómo nació Caminos de Feynman y cómo usa entrevistas y artículos para mostrar oportunidades académicas a estudiantes de física e ingeniería. También encontrarás recomendaciones para elegir un tema, buscar programas en el extranjero y explorar distintos campos de la física.",
+    "startsAt": 217,
+    "breaks": [
+      {
+        "from": 1717,
+        "to": 1767
+      },
+      {
+        "from": 1846,
+        "to": 1930
+      }
+    ]
   },
   {
     "id": "9n6_ctI-5dI",
@@ -223,7 +258,8 @@
     "speaker": "Eric Mialhe",
     "published": "2020-12-10",
     "seconds": 5622,
-    "about": "Se explica cómo la biotecnología molecular puede aplicarse en agricultura, acuicultura, minería, salud y conservación de la biodiversidad. También se revisan las ómicas, la formación interdisciplinaria, las alianzas entre universidades y empresas, y preguntas sobre transgénesis, educación y desarrollo científico en el Perú."
+    "about": "Se explica cómo la biotecnología molecular puede aplicarse en agricultura, acuicultura, minería, salud y conservación de la biodiversidad. También se revisan las ómicas, la formación interdisciplinaria, las alianzas entre universidades y empresas, y preguntas sobre transgénesis, educación y desarrollo científico en el Perú.",
+    "startsAt": 167
   },
   {
     "id": "E1anAPv5YOQ",
@@ -233,7 +269,8 @@
     "about": "Edición genética y transgénesis para mejorar peces y otros recursos del agua, su importancia para el Perú y las reglas de bioseguridad.",
     "speaker": "Carlos Scotto Espinoza",
     "published": "2020-12-10",
-    "seconds": 4929
+    "seconds": 4929,
+    "startsAt": 180
   },
   {
     "id": "ICMjFcV--YA",
@@ -243,7 +280,8 @@
     "about": "Quince años de cultivos transgénicos en Colombia, contados por una microbióloga industrial.",
     "speaker": "María Andrea Uscátegui Clavijo",
     "published": "2020-12-14",
-    "seconds": 3858
+    "seconds": 3858,
+    "startsAt": 227
   },
   {
     "id": "dXhSsv8Uq9Y",
@@ -253,7 +291,8 @@
     "about": "¿De qué viven las personas del campo a más de 3500 metros? ¿Puede la biotecnología ayudar a mejorar su vida?",
     "speaker": "William Vivanco",
     "published": "2020-12-14",
-    "seconds": 5782
+    "seconds": 5782,
+    "startsAt": 119
   },
   {
     "id": "n_ol2JjAoAY",
@@ -262,7 +301,8 @@
     "title": "BioUTEC",
     "published": "2020-12-14",
     "seconds": 2556,
-    "about": "Aprenderás a distinguir el método científico de las pseudociencias y conocerás cómo BioUTEC busca democratizar la biotecnología mediante divulgación, experimentos accesibles y talleres. También se explican el potencial de la biodiversidad peruana, las restricciones para investigar transgénicos y los proyectos de la agrupación."
+    "about": "Aprenderás a distinguir el método científico de las pseudociencias y conocerás cómo BioUTEC busca democratizar la biotecnología mediante divulgación, experimentos accesibles y talleres. También se explican el potencial de la biodiversidad peruana, las restricciones para investigar transgénicos y los proyectos de la agrupación.",
+    "startsAt": 133
   },
   {
     "id": "vBYldprxuy0",
@@ -272,7 +312,8 @@
     "about": "Cómo producir hidrógeno con luz usando células fotoelectroquímicas sensibilizadas por colorante, y qué problemas le faltan resolver a esta tecnología.",
     "speaker": "Sebastian Bold",
     "published": "2020-12-23",
-    "seconds": 2540
+    "seconds": 2540,
+    "startsAt": 104
   },
   {
     "id": "qVQOj5EK2mg",
@@ -283,7 +324,8 @@
     "speaker": "Stefany Quiñones",
     "heldIn": 2021,
     "published": "2021-01-13",
-    "seconds": 3003
+    "seconds": 3003,
+    "startsAt": 78
   },
   {
     "id": "DspIy1DNJHM",
@@ -292,7 +334,8 @@
     "title": "Journal Club UNT",
     "published": "2021-01-19",
     "seconds": 2441,
-    "about": "Conocerás cómo funciona Journal Club UNT mediante el análisis crítico de artículos, el aprendizaje inverso y sesiones de discusión. También sabrás cómo nació, cómo promueve el networking y la formación científica, a quiénes convoca y cuáles son sus objetivos."
+    "about": "Conocerás cómo funciona Journal Club UNT mediante el análisis crítico de artículos, el aprendizaje inverso y sesiones de discusión. También sabrás cómo nació, cómo promueve el networking y la formación científica, a quiénes convoca y cuáles son sus objetivos.",
+    "startsAt": 188
   },
   {
     "id": "CI8BOSS8rUE",
@@ -301,7 +344,8 @@
     "title": "Científicos.pe",
     "published": "2021-01-25",
     "seconds": 4568,
-    "about": "Conocerás cómo Científicos.pe conecta a investigadores peruanos, impulsa iniciativas de divulgación y combate la desinformación. También aprenderás qué dificultades enfrentan quienes estudian o investigan fuera del país y qué proyectos propone la organización para colaborar con el Perú."
+    "about": "Conocerás cómo Científicos.pe conecta a investigadores peruanos, impulsa iniciativas de divulgación y combate la desinformación. También aprenderás qué dificultades enfrentan quienes estudian o investigan fuera del país y qué proyectos propone la organización para colaborar con el Perú.",
+    "startsAt": 184
   },
   {
     "id": "lz4AWLmzFA0",
@@ -311,7 +355,8 @@
     "about": "Un diálogo entre estudiantes e investigadores de los dos países, a más de un año del inicio de la pandemia. Lo organizamos con el Círculo de Divulgación Científica de Chile.",
     "speaker": "Antonio Quispe y Margarita K. Lay",
     "published": "2021-11-20",
-    "seconds": 6622
+    "seconds": 6622,
+    "startsAt": 1097
   },
   {
     "id": "S46EQ2LSyds",
@@ -322,7 +367,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 2832,
-    "about": "Conocerás cómo Jenny busca parásitos en peces amazónicos, qué encontró en la corvina de río y el fasaco, y por qué la cocción, la evisceración y el control sanitario importan. También escucharás sus ideas sobre investigación, políticas públicas y sanidad acuícola."
+    "about": "Conocerás cómo Jenny busca parásitos en peces amazónicos, qué encontró en la corvina de río y el fasaco, y por qué la cocción, la evisceración y el control sanitario importan. También escucharás sus ideas sobre investigación, políticas públicas y sanidad acuícola.",
+    "startsAt": 164
   },
   {
     "id": "i5fiHVTvTBM",
@@ -333,7 +379,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 2901,
-    "about": "Conocerás cómo una planta de alimentos reorganizó personal, transporte y horarios, y aplicó medidas de atención médica, higiene y seguimiento de casos para continuar abasteciendo durante la COVID-19. También revisarás cómo se miden la producción y las brechas de género en ingeniería, junto con preguntas sobre liderazgo y trabajo industrial."
+    "about": "Conocerás cómo una planta de alimentos reorganizó personal, transporte y horarios, y aplicó medidas de atención médica, higiene y seguimiento de casos para continuar abasteciendo durante la COVID-19. También revisarás cómo se miden la producción y las brechas de género en ingeniería, junto con preguntas sobre liderazgo y trabajo industrial.",
+    "startsAt": 273
   },
   {
     "id": "ooFoB21hbQ8",
@@ -344,7 +391,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 3029,
-    "about": "Aprenderás cómo los productos naturales permiten identificar compuestos, producir nanopartículas mediante síntesis verde y mejorar materiales para supercapacitores. También conocerás los usos del pH y las dificultades y satisfacciones de investigar."
+    "about": "Aprenderás cómo los productos naturales permiten identificar compuestos, producir nanopartículas mediante síntesis verde y mejorar materiales para supercapacitores. También conocerás los usos del pH y las dificultades y satisfacciones de investigar.",
+    "startsAt": 289
   },
   {
     "id": "1EkGcb1thec",
@@ -355,7 +403,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 3127,
-    "about": "La charla explica por qué las alpacas pueden aprovechar pasturas altoandinas fibrosas, cómo se evaluaron su consumo y digestibilidad en Puno y qué resultados permitieron proponer una ecuación. También aborda la investigación peruana, la mejora genética, el cambio climático y los retos para hacer ciencia."
+    "about": "La charla explica por qué las alpacas pueden aprovechar pasturas altoandinas fibrosas, cómo se evaluaron su consumo y digestibilidad en Puno y qué resultados permitieron proponer una ecuación. También aborda la investigación peruana, la mejora genética, el cambio climático y los retos para hacer ciencia.",
+    "startsAt": 240
   },
   {
     "id": "RsgUZbJ8y24",
@@ -366,7 +415,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 3569,
-    "about": "Aprenderás cómo se estudian probióticos obtenidos del tracto digestivo de cuyes como alternativa a los antibióticos, cómo actúan en el intestino y qué resultados se observaron en animales. También conocerás la historia, los usos y las formas de apoyo para la crianza de cuyes."
+    "about": "Aprenderás cómo se estudian probióticos obtenidos del tracto digestivo de cuyes como alternativa a los antibióticos, cómo actúan en el intestino y qué resultados se observaron en animales. También conocerás la historia, los usos y las formas de apoyo para la crianza de cuyes.",
+    "startsAt": 352
   },
   {
     "id": "jwCQwraWWEQ",
@@ -377,7 +427,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 3582,
-    "about": "Aprenderás a distinguir meteoros, meteoroides y meteoritos, y a entender por qué los asteroides conservan información sobre la formación del sistema solar. También conocerás cómo se estudian sus materiales, masa, forma y órbitas mediante observaciones, misiones espaciales y muestras."
+    "about": "Aprenderás a distinguir meteoros, meteoroides y meteoritos, y a entender por qué los asteroides conservan información sobre la formación del sistema solar. También conocerás cómo se estudian sus materiales, masa, forma y órbitas mediante observaciones, misiones espaciales y muestras.",
+    "startsAt": 120
   },
   {
     "id": "URP_SpSCExM",
@@ -388,7 +439,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 3987,
-    "about": "Aprenderás cómo se reconstruye el clima a partir de registros naturales, especialmente las líneas de crecimiento y los isótopos presentes en conchas de moluscos. También conocerás qué información aportan las terrazas marinas y otros organismos sobre temperaturas, cambios climáticos y condiciones del pasado."
+    "about": "Aprenderás cómo se reconstruye el clima a partir de registros naturales, especialmente las líneas de crecimiento y los isótopos presentes en conchas de moluscos. También conocerás qué información aportan las terrazas marinas y otros organismos sobre temperaturas, cambios climáticos y condiciones del pasado.",
+    "startsAt": 155
   },
   {
     "id": "Q7VLIosF8hE",
@@ -399,7 +451,8 @@
     "heldIn": 2021,
     "published": "2022-01-22",
     "seconds": 4267,
-    "about": "Aprenderás cómo los modelos de simulación de cultivos combinan datos de clima, suelo, riego y desarrollo de la planta para evaluar rendimientos, consumo de agua y fechas de siembra. También conocerás la importancia de calibrarlos localmente y las opciones para acercar estas tecnologías a los agricultores."
+    "about": "Aprenderás cómo los modelos de simulación de cultivos combinan datos de clima, suelo, riego y desarrollo de la planta para evaluar rendimientos, consumo de agua y fechas de siembra. También conocerás la importancia de calibrarlos localmente y las opciones para acercar estas tecnologías a los agricultores.",
+    "startsAt": 220
   },
   {
     "id": "HGZigCFeEIA",
@@ -464,7 +517,8 @@
     "about": "Taller para armar el CV con el que postulas a un posgrado, con la experiencia de una especialista en química medicinal que estudió en Brasil.",
     "speaker": "Rocio Espinoza",
     "published": "2022-08-21",
-    "seconds": 3718
+    "seconds": 3718,
+    "startsAt": 25
   },
   {
     "id": "vOQM_Q0dbdI",
@@ -484,7 +538,8 @@
     "speaker": "Enrique Solano",
     "heldIn": 2021,
     "published": "2023-01-03",
-    "seconds": 4156
+    "seconds": 4156,
+    "startsAt": 224
   },
   {
     "id": "R4OH70iVZqc",
@@ -495,7 +550,8 @@
     "speaker": "Felipe Vinicio Caro",
     "heldIn": 2021,
     "published": "2023-01-05",
-    "seconds": 3462
+    "seconds": 3462,
+    "startsAt": 251
   },
   {
     "id": "A6MosJ88ODw",
@@ -506,7 +562,8 @@
     "speaker": "Yulán Hernandez",
     "heldIn": 2021,
     "published": "2023-01-06",
-    "seconds": 3603
+    "seconds": 3603,
+    "startsAt": 284
   },
   {
     "id": "uQB3M5NukQs",
@@ -517,7 +574,8 @@
     "speaker": "Dennisse Ruelas",
     "heldIn": 2021,
     "published": "2023-01-07",
-    "seconds": 5514
+    "seconds": 5514,
+    "startsAt": 92
   },
   {
     "id": "12QD27ZqTZo",
@@ -528,7 +586,8 @@
     "published": "2023-01-10",
     "seconds": 4266,
     "speaker": "Joel Jones Pérez",
-    "about": "Aprenderás cómo el modelo estándar organiza las partículas y fuerzas, cómo el mecanismo de Higgs interpreta la masa y cómo se descubrió el bosón en el LHC. También conocerás el modelo seesaw y las estrategias para buscar neutrinos pesados."
+    "about": "Aprenderás cómo el modelo estándar organiza las partículas y fuerzas, cómo el mecanismo de Higgs interpreta la masa y cómo se descubrió el bosón en el LHC. También conocerás el modelo seesaw y las estrategias para buscar neutrinos pesados.",
+    "startsAt": 194
   },
   {
     "id": "qnoSsBrI8vQ",
@@ -539,7 +598,8 @@
     "published": "2023-01-11",
     "seconds": 6103,
     "speaker": "Luz Castañeda",
-    "about": "Se explica cómo distinguir las patentes de invención y de modelo de utilidad, qué requisitos y documentos exige su registro en Indecopi, y cómo orientar la investigación universitaria hacia soluciones, software y productos que puedan transferirse."
+    "about": "Se explica cómo distinguir las patentes de invención y de modelo de utilidad, qué requisitos y documentos exige su registro en Indecopi, y cómo orientar la investigación universitaria hacia soluciones, software y productos que puedan transferirse.",
+    "startsAt": 290
   },
   {
     "id": "tWJ_92CVjHc",
@@ -550,7 +610,8 @@
     "published": "2023-01-12",
     "seconds": 3771,
     "speaker": "Yboon Victoria García",
-    "about": "La charla explica cómo las familias casi convexas pueden dar estabilidad a las sumas y los mínimos, y cómo estas propiedades se relacionan con subconjuntos de nivel, subdiferenciales y operadores normales. También trata su uso en optimización, la cuasiconcavidad y recomendaciones para continuar estudios matemáticos."
+    "about": "La charla explica cómo las familias casi convexas pueden dar estabilidad a las sumas y los mínimos, y cómo estas propiedades se relacionan con subconjuntos de nivel, subdiferenciales y operadores normales. También trata su uso en optimización, la cuasiconcavidad y recomendaciones para continuar estudios matemáticos.",
+    "startsAt": 57
   },
   {
     "id": "Mikq1FUFPZg",
@@ -561,7 +622,18 @@
     "published": "2023-01-13",
     "seconds": 4940,
     "speaker": "Yakov Quinteros Gómez",
-    "about": "Aprenderás cómo se forman las turberas tropicales, por qué almacenan carbono y cómo las comunidades aprovechan sus recursos. También conocerás métodos de estudio, resultados sobre los bosques del Alto Mayo y posibles temas de investigación en epífitas, fauna y conservación."
+    "about": "Aprenderás cómo se forman las turberas tropicales, por qué almacenan carbono y cómo las comunidades aprovechan sus recursos. También conocerás métodos de estudio, resultados sobre los bosques del Alto Mayo y posibles temas de investigación en epífitas, fauna y conservación.",
+    "startsAt": 637,
+    "breaks": [
+      {
+        "from": 3514,
+        "to": 3553
+      },
+      {
+        "from": 3615,
+        "to": 3793
+      }
+    ]
   },
   {
     "id": "tx1pO-A-4O0",
@@ -572,7 +644,8 @@
     "published": "2023-12-17",
     "seconds": 5146,
     "heldIn": 2023,
-    "about": "Aprenderás cómo las desigualdades de Cauchy-Schwarz, Young, Hölder, Minkowski, las matrices definidas positivas y las desigualdades integrales ayudan a comparar cantidades, controlar funciones y estudiar ecuaciones diferenciales. También conocerás aplicaciones, problemas abiertos y consejos para orientar una carrera científica."
+    "about": "Aprenderás cómo las desigualdades de Cauchy-Schwarz, Young, Hölder, Minkowski, las matrices definidas positivas y las desigualdades integrales ayudan a comparar cantidades, controlar funciones y estudiar ecuaciones diferenciales. También conocerás aplicaciones, problemas abiertos y consejos para orientar una carrera científica.",
+    "startsAt": 130
   },
   {
     "id": "tncNkrwCGiY",
@@ -581,7 +654,8 @@
     "title": "Proyecto Wanka: globos estratosféricos",
     "published": "2025-06-01",
     "seconds": 2231,
-    "about": "Aprenderás cómo el proyecto Wanka usa un globo estratosférico para probar un sistema ADCS, cómo se organiza el equipo y qué pruebas debe superar. También conocerás su historia, el apoyo recibido y sus posibles aportes a la investigación y al desarrollo tecnológico peruano."
+    "about": "Aprenderás cómo el proyecto Wanka usa un globo estratosférico para probar un sistema ADCS, cómo se organiza el equipo y qué pruebas debe superar. También conocerás su historia, el apoyo recibido y sus posibles aportes a la investigación y al desarrollo tecnológico peruano.",
+    "startsAt": 82
   },
   {
     "id": "BObWXhFlDds",
@@ -590,7 +664,8 @@
     "title": "Grupo de Macroalgas Marinas del Perú",
     "published": "2025-06-01",
     "seconds": 2461,
-    "about": "Conocerás cómo nació el grupo, cómo divulga estudios y organiza eventos, y cómo funciona su club con boletines, talleres y alianzas. También se comentan líneas de investigación, participación y conservación de los bosques de macroalgas."
+    "about": "Conocerás cómo nació el grupo, cómo divulga estudios y organiza eventos, y cómo funciona su club con boletines, talleres y alianzas. También se comentan líneas de investigación, participación y conservación de los bosques de macroalgas.",
+    "startsAt": 124
   },
   {
     "id": "0kzZRTczXCc",
@@ -609,7 +684,18 @@
     "title": "Instrumentación Física y Aplicada, UNMSM",
     "published": "2025-06-01",
     "seconds": 3493,
-    "about": "Conocerás cómo trabaja el grupo INFISA: sus proyectos de instrumentación científica de bajo costo, monitoreo radiológico y formación de estudiantes. También se explican sus requisitos de participación, colaboraciones multidisciplinarias y aplicaciones de la física nuclear en medicina, industria y enseñanza."
+    "about": "Conocerás cómo trabaja el grupo INFISA: sus proyectos de instrumentación científica de bajo costo, monitoreo radiológico y formación de estudiantes. También se explican sus requisitos de participación, colaboraciones multidisciplinarias y aplicaciones de la física nuclear en medicina, industria y enseñanza.",
+    "startsAt": 300,
+    "breaks": [
+      {
+        "from": 918,
+        "to": 1110
+      },
+      {
+        "from": 3154,
+        "to": 3436
+      }
+    ]
   },
   {
     "id": "ch9yO61rMVg",
@@ -618,7 +704,8 @@
     "title": "Computación Científica, UTEC",
     "published": "2025-06-01",
     "seconds": 3513,
-    "about": "Conocerás cómo el Grupo de Investigación en Computación Científica de la UTEC aplica métodos numéricos, machine learning y otras herramientas a problemas de tráfico, ondas gravitacionales, física espacial y cosmología. También sabrás cómo participar en sus actividades y qué planes tienen para la información cuántica."
+    "about": "Conocerás cómo el Grupo de Investigación en Computación Científica de la UTEC aplica métodos numéricos, machine learning y otras herramientas a problemas de tráfico, ondas gravitacionales, física espacial y cosmología. También sabrás cómo participar en sus actividades y qué planes tienen para la información cuántica.",
+    "startsAt": 32
   },
   {
     "id": "dT7VAy--mM4",
@@ -627,7 +714,8 @@
     "title": "Altas Energías y Simulación Computacional, UNI",
     "published": "2025-06-01",
     "seconds": 3781,
-    "about": "Un investigador de la UNI cuenta su trayectoria internacional, su regreso al Perú y el trabajo del grupo en experimentos de neutrinos, física computacional y arqueología. También explica cómo participan los estudiantes, cómo buscar oportunidades académicas y qué áreas considera relevantes para el país."
+    "about": "Un investigador de la UNI cuenta su trayectoria internacional, su regreso al Perú y el trabajo del grupo en experimentos de neutrinos, física computacional y arqueología. También explica cómo participan los estudiantes, cómo buscar oportunidades académicas y qué áreas considera relevantes para el país.",
+    "startsAt": 163
   },
   {
     "id": "BpXA54vSxMw",
@@ -636,7 +724,8 @@
     "title": "Ciencias Matemáticas para las Ciencias de la Vida, UNMSM",
     "published": "2025-06-01",
     "seconds": 3917,
-    "about": "Conocerás cómo el grupo CMAT Vida articula matemática, estadística, investigación operativa y computación para estudiar problemas de epidemiología, biología y desarrollo sostenible. También verás cómo surgen sus modelos, qué datos y herramientas necesitan, cómo participan los tesistas y qué desafíos enfrentan."
+    "about": "Conocerás cómo el grupo CMAT Vida articula matemática, estadística, investigación operativa y computación para estudiar problemas de epidemiología, biología y desarrollo sostenible. También verás cómo surgen sus modelos, qué datos y herramientas necesitan, cómo participan los tesistas y qué desafíos enfrentan.",
+    "startsAt": 165
   },
   {
     "id": "bTp754I-RvM",
@@ -645,7 +734,8 @@
     "title": "Altas Energías, PUCP",
     "published": "2025-06-01",
     "seconds": 4714,
-    "about": "Conocerás cómo trabaja el Grupo de Altas Energías de la PUCP, desde sus líneas sobre neutrinos, astropartículas y detectores hasta sus colaboraciones internacionales. También aprenderás cómo se forman sus estudiantes y qué aplicaciones sociales se plantean para estas investigaciones."
+    "about": "Conocerás cómo trabaja el Grupo de Altas Energías de la PUCP, desde sus líneas sobre neutrinos, astropartículas y detectores hasta sus colaboraciones internacionales. También aprenderás cómo se forman sus estudiantes y qué aplicaciones sociales se plantean para estas investigaciones.",
+    "startsAt": 192
   },
   {
     "id": "c9V7qw7Djfo",
@@ -654,7 +744,8 @@
     "title": "GIQCNMIT, UNMSM",
     "published": "2025-06-01",
     "seconds": 5488,
-    "about": "Se explica cómo un grupo de la UNMSM desarrolla materiales con cobre y polímeros, acondiciona laboratorios y emplea química computacional para estudiar moléculas y buscar aplicaciones. También se aborda la curiosidad estudiantil, la ética profesional y la responsabilidad de la química frente a problemas sociales."
+    "about": "Se explica cómo un grupo de la UNMSM desarrolla materiales con cobre y polímeros, acondiciona laboratorios y emplea química computacional para estudiar moléculas y buscar aplicaciones. También se aborda la curiosidad estudiantil, la ética profesional y la responsabilidad de la química frente a problemas sociales.",
+    "startsAt": 106
   },
   {
     "id": "nTwCq7L8dlg",
@@ -664,7 +755,8 @@
     "about": "Cómo Linux influyó en el crecimiento del internet.",
     "speaker": "Carolina Herrera",
     "published": "2025-06-01",
-    "seconds": 3260
+    "seconds": 3260,
+    "startsAt": 138
   },
   {
     "id": "g6r2VL2zeVg",
@@ -675,7 +767,22 @@
     "speaker": "Mariella Siña",
     "heldIn": 2021,
     "published": "2025-06-01",
-    "seconds": 3421
+    "seconds": 3421,
+    "startsAt": 215,
+    "breaks": [
+      {
+        "from": 1824,
+        "to": 1865
+      },
+      {
+        "from": 1887,
+        "to": 1922
+      },
+      {
+        "from": 2411,
+        "to": 2458
+      }
+    ]
   },
   {
     "id": "I0qmoGg6rH8",
@@ -685,7 +792,8 @@
     "speaker": "Gretty Villena",
     "published": "2025-06-01",
     "seconds": 3627,
-    "about": "Conocerás cómo la biotecnología aprovecha la biodiversidad y los microorganismos para crear alimentos, enzimas, materiales y procesos industriales. También verás ejemplos de bioprospección, tratamiento de aguas textiles, formación de especialistas y retos de investigar y aplicar estas soluciones en el Perú."
+    "about": "Conocerás cómo la biotecnología aprovecha la biodiversidad y los microorganismos para crear alimentos, enzimas, materiales y procesos industriales. También verás ejemplos de bioprospección, tratamiento de aguas textiles, formación de especialistas y retos de investigar y aplicar estas soluciones en el Perú.",
+    "startsAt": 102
   },
   {
     "id": "yVbmO-Z7r58",
@@ -695,7 +803,8 @@
     "about": "Los supercapacitores como dispositivos para almacenar energía.",
     "speaker": "Angélica Baena",
     "published": "2025-06-01",
-    "seconds": 3642
+    "seconds": 3642,
+    "startsAt": 241
   },
   {
     "id": "A0zAEMt1Hsc",
@@ -705,7 +814,8 @@
     "about": "¿Se puede preservar la fertilidad con biotecnologías como el ovario artificial?",
     "speaker": "Daysi Dipaz",
     "published": "2025-06-01",
-    "seconds": 3801
+    "seconds": 3801,
+    "startsAt": 242
   },
   {
     "id": "Uvj8xj_pn60",
@@ -715,7 +825,8 @@
     "about": "¿El ser humano puede manipular la radiactividad de su entorno?",
     "speaker": "Patrizia Pereyra",
     "published": "2025-06-01",
-    "seconds": 4409
+    "seconds": 4409,
+    "startsAt": 331
   },
   {
     "id": "kK9LZrZxQV8",
@@ -756,6 +867,7 @@
     "heldIn": 2026,
     "published": "2026-02-10",
     "seconds": 2792,
-    "about": "Priscila Portocarrero cuenta cómo los proyectos reciclados la acercaron a la ingeniería y cómo llegó a investigar dinámica de fluidos en Canadá. Explica sus simulaciones de cardúmenes, retos de la carrera académica y por qué la curiosidad, la disciplina y la diversidad importan en STEM."
+    "about": "Priscila Portocarrero cuenta cómo los proyectos reciclados la acercaron a la ingeniería y cómo llegó a investigar dinámica de fluidos en Canadá. Explica sus simulaciones de cardúmenes, retos de la carrera académica y por qué la curiosidad, la disciplina y la diversidad importan en STEM.",
+    "startsAt": 57
   }
 ]

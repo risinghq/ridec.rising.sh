@@ -1,4 +1,5 @@
 ---
+import Button from "../components/Button.astro";
 import { route } from "../data/playlists";
 import { ORBIT_BOX } from "../lorenz/orbit";
 import { searchTable, spokenTalks } from "../search/table";
@@ -65,7 +66,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
         </div>
         <div>
           <ol data-moments></ol>
-          <button type="button" data-others></button>
+          <button class="others" type="button" data-others></button>
         </div>
       </li>
     </template>
@@ -82,7 +83,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     </template>
 
     <ul class="talks" data-list></ul>
-    <button class="more" type="button" data-more hidden></button>
+    <Button type="button" data-more hidden />
     <p class="note">
       La búsqueda usa una transcripción automática. Por eso algunos nombres salen mal escritos, y
       solo decimos quién habla cuando la grabación lo deja claro.
@@ -98,6 +99,8 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
 
 <style>
   .ask {
+    --focus: var(--sheet);
+
     display: grid;
     grid-template-areas: "form orbit" "told orbit";
     grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 84vh));
@@ -186,19 +189,15 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
   }
 
   .ask li a:hover {
-    color: #ff8a45;
+    color: var(--strong-light);
   }
 
   .caption {
     min-height: 3em;
     max-width: 44ch;
     margin-top: 12px;
-    color: #c3c5d2;
+    color: var(--sheet-soft);
     font-size: var(--text-small);
-  }
-
-  .ask :focus-visible {
-    outline-color: var(--sheet);
   }
 
   .orbit {
@@ -354,7 +353,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     color: var(--ink);
   }
 
-  button {
+  .others {
     padding: 10px 0;
     border: 0;
     background: none;
@@ -364,22 +363,6 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
-  }
-
-  button[hidden] {
-    display: none;
-  }
-
-  .more {
-    padding: 16px 28px;
-    background: var(--ink);
-    color: var(--sheet);
-    text-decoration: none;
-    transition: background-color 150ms ease-out;
-  }
-
-  .more:hover {
-    background: #34343f;
   }
 
   .note {
