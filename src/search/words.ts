@@ -20,6 +20,9 @@ export type SearchTable = {
   common: string[];
 };
 
+/** A passage of a talk. The name is empty when it is not certain who speaks. */
+export type Said = [name: string, text: string];
+
 /** For each root, the passages that hold it. Each number is the gap from the one before. */
 export type WordShard = Record<string, number[]>;
 

@@ -18,6 +18,7 @@ import Contact from "../../sections/Contact.astro";
 import Nav from "../../sections/Nav.astro";
 import Orbit from "../../sections/Orbit.astro";
 import Player from "../../sections/Player.astro";
+import Transcript from "../../sections/Transcript.astro";
 
 export function getStaticPaths() {
   return talks.map((talk) => ({ params: { slug: talk.slug }, props: { talk } }));
@@ -90,6 +91,8 @@ const facts = [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).jo
         </a>
       </nav>
     </div>
+
+    <Transcript talk={talk} />
 
     <section aria-labelledby="orbita">
       <div>

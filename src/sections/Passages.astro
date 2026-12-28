@@ -1,0 +1,73 @@
+---
+import { secondUrl, type Talk } from "../data/talks";
+import type { Passage } from "../data/transcripts";
+import { clock } from "../search/moment";
+
+type Props = {
+  talk: Talk;
+  passages: Passage[];
+};
+
+const { talk, passages } = Astro.props;
+---
+
+<div data-passages>
+  {passages.map(({ second, name, text }, number) => (
+    <div class="passage" data-second={second}>
+      <a href={secondUrl(talk, second)} aria-label={`Oír desde el minuto ${clock(second)}`}>
+        {clock(second)}
+      </a>
+      <p>
+        {passages[number - 1]?.name !== name && (
+          <strong class:list={{ unknown: !name }}>{name || "Sin identificar"}</strong>
+        )}
+        {text}
+      </p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .passage {
+    display: grid;
+    grid-template-columns: var(--time-column, 4.5rem) minmax(0, 1fr);
+    padding-block: 10px;
+  }
+
+  a {
+    align-self: start;
+    justify-self: start;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.75;
+  }
+
+  a:hover {
+    color: var(--strong-deep);
+  }
+
+  p {
+    max-width: 66ch;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  strong {
+    display: block;
+  }
+
+  .unknown {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  [data-now] a {
+    padding-inline: 6px;
+    margin-left: -6px;
+    background: var(--strong);
+    color: var(--ink);
+    font-weight: 700;
+  }
+</style>

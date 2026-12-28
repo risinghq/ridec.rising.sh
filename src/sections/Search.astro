@@ -1,7 +1,7 @@
 ---
 import { route } from "../data/playlists";
 import { ORBIT_BOX } from "../lorenz/orbit";
-import { searchTable, spokenTalks } from "../search/transcripts";
+import { searchTable, spokenTalks } from "../search/table";
 
 const ideas = ["Perú", "neutrino", "alpaca", "beca", "agujero negro", "dinero", "agua"];
 const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
@@ -73,7 +73,10 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
       <li>
         <a class="moment">
           <span class="time" data-time></span>
-          <span class="quote" data-quote></span>
+          <span>
+            <strong data-name></strong>
+            <span class="quote" data-quote></span>
+          </span>
         </a>
       </li>
     </template>
@@ -81,8 +84,8 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     <ul class="talks" data-list></ul>
     <button class="more" type="button" data-more hidden></button>
     <p class="note">
-      La búsqueda usa los subtítulos de YouTube o una transcripción automática cuando la charla no
-      los tiene. Por eso algunos nombres salen mal escritos.
+      La búsqueda usa una transcripción automática. Por eso algunos nombres salen mal escritos, y
+      solo decimos quién habla cuando la grabación lo deja claro.
     </p>
   </section>
 </div>
@@ -106,6 +109,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
   }
 
   form {
+    container-type: inline-size;
     grid-area: form;
     align-self: end;
     font-size: clamp(3rem, 1rem + 7.4vw, 8.5rem);
@@ -115,14 +119,19 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
   }
 
   h1 {
+    padding-bottom: 0.12em;
     font-size: inherit;
     line-height: inherit;
   }
 
+  /* A letter is about 0.46em wide and the question mark 0.6em, so a long phrase
+     gets smaller until it fits. */
   .word {
     display: flex;
     align-items: baseline;
     color: var(--strong);
+    font-size: clamp(1.5rem, 100cqw / (var(--letters, 5) * 0.46 + 0.6), 1em);
+    letter-spacing: -0.04em;
   }
 
   input {
@@ -309,6 +318,14 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
   .moment:hover .quote {
     text-decoration: underline;
     text-decoration-thickness: 1px;
+  }
+
+  .moment strong {
+    display: block;
+  }
+
+  .moment strong:empty {
+    display: none;
   }
 
   .quote {

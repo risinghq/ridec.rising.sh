@@ -1,7 +1,9 @@
+import { mountDock } from "./dock";
 import { resumeAt, saveProgress } from "./progress";
 import { ENDED, loadYouTube, PAUSED, PLAYING, type YouTubePlayer } from "./youtube";
 
 const SAVE_EVERY_MS = 5000;
+const TELL_EVERY_MS = 500;
 
 /** "#ver" plays the talk, and "#ver-754" plays it from that second. */
 const ASKS_TO_PLAY = /^#ver(?:-(\d+))?$/;
@@ -11,11 +13,14 @@ export function mountPlayer(element: HTMLElement): void {
   const { player: id = "", seconds, heading = "" } = element.dataset;
   const length = Number(seconds);
 
+  const stage = element.querySelector<HTMLElement>("[data-stage]")!;
   const poster = element.querySelector<HTMLAnchorElement>("[data-play]")!;
   const label = element.querySelector<HTMLElement>("[data-label]")!;
   const nextCard = element.querySelector<HTMLElement>("[data-next]");
+  const dock = mountDock(element);
   let video: YouTubePlayer | undefined;
   let saving: number | undefined;
+  let telling: number | undefined;
   /** Asked for while the player loads, so it could not go there yet. */
   let askedMeanwhile: number | undefined;
 
@@ -28,24 +33,37 @@ export function mountPlayer(element: HTMLElement): void {
     document.dispatchEvent(new Event("ridec:watched"));
   }
 
+  function tellSecond(): void {
+    const detail = video?.getCurrentTime() ?? 0;
+    document.dispatchEvent(new CustomEvent("ridec:second", { detail }));
+  }
+
   function followState(state: number): void {
     window.clearInterval(saving);
+    window.clearInterval(telling);
 
     if (state === PLAYING) {
       if (nextCard) nextCard.hidden = true;
+      dock(true);
+      tellSecond();
       saving = window.setInterval(save, SAVE_EVERY_MS);
+      telling = window.setInterval(tellSecond, TELL_EVERY_MS);
     }
     if (state === PAUSED || state === ENDED) save();
-    if (state === ENDED && nextCard) nextCard.hidden = false;
+    if (state === ENDED) {
+      if (nextCard) nextCard.hidden = false;
+      dock(false);
+    }
   }
 
   function showVideo(player: YouTubePlayer): void {
     video = player;
 
     const frame = player.getIframe();
+    const cameFromPoster = poster.contains(document.activeElement);
     frame.title = `Video: ${heading}`;
     poster.remove();
-    frame.focus({ preventScroll: true });
+    if (cameFromPoster) frame.focus({ preventScroll: true });
 
     if (askedMeanwhile !== undefined) player.seekTo(askedMeanwhile, true);
     player.playVideo();
@@ -54,11 +72,12 @@ export function mountPlayer(element: HTMLElement): void {
   async function load(start: number): Promise<void> {
     element.dataset.loading = "true";
     label.textContent = "Cargando el video";
+    dock(true);
 
     try {
       const { Player } = await loadYouTube();
       const slot = document.createElement("div");
-      element.prepend(slot);
+      stage.prepend(slot);
 
       new Player(slot, {
         videoId: id,

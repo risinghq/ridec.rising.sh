@@ -1,5 +1,12 @@
 import { anyOf, phraseOf, type Marker } from "./phrase";
-import { rootsIn, SHARD_LETTERS, type SearchTable, type SpokenTalk, type WordShard } from "./words";
+import {
+  rootsIn,
+  SHARD_LETTERS,
+  type Said,
+  type SearchTable,
+  type SpokenTalk,
+  type WordShard,
+} from "./words";
 
 export type FoundTalk = {
   talk: SpokenTalk;
@@ -32,8 +39,8 @@ function load<Content>(url: string, missing?: Content): Promise<Content> {
   return request;
 }
 
-export function textsOf(talk: SpokenTalk): Promise<string[]> {
-  return load<string[]>(talk.said);
+export function saidIn(talk: SpokenTalk): Promise<Said[]> {
+  return load<Said[]>(talk.said);
 }
 
 function unpack(gaps: number[]): number[] {
@@ -71,8 +78,11 @@ function byTalk(numbers: number[], talks: SpokenTalk[]): FoundTalk[] {
 async function keepMarked(talks: FoundTalk[], mark: Marker): Promise<FoundTalk[]> {
   const kept = await Promise.all(
     talks.map(async ({ talk, passages }) => {
-      const texts = await textsOf(talk);
-      const isMarked = (passage: number) => mark(texts[passage].split(" ")).size > 0;
+      const said = await saidIn(talk);
+      const isMarked = (passage: number) => {
+        const [, text] = said[passage];
+        return mark(text.split(" ")).size > 0;
+      };
       return { talk, passages: passages.filter(isMarked) };
     }),
   );

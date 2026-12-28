@@ -7,8 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "format": "oxfmt src",
-    "format:check": "oxfmt --check src",
+    "format": "oxfmt src scripts",
+    "format:check": "oxfmt --check src scripts",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {

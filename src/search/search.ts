@@ -57,6 +57,10 @@ export function mountSearch(page: HTMLElement): void {
     }
   }
 
+  function fitWord(): void {
+    form.style.setProperty("--letters", String(input.value.length));
+  }
+
   function remember(): void {
     const address = new URL(location.href);
     address.searchParams.set("q", input.value.trim());
@@ -64,6 +68,7 @@ export function mountSearch(page: HTMLElement): void {
   }
 
   input.addEventListener("input", () => {
+    fitWord();
     window.clearTimeout(typing);
     typing = window.setTimeout(() => {
       remember();
@@ -86,6 +91,7 @@ export function mountSearch(page: HTMLElement): void {
 
     event.preventDefault();
     input.value = idea.textContent!.trim();
+    fitWord();
     remember();
     void search();
   });
@@ -96,5 +102,6 @@ export function mountSearch(page: HTMLElement): void {
   });
 
   input.value = new URLSearchParams(location.search).get("q") ?? input.defaultValue;
+  fitWord();
   void search();
 }
