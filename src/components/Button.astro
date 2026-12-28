@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 type Look = {
-  /** Ink on a light ground, orange on a dark one. */
+  /** Ink on the ground, orange on a dark section. */
   tone?: "ink" | "orange";
 };
 
@@ -48,7 +48,7 @@ const look = ["button", tone, placed];
 
   .ink {
     background: var(--ink);
-    color: var(--sheet);
+    color: var(--ground);
   }
 
   .ink:hover {
@@ -57,7 +57,7 @@ const look = ["button", tone, placed];
 
   .orange {
     background: var(--strong);
-    color: var(--ink);
+    color: var(--on-strong);
   }
 
   .orange:hover {

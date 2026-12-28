@@ -91,8 +91,12 @@ const formattedSplit = splitsAt.toLocaleString("es", {
 
 <style>
   section {
+    /* All of it lies on the orange, so its ink never changes. */
+    --ink: var(--on-strong);
+
     padding-block: var(--section);
     background: var(--strong);
+    color: var(--ink);
   }
 
   .heading {

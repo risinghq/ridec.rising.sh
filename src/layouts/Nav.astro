@@ -73,6 +73,13 @@ const pages = [
     height: auto;
   }
 
+  /* The logo is only greys. */
+  @media (prefers-color-scheme: dark) {
+    .logo img {
+      filter: invert(1);
+    }
+  }
+
   ul {
     display: flex;
     gap: clamp(16px, 2.5vw, 40px);

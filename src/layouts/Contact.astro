@@ -24,12 +24,15 @@ import { channels } from "../data/site";
 
 <style>
   footer {
+    --focus: var(--on-strong);
+
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: 28px clamp(32px, 5vw, 88px);
     padding: clamp(40px, 4.5vw, 72px) var(--edge) clamp(28px, 3vw, 48px);
     background: var(--strong);
+    color: var(--on-strong);
   }
 
   h2 {
