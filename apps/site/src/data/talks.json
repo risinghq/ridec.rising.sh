@@ -121,7 +121,7 @@
   },
   {
     "id": "5U-VDTHA_Sw",
-    "slug": "generando-lazos",
+    "slug": "ciclo-de-entrevistas",
     "series": "divulgacion",
     "title": "Presentación del ciclo de entrevistas",
     "about": "Por qué RIdeC empezó a entrevistar a los grupos que divulgan ciencia en el Perú, y cómo funciona cada encuentro.",
@@ -222,7 +222,7 @@
   },
   {
     "id": "kFyPd4YgY7g",
-    "slug": "patrones",
+    "slug": "formacion-de-patrones",
     "series": "explorando",
     "title": "Formación de patrones y estructuras localizadas en sistemas no lineales",
     "about": "Muchos sistemas fuera del equilibrio forman solos patrones ordenados y estructuras que resisten perturbaciones. La charla recorre patrones, solitones y burbujas solitónicas en fluidos.",
@@ -253,7 +253,7 @@
   },
   {
     "id": "9n6_ctI-5dI",
-    "slug": "biotecnologia",
+    "slug": "importancia-de-la-biotecnologia",
     "series": "stem",
     "title": "La importancia de la biotecnología, día 1",
     "speaker": "Eric Mialhe",
@@ -385,7 +385,7 @@
   },
   {
     "id": "ooFoB21hbQ8",
-    "slug": "electroquimica",
+    "slug": "electroquimica-y-productos-naturales",
     "series": "cienciamante",
     "title": "Uso de productos naturales en electroquímica",
     "speaker": "Emily Huarote Garcia",
@@ -397,7 +397,7 @@
   },
   {
     "id": "1EkGcb1thec",
-    "slug": "alpacas",
+    "slug": "alimentacion-de-alpacas",
     "series": "cienciamante",
     "title": "Consumo y digestibilidad del alimento en alpacas",
     "speaker": "Ana Obregón",
@@ -409,7 +409,7 @@
   },
   {
     "id": "RsgUZbJ8y24",
-    "slug": "cuyes",
+    "slug": "cuyes-sin-antibioticos",
     "series": "cienciamante",
     "title": "Crianza de cuyes: ¿es posible reemplazar los antibióticos?",
     "speaker": "Sandra Bezada",
@@ -512,7 +512,7 @@
   },
   {
     "id": "9Eua7wyuL5A",
-    "slug": "cv",
+    "slug": "como-armar-mi-cv",
     "series": "posgrado",
     "title": "Cómo armar mi CV",
     "about": "Taller para armar el CV con el que postulas a un posgrado, con la experiencia de una especialista en química medicinal que estudió en Brasil.",
@@ -544,7 +544,7 @@
   },
   {
     "id": "R4OH70iVZqc",
-    "slug": "estrategia-hp",
+    "slug": "mallas-adaptativas",
     "series": "explorando",
     "title": "Una estrategia hp-adaptativa automática orientada a objetivos",
     "about": "Un algoritmo que ajusta solo la malla de un cálculo numérico para acercarse al resultado que interesa. Se prueba con la ecuación de Helmholtz en dos dimensiones.",
@@ -592,7 +592,7 @@
   },
   {
     "id": "qnoSsBrI8vQ",
-    "slug": "inventar",
+    "slug": "como-inventar-y-patentar",
     "series": "explorando",
     "title": "¿Cómo ser un(a) inventor(a)? Procedimientos y estrategias",
     "heldIn": 2022,
@@ -616,7 +616,7 @@
   },
   {
     "id": "Mikq1FUFPZg",
-    "slug": "turberas",
+    "slug": "turberas-tropicales",
     "series": "explorando",
     "title": "Oportunidades de investigación en turberas tropicales",
     "heldIn": 2022,
@@ -638,7 +638,7 @@
   },
   {
     "id": "tx1pO-A-4O0",
-    "slug": "desigualdades",
+    "slug": "desigualdades-matematicas",
     "series": "explorando",
     "title": "Desigualdades en análisis real",
     "speaker": "Aldo Bazán",
@@ -660,7 +660,7 @@
   },
   {
     "id": "BObWXhFlDds",
-    "slug": "macroalgas",
+    "slug": "macroalgas-del-peru",
     "series": "investigacion",
     "title": "Grupo de Macroalgas Marinas del Perú",
     "published": "2025-06-01",
@@ -750,7 +750,7 @@
   },
   {
     "id": "nTwCq7L8dlg",
-    "slug": "linux",
+    "slug": "linux-e-internet",
     "series": "cienciamante",
     "title": "Linux y su importancia en el internet que conocemos hoy",
     "about": "Cómo Linux influyó en el crecimiento del internet.",
@@ -864,7 +864,7 @@
   },
   {
     "id": "Kfd6J-qOkgU",
-    "slug": "11f",
+    "slug": "mujeres-en-la-ciencia",
     "series": "entrevistas",
     "title": "11F: Día Internacional de la Mujer y la Niña en la Ciencia",
     "speaker": "Priscila Portocarrero",
