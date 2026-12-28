@@ -1,12 +1,6 @@
+import { expect, hear, type Heard } from "./files";
 import { anyOf, phraseOf, type Marker } from "./phrase";
-import {
-  rootsIn,
-  SHARD_LETTERS,
-  type Said,
-  type SearchTable,
-  type SpokenTalk,
-  type WordShard,
-} from "./words";
+import { rootsIn, START_LETTERS, type SearchTable, type SpokenTalk } from "./words";
 
 export type FoundTalk = {
   talk: SpokenTalk;
@@ -20,41 +14,6 @@ export type Found = {
   /** Every word of the question is too short or too common to look for. */
   tooPlain?: boolean;
 };
-
-const loaded = new Map<string, Promise<unknown>>();
-
-/** Fetches a file once. A failed try is forgotten, so the next one asks again. */
-function load<Content>(url: string, missing?: Content): Promise<Content> {
-  const known = loaded.get(url);
-  if (known) return known as Promise<Content>;
-
-  const request = fetch(url).then((response) => {
-    if (response.ok) return response.json();
-    if (response.status === 404 && missing) return missing;
-    throw new Error(`${url} answered ${response.status}`);
-  });
-
-  request.catch(() => loaded.delete(url));
-  loaded.set(url, request);
-  return request;
-}
-
-export function saidIn(talk: SpokenTalk): Promise<Said[]> {
-  return load<Said[]>(talk.said);
-}
-
-function unpack(gaps: number[]): number[] {
-  let number = 0;
-  return gaps.map((gap) => (number += gap));
-}
-
-/** The passages with this word or, while it is half typed, with any word that starts so. */
-async function lookUp(root: string): Promise<{ words: string[]; passages: Set<number> }> {
-  const shard = await load<WordShard>(`/palabras/${root.slice(0, SHARD_LETTERS)}.json`, {});
-  const words = shard[root] ? [root] : Object.keys(shard).filter((word) => word.startsWith(root));
-
-  return { words, passages: new Set(words.flatMap((word) => unpack(shard[word]))) };
-}
 
 /** Splits passages counted through all the talks into the passages of each talk. */
 function byTalk(numbers: number[], talks: SpokenTalk[]): FoundTalk[] {
@@ -74,24 +33,27 @@ function byTalk(numbers: number[], talks: SpokenTalk[]): FoundTalk[] {
   });
 }
 
-/** Keeps only the passages where there is something to mark. */
-async function keepMarked(talks: FoundTalk[], mark: Marker): Promise<FoundTalk[]> {
-  const kept = await Promise.all(
-    talks.map(async ({ talk, passages }) => {
-      const said = await saidIn(talk);
-      const isMarked = (passage: number) => {
-        const [, text] = said[passage];
-        return mark(text.split(" ")).size > 0;
-      };
-      return { talk, passages: passages.filter(isMarked) };
-    }),
-  );
-
-  return kept.filter(({ passages }) => passages.length > 0);
+/** The talks that say the most first. */
+function rank(numbers: number[], { talks }: SearchTable): FoundTalk[] {
+  return byTalk(numbers, talks).sort((a, b) => b.passages.length - a.passages.length);
 }
 
-function mostFirst(talks: FoundTalk[]): FoundTalk[] {
-  return [...talks].sort((a, b) => b.passages.length - a.passages.length);
+function inAll(words: Heard[]): number[] {
+  const [first, ...others] = words;
+  return [...first.places.keys()].filter((passage) =>
+    others.every(({ places }) => places.has(passage)),
+  );
+}
+
+/** Whether the passage says one word right after the other. */
+function saysInOrder(passage: number, words: Heard[]): boolean {
+  const [first, ...others] = words.map(({ places }) => new Set(places.get(passage)));
+  return [...first].some((place) => others.every((places, at) => places.has(place + at + 1)));
+}
+
+/** Loads what the question will need, while it is being typed. */
+export function prepare(question: string, table: SearchTable): void {
+  for (const root of rootsIn(question)) expect(root, table);
 }
 
 /**
@@ -100,22 +62,20 @@ function mostFirst(talks: FoundTalk[]): FoundTalk[] {
  */
 export async function find(question: string, table: SearchTable): Promise<Found> {
   const asked = rootsIn(question);
-  const telling = asked.filter(
-    (root) => root.length >= SHARD_LETTERS && !table.common.includes(root),
-  );
+  const isTelling = (root: string) => root.length >= START_LETTERS && !table.common.includes(root);
+
+  const telling = await Promise.all(asked.filter(isTelling).map((root) => hear(root, table)));
   if (telling.length === 0) return { talks: [], mark: anyOf(new Set()), tooPlain: true };
 
-  const found = await Promise.all(telling.map(lookUp));
-  const [first, ...others] = found.map(({ passages }) => passages);
-  const together = [...first].filter((number) => others.every((passages) => passages.has(number)));
-  const talks = byTalk(together, table.talks);
-
-  if (asked.length > 1) {
-    const mark = phraseOf(question);
-    const exact = await keepMarked(talks, mark);
-    if (exact.length > 0) return { talks: mostFirst(exact), mark };
+  const passages = inAll(telling);
+  if (asked.length > 1 && passages.length > 0) {
+    const words = await Promise.all(asked.map((root) => hear(root, table)));
+    const exact = passages.filter((passage) => saysInOrder(passage, words));
+    if (exact.length > 0) {
+      return { talks: rank(exact, table), mark: phraseOf(words.map(({ roots }) => roots)) };
+    }
   }
 
-  const words = new Set(found.flatMap(({ words }) => words));
-  return { talks: mostFirst(talks), mark: anyOf(words) };
+  const roots = new Set(telling.flatMap(({ roots }) => [...roots]));
+  return { talks: rank(passages, table), mark: anyOf(roots) };
 }

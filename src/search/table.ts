@@ -1,63 +1,84 @@
+import { createHash } from "node:crypto";
 import { route } from "../data/playlists";
 import { playsHere, talkUrl, year, youtubeUrl, type Talk } from "../data/talks";
 import { passagesOf } from "../data/transcripts";
-import { rootsIn, SHARD_LETTERS, type SearchTable, type WordShard } from "./words";
+import { gapsOf, packPlaces, type Places } from "./packing";
+import {
+  BLOCK_PASSAGES,
+  commonFile,
+  rootsIn,
+  START_LETTERS,
+  type Said,
+  type SearchTable,
+  type WordFile,
+} from "./words";
 
-/** A root in more than this share of the passages is left out of the index. */
+/** A root in more than this share of the passages is common. */
 const COMMON_SHARE = 0.12;
 
 /** The talks that have a transcript, in the order of the orbit. */
 export const spokenTalks: Talk[] = route.filter((talk) => passagesOf(talk).length > 0);
 
-/** The passages that hold each root. They are counted through all the talks. */
-function indexWords(): { found: Map<string, number[]>; common: string[] } {
-  const passages = spokenTalks.flatMap(passagesOf);
-  const found = new Map<string, number[]>();
+const passages = spokenTalks.flatMap(passagesOf);
 
-  passages.forEach(({ text }, number) => {
-    for (const root of new Set(rootsIn(text))) {
-      if (root.length < SHARD_LETTERS) continue;
+function placesOfRoots(): Map<string, Places> {
+  const roots = new Map<string, Places>();
 
-      const numbers = found.get(root);
-      if (numbers) numbers.push(number);
-      else found.set(root, [number]);
-    }
+  passages.forEach(({ text }, passage) => {
+    rootsIn(text).forEach((root, place) => {
+      const places: Places = roots.get(root) ?? new Map();
+      places.set(passage, [...(places.get(passage) ?? []), place]);
+      roots.set(root, places);
+    });
   });
 
-  const common = [...found]
-    .filter(([, numbers]) => numbers.length > passages.length * COMMON_SHARE)
-    .map(([root]) => root);
-
-  for (const root of common) found.delete(root);
-  return { found, common };
+  return roots;
 }
 
-const { found, common } = indexWords();
+const roots = placesOfRoots();
 
-export function wordShards(): Map<string, WordShard> {
-  const shards = new Map<string, WordShard>();
+const common = [...roots]
+  .filter(([, places]) => places.size > passages.length * COMMON_SHARE)
+  .map(([root]) => root);
 
-  for (const [root, numbers] of found) {
-    const start = root.slice(0, SHARD_LETTERS);
-    const shard = shards.get(start) ?? {};
-    shard[root] = numbers.map((number, index) => number - (numbers[index - 1] ?? 0));
-    shards.set(start, shard);
-  }
+/** The word files by name. */
+export const wordFiles = new Map<string, WordFile>();
 
-  return shards;
+for (const [root, places] of roots) {
+  const name = common.includes(root) ? commonFile(root) : root.slice(0, START_LETTERS);
+  const file = wordFiles.get(name) ?? {};
+  file[root] = packPlaces(places);
+  wordFiles.set(name, file);
 }
+
+/** Who says what, in the blocks that the search page loads. */
+export function blocksOf(talk: Talk): Said[][] {
+  const said = passagesOf(talk).map(({ name, text }): Said => [name, text]);
+  const count = Math.ceil(said.length / BLOCK_PASSAGES);
+
+  return Array.from({ length: count }, (_, block) =>
+    said.slice(block * BLOCK_PASSAGES, (block + 1) * BLOCK_PASSAGES),
+  );
+}
+
+/** Part of the address of every file, so a browser can keep a file for good. */
+export const version = createHash("sha256")
+  .update(JSON.stringify([[...wordFiles], spokenTalks.map(blocksOf)]))
+  .digest("hex")
+  .slice(0, 10);
 
 export function searchTable(): SearchTable {
-  const table = spokenTalks.map((talk) => ({
+  const talks = spokenTalks.map((talk) => ({
     url: talkUrl(talk),
-    said: `/dichos/${talk.slug}.json`,
+    said: `/dichos/${version}/${talk.slug}`,
     title: talk.title,
     facts: [talk.speaker, year(talk)].filter(Boolean).join(", "),
     stop: route.indexOf(talk),
-    starts: passagesOf(talk).map(({ second }) => second),
+    starts: gapsOf(passagesOf(talk).map(({ second }) => second)),
     seconds: talk.seconds,
     youtube: playsHere(talk) ? undefined : youtubeUrl(talk, 0),
   }));
 
-  return { talks: table, common };
+  const starts = [...wordFiles.keys()].filter((name) => name.length <= START_LETTERS);
+  return { talks, common, words: `/palabras/${version}`, starts };
 }

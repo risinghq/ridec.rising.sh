@@ -19,8 +19,10 @@ const articles = await articlesAbout(talk);
 
   <div class="talk">
     <h1>{talk.title}</h1>
-    <p class="facts">{factsOf(talk)}</p>
-    {talk.about && <p class="about">{talk.about}</p>}
+    <div class="told">
+      <p class="facts">{factsOf(talk)}</p>
+      {talk.about && <p class="about">{talk.about}</p>}
+    </div>
     <p class="links">
       {articles.map((article) => (
         <a href={articleUrl(article)}>Leer «{article.data.title}»</a>
@@ -61,43 +63,43 @@ const articles = await articlesAbout(talk);
     grid-area: list;
   }
 
+  /* The title runs as wide as the video. The links end where the video ends. */
   .talk {
+    display: grid;
     grid-area: talk;
-    padding-top: clamp(20px, 2.4vw, 36px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-content: start;
+    gap: 12px clamp(32px, 4vw, 72px);
+    padding-top: clamp(20px, 2vw, 32px);
   }
 
   h1 {
-    max-width: 24ch;
-    font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.75rem);
+    grid-column: 1 / -1;
+    font-size: clamp(1.75rem, 1.25rem + 1.6vw, 3rem);
     font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.02;
-    text-wrap: balance;
+    line-height: 1.08;
+    text-wrap: pretty;
   }
 
   .facts {
-    margin-top: 16px;
     color: var(--sheet-soft);
     font-weight: 500;
   }
 
   .about {
-    max-width: 58ch;
-    margin-top: 16px;
+    max-width: 65ch;
+    margin-top: 12px;
     line-height: 1.55;
     text-wrap: pretty;
   }
 
   .links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
-    margin-top: 12px;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 24ch;
     font-weight: 600;
-  }
-
-  .links a {
-    padding-block: 10px;
   }
 
   @media (max-width: 960px) {
@@ -115,6 +117,16 @@ const articles = await articlesAbout(talk);
 
     .list {
       margin-top: 32px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .talk {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .links {
+      max-width: none;
     }
   }
 </style>
