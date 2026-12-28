@@ -1,5 +1,5 @@
 import type { APIRoute, GetStaticPaths } from "astro";
-import { wordShards } from "../../search/transcripts";
+import { wordShards } from "../../search/table";
 
 /** The words that start with two letters. The search loads only the ones it needs. */
 export const getStaticPaths: GetStaticPaths = () =>

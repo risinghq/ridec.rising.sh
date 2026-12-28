@@ -1,0 +1,188 @@
+---
+import { chaptersOf } from "../data/chapters";
+import { secondUrl, type Talk } from "../data/talks";
+import { passagesOf, voicesOf } from "../data/transcripts";
+import { clock } from "../search/moment";
+import Passages from "./Passages.astro";
+
+type Props = { talk: Talk };
+
+const { talk } = Astro.props;
+const passages = passagesOf(talk);
+const voices = voicesOf(talk);
+const people = new Intl.ListFormat("es").format(voices);
+
+const marks = chaptersOf(talk);
+const chapters = marks.map((mark, number) => {
+  const end = marks[number + 1]?.second ?? Infinity;
+  const inside = passages.filter(({ second }) => second >= mark.second && second < end);
+  return { ...mark, passages: inside };
+});
+---
+
+<section aria-labelledby="dicho" data-transcript>
+  <header>
+    <h2 id="dicho">Lo que se dijo</h2>
+    {voices.length > 0 && (
+      <p>
+        {voices.length === 1 ? "Habla" : "Hablan"} {people}.
+      </p>
+    )}
+    <p class="note">
+      Transcripción automática: puede tener errores. Toca un minuto para oír esa parte.
+    </p>
+    {chapters.length > 0 && (
+      <button type="button" data-open-all>
+        Abrir todo el texto
+      </button>
+    )}
+  </header>
+
+  {chapters.length === 0 ? (
+    <Passages talk={talk} passages={passages} />
+  ) : (
+    <ol>
+      {chapters.map(({ second, title, passages }) => (
+        <li>
+          <a href={secondUrl(talk, second)} aria-label={`Oír desde el minuto ${clock(second)}`}>
+            {clock(second)}
+          </a>
+          <details>
+            <summary>{title}</summary>
+            <Passages talk={talk} passages={passages} />
+          </details>
+        </li>
+      ))}
+    </ol>
+  )}
+</section>
+
+<script>
+  import { mountTranscript } from "../player/transcript";
+
+  const transcript = document.querySelector<HTMLElement>("[data-transcript]");
+  if (transcript) mountTranscript(transcript);
+</script>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 40px clamp(32px, 5vw, 88px);
+    padding: clamp(48px, 6vw, 96px) var(--edge);
+    background: var(--sheet);
+  }
+
+  header {
+    position: sticky;
+    top: 32px;
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem);
+  }
+
+  header p {
+    max-width: 34ch;
+    margin-top: 20px;
+  }
+
+  .note {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  button {
+    margin-top: 12px;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  ol {
+    border-top: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  li {
+    --time-column: 4.5rem;
+
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  li > a {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-block: 18px;
+    color: var(--strong-deep);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-left: var(--time-column);
+    padding-block: 16px;
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    flex: none;
+    color: var(--ink-soft);
+    content: "+";
+    font-weight: 500;
+  }
+
+  [open] > summary::after {
+    content: "−";
+  }
+
+  summary:hover {
+    color: var(--strong-deep);
+  }
+
+  details :global([data-passages]) {
+    padding-block: 4px 32px;
+  }
+
+  /* The chapter that is playing. */
+  li:has(:global([data-now])) summary {
+    color: var(--strong-deep);
+  }
+
+  @media (max-width: 960px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    header {
+      position: static;
+    }
+
+    li {
+      --time-column: 3.75rem;
+    }
+  }
+</style>

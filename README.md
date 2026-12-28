@@ -11,8 +11,11 @@ bun run dev
 ```
 
 - An archive of 76 talks, each linked to its recording: `src/data/talks.json`
-- What is said in them, from the YouTube subtitles or, for nine talks without
-  any, from Whisper large-v3: `src/transcripts`
+- What is said in them and by whom, transcribed by a machine: `src/transcripts`
+  holds one passage per line (second, name, text, split by tabs). The name is
+  empty when the recording does not make it certain. The chapters are in
+  `src/data/chapters.json`. `bun scripts/add-transcripts.ts FOLDER` checks new
+  ones and adds them.
 - The search that plays a talk at the second a word is said: `src/search`
 - Articles by members and articles that retell a talk, one Markdown file each:
   `src/articles`

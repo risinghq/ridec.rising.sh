@@ -1,7 +1,7 @@
-import { textsOf, type Found, type FoundTalk } from "./find";
+import { saidIn, type Found, type FoundTalk } from "./find";
 import { clock, momentUrl } from "./moment";
 import type { Marker } from "./phrase";
-import type { SpokenTalk } from "./words";
+import type { Said, SpokenTalk } from "./words";
 
 const TALKS_AT_ONCE = 6;
 const MOMENTS_AT_ONCE = 3;
@@ -31,7 +31,7 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
   let waiting: FoundTalk[] = [];
   let round = 0;
 
-  function moment(talk: SpokenTalk, passage: number, text: string): HTMLElement {
+  function moment(talk: SpokenTalk, passage: number, [name, text]: Said): HTMLElement {
     const said = text.split(" ");
     const marked = mark(said);
     const at = Math.min(...marked);
@@ -53,17 +53,18 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
 
     item.querySelector("a")!.href = momentUrl(talk, second);
     part(item, "time").textContent = clock(second);
+    part(item, "name").textContent = name;
     part(item, "quote").append(...quote);
     return item;
   }
 
   async function talkItem({ talk, passages }: FoundTalk): Promise<HTMLElement> {
-    const texts = await textsOf(talk);
+    const said = await saidIn(talk);
     const item = copyOf(talkTemplate);
     const moments = part(item, "moments");
     const others = part(item, "others");
     const show = (some: number[]) =>
-      moments.append(...some.map((passage) => moment(talk, passage, texts[passage])));
+      moments.append(...some.map((passage) => moment(talk, passage, said[passage])));
 
     const title = part(item, "title") as HTMLAnchorElement;
     title.href = talk.url;

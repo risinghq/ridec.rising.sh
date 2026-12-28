@@ -78,6 +78,11 @@ export function youtubeUrl(talk: Talk): string {
   return `https://www.youtube.com/watch?v=${talk.id}`;
 }
 
+/** Plays the talk from a second, for a link on the talk's own page. */
+export function secondUrl(talk: Talk, second: number): string {
+  return playsHere(talk) ? `#ver-${second}` : `${youtubeUrl(talk)}&t=${second}s`;
+}
+
 export function seriesOf(talk: Talk): Series {
   return series.find((entry) => entry.id === talk.series)!;
 }
