@@ -1,7 +1,7 @@
 [
   {
     "id": "crsbKX06hg8",
-    "slug": "agujeros-negros-con-pelo",
+    "slug": "agujeros-negros",
     "series": "explorando",
     "title": "¿Agujeros negros con pelo?",
     "about": "El teorema de no pelo dice que un agujero negro se describe con pocos datos, como su masa y su giro. La charla muestra cómo romper ese teorema, construir agujeros negros con pelo escalar y usarlos para modelar Sagitario A*, el que está en el centro de nuestra galaxia.",
@@ -11,7 +11,7 @@
   },
   {
     "id": "7GUYT2Pi9XY",
-    "slug": "perturbaciones-primordiales-en-teorias-modificadas-de-gravedad-teleparalela",
+    "slug": "gravedad-teleparalela",
     "series": "explorando",
     "title": "Perturbaciones primordiales en teorías modificadas de gravedad teleparalela",
     "about": "La relatividad general no explica todo lo que vemos en el universo. Las teorías teleparalelas le agregan torsión al espacio-tiempo. La charla estudia, dentro de ellas, las pequeñas fluctuaciones del universo temprano.",
@@ -22,7 +22,7 @@
   },
   {
     "id": "gxU-ta7a8Kg",
-    "slug": "teorias-de-campo-efectivas-y-construccion-de-modelos-en-fisica-de-altas-energias",
+    "slug": "teorias-de-campo",
     "series": "explorando",
     "title": "Teorías de campo efectivas y construcción de modelos en física de altas energías",
     "about": "Las teorías de campo efectivas son modelos aproximados que funcionan dentro de un rango de energía. Sirven para estudiar la física de partículas sin conocer la teoría completa.",
@@ -33,7 +33,7 @@
   },
   {
     "id": "XVKn6Z2FspM",
-    "slug": "biotecnologia-y-estres-salino-en-tomate",
+    "slug": "tomate-y-sal",
     "series": "explorando",
     "title": "Biotecnología y estrés salino en tomate",
     "about": "La sal del suelo estresa a las plantas y frena su germinación y su crecimiento. La charla explica qué le pasa al tomate cuando crece en suelos salinos.",
@@ -44,7 +44,7 @@
   },
   {
     "id": "UugrAzbHVfM",
-    "slug": "modos-de-pulsacion-en-estrellas-extranas-en-un-espacio-tiempo-de-mas-dimensiones",
+    "slug": "estrellas-extranas",
     "series": "explorando",
     "title": "Modos de pulsación en estrellas extrañas, en un espacio-tiempo de más dimensiones",
     "about": "Cómo vibran las estrellas extrañas si el espacio-tiempo tiene más de cuatro dimensiones. La charla es en español, aunque su título original está en inglés.",
@@ -56,7 +56,7 @@
   },
   {
     "id": "hT0sZ2Fryos",
-    "slug": "correspondencias-entre-algebra-y-geometria",
+    "slug": "algebra-y-geometria",
     "series": "explorando",
     "title": "Correspondencias entre álgebra y geometría",
     "about": "Las curvas y superficies que salen de una ecuación se llaman variedades algebraicas. La charla presenta las técnicas para estudiar su geometría a partir de sus simetrías.",
@@ -68,7 +68,7 @@
   },
   {
     "id": "h5K5DSRaLz4",
-    "slug": "introduccion-al-estudio-de-las-ondas-sismicas-y-su-comportamiento-a-largo-plazo",
+    "slug": "ondas-sismicas",
     "series": "explorando",
     "title": "Introducción al estudio de las ondas sísmicas y su comportamiento a largo plazo",
     "about": "El sistema de Lamé describe materiales elásticos que responden igual en todas las direcciones. La charla estudia qué hace ese sistema a largo plazo y cómo se aplica a las ondas sísmicas.",
@@ -85,7 +85,7 @@
   },
   {
     "id": "dwnB0r2jODo",
-    "slug": "geometria-del-espacio-tiempo-entre-la-realidad-y-la-percepcion",
+    "slug": "espacio-tiempo",
     "series": "explorando",
     "title": "Geometría del espacio-tiempo: entre la realidad y la percepción",
     "about": "¿El espacio-tiempo es como lo percibimos? Una mirada desde la filosofía y la geometría a lo que la física llama realidad.",
@@ -97,7 +97,7 @@
   },
   {
     "id": "MvGFC8CMi24",
-    "slug": "estrellas-de-neutrones-deformacion-por-rotacion",
+    "slug": "estrellas-de-neutrones",
     "series": "explorando",
     "title": "Estrellas de neutrones: deformación por rotación",
     "about": "Una estrella de neutrones tiene unos diez kilómetros de radio y muchísima masa. Es un laboratorio de gravedad que no se puede repetir en la Tierra. La charla explica qué cambia cuando la estrella rota.",
@@ -108,7 +108,7 @@
   },
   {
     "id": "8EPkieDDBRs",
-    "slug": "tecnologias-fotovoltaicas-a-sol-real-bajo-el-clima-de-lima",
+    "slug": "energia-solar",
     "series": "explorando",
     "title": "Tecnologías fotovoltaicas a sol real bajo el clima de Lima",
     "about": "Resultados de una campaña que mide módulos solares de distintas tecnologías al aire libre, en la PUCP, junto con otras universidades del Perú y del extranjero.",
@@ -120,7 +120,7 @@
   },
   {
     "id": "5U-VDTHA_Sw",
-    "slug": "presentacion-del-ciclo-de-entrevistas",
+    "slug": "generando-lazos",
     "series": "divulgacion",
     "title": "Presentación del ciclo de entrevistas",
     "about": "Por qué RIdeC empezó a entrevistar a los grupos que divulgan ciencia en el Perú, y cómo funciona cada encuentro.",
@@ -159,7 +159,7 @@
   },
   {
     "id": "ZADsj38BPEQ",
-    "slug": "agrupacion-trujillana-de-astronomia",
+    "slug": "astronomia-trujillo",
     "series": "divulgacion",
     "title": "Agrupación Trujillana de Astronomía",
     "published": "2020-10-26",
@@ -169,7 +169,7 @@
   },
   {
     "id": "h-MFINmEUsI",
-    "slug": "grupo-estudiantil-de-fisica-teorica-uni",
+    "slug": "fisica-teorica-uni",
     "series": "divulgacion",
     "title": "Grupo Estudiantil de Física Teórica UNI",
     "published": "2020-11-02",
@@ -189,7 +189,7 @@
   },
   {
     "id": "q2w9sHCY3sc",
-    "slug": "deteccion-de-pisco-adulterado-con-una-nariz-electronica",
+    "slug": "pisco-adulterado",
     "series": "explorando",
     "title": "Detección de pisco adulterado con una nariz electrónica",
     "about": "Una nariz electrónica reúne sensores de gases que responden distinto a cada muestra. La charla explica cómo usarla para reconocer un pisco adulterado.",
@@ -200,7 +200,7 @@
   },
   {
     "id": "QKsAed-NnPo",
-    "slug": "una-mirada-a-la-teoria-de-cuerdas",
+    "slug": "teoria-de-cuerdas",
     "series": "explorando",
     "title": "Una mirada a la teoría de cuerdas",
     "about": "Las ideas principales de la teoría de cuerdas y lo que predice sobre el espacio-tiempo: su relación con la relatividad general, las dimensiones extra y el principio holográfico.",
@@ -221,7 +221,7 @@
   },
   {
     "id": "kFyPd4YgY7g",
-    "slug": "formacion-de-patrones-y-estructuras-localizadas-en-sistemas-no-lineales",
+    "slug": "patrones",
     "series": "explorando",
     "title": "Formación de patrones y estructuras localizadas en sistemas no lineales",
     "about": "Muchos sistemas fuera del equilibrio forman solos patrones ordenados y estructuras que resisten perturbaciones. La charla recorre patrones, solitones y burbujas solitónicas en fluidos.",
@@ -252,7 +252,7 @@
   },
   {
     "id": "9n6_ctI-5dI",
-    "slug": "la-importancia-de-la-biotecnologia-dia-1",
+    "slug": "biotecnologia",
     "series": "stem",
     "title": "La importancia de la biotecnología, día 1",
     "speaker": "Eric Mialhe",
@@ -263,7 +263,7 @@
   },
   {
     "id": "E1anAPv5YOQ",
-    "slug": "la-importancia-de-la-biotecnologia-dia-2-recursos-hidrobiologicos",
+    "slug": "recursos-hidrobiologicos",
     "series": "stem",
     "title": "La importancia de la biotecnología, día 2: recursos hidrobiológicos",
     "about": "Edición genética y transgénesis para mejorar peces y otros recursos del agua, su importancia para el Perú y las reglas de bioseguridad.",
@@ -274,7 +274,7 @@
   },
   {
     "id": "ICMjFcV--YA",
-    "slug": "la-importancia-de-la-biotecnologia-dia-3-cultivos-transgenicos-en-colombia",
+    "slug": "cultivos-transgenicos",
     "series": "stem",
     "title": "La importancia de la biotecnología, día 3: cultivos transgénicos en Colombia",
     "about": "Quince años de cultivos transgénicos en Colombia, contados por una microbióloga industrial.",
@@ -285,7 +285,7 @@
   },
   {
     "id": "dXhSsv8Uq9Y",
-    "slug": "la-importancia-de-la-biotecnologia-dia-4-vivir-del-campo-a-mas-de-3500-metros",
+    "slug": "campo-a-3500-metros",
     "series": "stem",
     "title": "La importancia de la biotecnología, día 4: vivir del campo a más de 3500 metros",
     "about": "¿De qué viven las personas del campo a más de 3500 metros? ¿Puede la biotecnología ayudar a mejorar su vida?",
@@ -306,7 +306,7 @@
   },
   {
     "id": "vBYldprxuy0",
-    "slug": "guardando-la-luz-en-botella-celulas-fotoelectroquimicas-para-producir-hidrogeno",
+    "slug": "luz-en-botella",
     "series": "explorando",
     "title": "Guardando la luz en botella: células fotoelectroquímicas para producir hidrógeno",
     "about": "Cómo producir hidrógeno con luz usando células fotoelectroquímicas sensibilizadas por colorante, y qué problemas le faltan resolver a esta tecnología.",
@@ -317,7 +317,7 @@
   },
   {
     "id": "qVQOj5EK2mg",
-    "slug": "desarrollo-de-una-posible-vacuna-contra-la-covid-19-en-el-peru",
+    "slug": "vacuna-peruana",
     "series": "cienciamante",
     "title": "Desarrollo de una posible vacuna contra la covid-19 en el Perú",
     "about": "Los avances de una posible candidata a vacuna contra la covid-19 desarrollada en el Perú, contados en enero de 2021 por una investigadora de Farvet.",
@@ -349,7 +349,7 @@
   },
   {
     "id": "lz4AWLmzFA0",
-    "slug": "vacunacion-en-chile-y-peru-son-casos-de-exito",
+    "slug": "vacunas-chile-y-peru",
     "series": "entrevistas",
     "title": "Vacunación en Chile y Perú: ¿son casos de éxito?",
     "about": "Un diálogo entre estudiantes e investigadores de los dos países, a más de un año del inicio de la pandemia. Lo organizamos con el Círculo de Divulgación Científica de Chile.",
@@ -360,7 +360,7 @@
   },
   {
     "id": "S46EQ2LSyds",
-    "slug": "los-peces-de-consumo-transmiten-endoparasitos-el-caso-de-los-peces-amazonicos",
+    "slug": "peces-amazonicos",
     "series": "cienciamante",
     "title": "¿Los peces de consumo transmiten endoparásitos? El caso de los peces amazónicos",
     "speaker": "Jenny Virhuez",
@@ -372,7 +372,7 @@
   },
   {
     "id": "i5fiHVTvTBM",
-    "slug": "producir-alimentos-de-primera-necesidad-en-tiempos-de-la-covid-19",
+    "slug": "alimentos-en-pandemia",
     "series": "cienciamante",
     "title": "Producir alimentos de primera necesidad en tiempos de la covid-19",
     "speaker": "Patricia Saenz",
@@ -384,7 +384,7 @@
   },
   {
     "id": "ooFoB21hbQ8",
-    "slug": "uso-de-productos-naturales-en-electroquimica",
+    "slug": "electroquimica",
     "series": "cienciamante",
     "title": "Uso de productos naturales en electroquímica",
     "speaker": "Emily Huarote Garcia",
@@ -396,7 +396,7 @@
   },
   {
     "id": "1EkGcb1thec",
-    "slug": "consumo-y-digestibilidad-del-alimento-en-alpacas",
+    "slug": "alpacas",
     "series": "cienciamante",
     "title": "Consumo y digestibilidad del alimento en alpacas",
     "speaker": "Ana Obregón",
@@ -408,7 +408,7 @@
   },
   {
     "id": "RsgUZbJ8y24",
-    "slug": "crianza-de-cuyes-es-posible-reemplazar-los-antibioticos",
+    "slug": "cuyes",
     "series": "cienciamante",
     "title": "Crianza de cuyes: ¿es posible reemplazar los antibióticos?",
     "speaker": "Sandra Bezada",
@@ -420,7 +420,7 @@
   },
   {
     "id": "jwCQwraWWEQ",
-    "slug": "asteroides-meteoros-y-meteoritos-por-que-estudiarlos",
+    "slug": "meteoritos",
     "series": "cienciamante",
     "title": "Asteroides, meteoros y meteoritos: ¿por qué estudiarlos?",
     "speaker": "Myriam Pajuelo",
@@ -432,7 +432,7 @@
   },
   {
     "id": "URP_SpSCExM",
-    "slug": "el-clima-del-pasado-puede-verse-en-las-conchas-de-moluscos",
+    "slug": "clima-del-pasado",
     "series": "cienciamante",
     "title": "El clima del pasado: ¿puede verse en las conchas de moluscos?",
     "speaker": "Adelina Castillo",
@@ -444,7 +444,7 @@
   },
   {
     "id": "Q7VLIosF8hE",
-    "slug": "la-modelacion-para-tomar-decisiones-en-el-manejo-de-los-cultivos",
+    "slug": "modelos-de-cultivos",
     "series": "cienciamante",
     "title": "La modelación para tomar decisiones en el manejo de los cultivos",
     "speaker": "Rossana Porras",
@@ -456,7 +456,7 @@
   },
   {
     "id": "HGZigCFeEIA",
-    "slug": "impulso-de-la-investigacion-en-el-peru-parte-1",
+    "slug": "investigar-en-el-peru-1",
     "series": "posgrado",
     "title": "Impulso de la investigación en el Perú, parte 1",
     "about": "Qué es ProCiencia y qué papel cumple en la investigación del Perú.",
@@ -465,7 +465,7 @@
   },
   {
     "id": "5MG9j_UgSME",
-    "slug": "impulso-de-la-investigacion-en-el-peru-parte-2",
+    "slug": "investigar-en-el-peru-2",
     "series": "posgrado",
     "title": "Impulso de la investigación en el Perú, parte 2",
     "about": "Las becas de posgrado, pasantías y ayudas para viajar por investigación que difunde ProCiencia.",
@@ -474,7 +474,7 @@
   },
   {
     "id": "PzahY0ofLoc",
-    "slug": "subvencion-de-proyectos-parte-1",
+    "slug": "subvenciones-1",
     "series": "posgrado",
     "title": "Subvención de proyectos, parte 1",
     "about": "Los aspectos generales de los principales concursos de ProCiencia.",
@@ -483,7 +483,7 @@
   },
   {
     "id": "m-Ec-GnWCKA",
-    "slug": "subvencion-de-proyectos-parte-2",
+    "slug": "subvenciones-2",
     "series": "posgrado",
     "title": "Subvención de proyectos, parte 2",
     "about": "Las áreas prioritarias, a quién se dirigen los concursos, cómo se forma el equipo y cuánto se financia.",
@@ -492,7 +492,7 @@
   },
   {
     "id": "NiN9tNUdV_U",
-    "slug": "subvencion-de-proyectos-parte-3",
+    "slug": "subvenciones-3",
     "series": "posgrado",
     "title": "Subvención de proyectos, parte 3",
     "about": "Los documentos que necesitas para postular a los concursos.",
@@ -501,7 +501,7 @@
   },
   {
     "id": "3xePTIkB5Bk",
-    "slug": "como-escribir-el-personal-statement",
+    "slug": "personal-statement",
     "series": "posgrado",
     "title": "Cómo escribir el personal statement",
     "about": "Taller sobre el documento personal que piden muchas universidades del extranjero para admitirte a un posgrado.",
@@ -511,7 +511,7 @@
   },
   {
     "id": "9Eua7wyuL5A",
-    "slug": "como-armar-mi-cv",
+    "slug": "cv",
     "series": "posgrado",
     "title": "Cómo armar mi CV",
     "about": "Taller para armar el CV con el que postulas a un posgrado, con la experiencia de una especialista en química medicinal que estudió en Brasil.",
@@ -522,7 +522,7 @@
   },
   {
     "id": "vOQM_Q0dbdI",
-    "slug": "subvenciones-de-las-universidades-para-estudiantes-y-graduados",
+    "slug": "subvenciones-universitarias",
     "series": "posgrado",
     "title": "Subvenciones de las universidades para estudiantes y graduados",
     "about": "En enero de 2022 el Minedu fijó las reglas para que las universidades públicas den subvenciones a sus estudiantes y egresados. Este video las resume.",
@@ -531,7 +531,7 @@
   },
   {
     "id": "uaJB-GMw3SE",
-    "slug": "computacion-cuantica-de-la-ciencia-a-la-tecnologia",
+    "slug": "computacion-cuantica",
     "series": "explorando",
     "title": "Computación cuántica, de la ciencia a la tecnología",
     "about": "La historia de la computación cuántica, su paso de la ciencia básica a la tecnología y cómo es hacer investigación dentro de una empresa.",
@@ -543,7 +543,7 @@
   },
   {
     "id": "R4OH70iVZqc",
-    "slug": "una-estrategia-hp-adaptativa-automatica-orientada-a-objetivos",
+    "slug": "estrategia-hp",
     "series": "explorando",
     "title": "Una estrategia hp-adaptativa automática orientada a objetivos",
     "about": "Un algoritmo que ajusta solo la malla de un cálculo numérico para acercarse al resultado que interesa. Se prueba con la ecuación de Helmholtz en dos dimensiones.",
@@ -555,7 +555,7 @@
   },
   {
     "id": "A6MosJ88ODw",
-    "slug": "la-magia-de-los-metales-nobles-a-nanoescala",
+    "slug": "metales-nobles",
     "series": "explorando",
     "title": "La «magia» de los metales nobles a nanoescala",
     "about": "Los metales nobles se comportan distinto cuando miden unos nanómetros. La charla explica por qué son clave para nuevas aplicaciones biológicas.",
@@ -567,7 +567,7 @@
   },
   {
     "id": "uQB3M5NukQs",
-    "slug": "peru-pais-megadiverso-una-vision-desde-los-mamiferos",
+    "slug": "mamiferos-del-peru",
     "series": "explorando",
     "title": "Perú, país megadiverso: una visión desde los mamíferos",
     "about": "Qué mamíferos viven en el Perú, cómo se descubren especies nuevas, qué papel tiene la geografía en su diversidad y qué los amenaza.",
@@ -579,7 +579,7 @@
   },
   {
     "id": "12QD27ZqTZo",
-    "slug": "el-modelo-estandar-y-el-origen-de-la-masa",
+    "slug": "origen-de-la-masa",
     "series": "explorando",
     "title": "El modelo estándar y el origen de la masa",
     "heldIn": 2022,
@@ -591,7 +591,7 @@
   },
   {
     "id": "qnoSsBrI8vQ",
-    "slug": "como-ser-un-a-inventor-a-procedimientos-y-estrategias",
+    "slug": "inventar",
     "series": "explorando",
     "title": "¿Cómo ser un(a) inventor(a)? Procedimientos y estrategias",
     "heldIn": 2022,
@@ -603,7 +603,7 @@
   },
   {
     "id": "tWJ_92CVjHc",
-    "slug": "cuasiconvexidad-del-infimo-de-una-familia-de-traslaciones-de-funciones-cuasiconvexas",
+    "slug": "cuasiconvexidad",
     "series": "explorando",
     "title": "Cuasiconvexidad del ínfimo de una familia de traslaciones de funciones cuasiconvexas",
     "heldIn": 2022,
@@ -615,7 +615,7 @@
   },
   {
     "id": "Mikq1FUFPZg",
-    "slug": "oportunidades-de-investigacion-en-turberas-tropicales",
+    "slug": "turberas",
     "series": "explorando",
     "title": "Oportunidades de investigación en turberas tropicales",
     "heldIn": 2022,
@@ -637,7 +637,7 @@
   },
   {
     "id": "tx1pO-A-4O0",
-    "slug": "desigualdades-en-analisis-real",
+    "slug": "desigualdades",
     "series": "explorando",
     "title": "Desigualdades en análisis real",
     "speaker": "Aldo Bazán",
@@ -649,7 +649,7 @@
   },
   {
     "id": "tncNkrwCGiY",
-    "slug": "proyecto-wanka-globos-estratosfericos",
+    "slug": "proyecto-wanka",
     "series": "investigacion",
     "title": "Proyecto Wanka: globos estratosféricos",
     "published": "2025-06-01",
@@ -659,7 +659,7 @@
   },
   {
     "id": "BObWXhFlDds",
-    "slug": "grupo-de-macroalgas-marinas-del-peru",
+    "slug": "macroalgas",
     "series": "investigacion",
     "title": "Grupo de Macroalgas Marinas del Perú",
     "published": "2025-06-01",
@@ -669,7 +669,7 @@
   },
   {
     "id": "0kzZRTczXCc",
-    "slug": "gica-pucp-control-ambiental-y-eficiencia-energetica",
+    "slug": "gica-pucp",
     "series": "investigacion",
     "title": "GICA PUCP: control ambiental y eficiencia energética",
     "speaker": "Rosario Sun Kou",
@@ -679,7 +679,7 @@
   },
   {
     "id": "prH_b15IG2M",
-    "slug": "instrumentacion-fisica-y-aplicada-unmsm",
+    "slug": "instrumentacion-unmsm",
     "series": "investigacion",
     "title": "Instrumentación Física y Aplicada, UNMSM",
     "published": "2025-06-01",
@@ -699,7 +699,7 @@
   },
   {
     "id": "ch9yO61rMVg",
-    "slug": "computacion-cientifica-utec",
+    "slug": "computacion-utec",
     "series": "investigacion",
     "title": "Computación Científica, UTEC",
     "published": "2025-06-01",
@@ -709,7 +709,7 @@
   },
   {
     "id": "dT7VAy--mM4",
-    "slug": "altas-energias-y-simulacion-computacional-uni",
+    "slug": "altas-energias-uni",
     "series": "investigacion",
     "title": "Altas Energías y Simulación Computacional, UNI",
     "published": "2025-06-01",
@@ -719,7 +719,7 @@
   },
   {
     "id": "BpXA54vSxMw",
-    "slug": "ciencias-matematicas-para-las-ciencias-de-la-vida-unmsm",
+    "slug": "matematicas-y-vida",
     "series": "investigacion",
     "title": "Ciencias Matemáticas para las Ciencias de la Vida, UNMSM",
     "published": "2025-06-01",
@@ -749,7 +749,7 @@
   },
   {
     "id": "nTwCq7L8dlg",
-    "slug": "linux-y-su-importancia-en-el-internet-que-conocemos-hoy",
+    "slug": "linux",
     "series": "cienciamante",
     "title": "Linux y su importancia en el internet que conocemos hoy",
     "about": "Cómo Linux influyó en el crecimiento del internet.",
@@ -760,7 +760,7 @@
   },
   {
     "id": "g6r2VL2zeVg",
-    "slug": "microplasticos-en-sistemas-acuaticos",
+    "slug": "microplasticos",
     "series": "cienciamante",
     "title": "Microplásticos en sistemas acuáticos",
     "about": "Los métodos más usados para detectar microplásticos en la arena de la playa y en tejido animal.",
@@ -786,7 +786,7 @@
   },
   {
     "id": "I0qmoGg6rH8",
-    "slug": "el-rol-de-la-biotecnologia-en-la-bioeconomia",
+    "slug": "bioeconomia",
     "series": "cienciamante",
     "title": "El rol de la biotecnología en la bioeconomía",
     "speaker": "Gretty Villena",
@@ -797,7 +797,7 @@
   },
   {
     "id": "yVbmO-Z7r58",
-    "slug": "supercapacitores-para-almacenar-energia",
+    "slug": "supercapacitores",
     "series": "cienciamante",
     "title": "Supercapacitores para almacenar energía",
     "about": "Los supercapacitores como dispositivos para almacenar energía.",
@@ -808,7 +808,7 @@
   },
   {
     "id": "A0zAEMt1Hsc",
-    "slug": "el-despertar-de-los-ovocitos-y-el-ovario-artificial",
+    "slug": "ovario-artificial",
     "series": "cienciamante",
     "title": "El despertar de los ovocitos y el ovario artificial",
     "about": "¿Se puede preservar la fertilidad con biotecnologías como el ovario artificial?",
@@ -819,7 +819,7 @@
   },
   {
     "id": "Uvj8xj_pn60",
-    "slug": "la-radiactividad-en-nuestro-entorno",
+    "slug": "radiactividad",
     "series": "cienciamante",
     "title": "La radiactividad en nuestro entorno",
     "about": "¿El ser humano puede manipular la radiactividad de su entorno?",
@@ -850,7 +850,7 @@
   },
   {
     "id": "gFlL8ntbKds",
-    "slug": "no-tenia-problema-de-hablar-con-nadie",
+    "slug": "hablar-con-todos",
     "series": "entrevistas",
     "title": "«No tenía problema de hablar con nadie»",
     "about": "Tercera parte. La investigación internacional, el regreso al Perú y el trabajo de formar nuevos grupos.",
@@ -860,7 +860,7 @@
   },
   {
     "id": "Kfd6J-qOkgU",
-    "slug": "11f-dia-internacional-de-la-mujer-y-la-nina-en-la-ciencia",
+    "slug": "11f",
     "series": "entrevistas",
     "title": "11F: Día Internacional de la Mujer y la Niña en la Ciencia",
     "speaker": "Priscila Portocarrero",
