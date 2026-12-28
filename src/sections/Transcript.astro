@@ -1,9 +1,9 @@
 ---
+import Passages from "../components/Passages.astro";
 import { chaptersOf } from "../data/chapters";
 import { secondUrl, type Talk } from "../data/talks";
 import { passagesOf, voicesOf } from "../data/transcripts";
 import { clock } from "../search/moment";
-import Passages from "./Passages.astro";
 
 type Props = { talk: Talk };
 
@@ -49,7 +49,9 @@ const chapters = marks.map((mark, number) => {
           </a>
           <details>
             <summary>{title}</summary>
-            <Passages talk={talk} passages={passages} />
+            <div class="text">
+              <Passages talk={talk} passages={passages} />
+            </div>
           </details>
         </li>
       ))}
@@ -164,12 +166,11 @@ const chapters = marks.map((mark, number) => {
     color: var(--strong-deep);
   }
 
-  details :global([data-passages]) {
+  .text {
     padding-block: 4px 32px;
   }
 
-  /* The chapter that is playing. */
-  li:has(:global([data-now])) summary {
+  [data-playing] > summary {
     color: var(--strong-deep);
   }
 

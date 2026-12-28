@@ -1,13 +1,11 @@
 ---
-import { getCollection, render } from "astro:content";
-import { writtenOn, type Article } from "../../data/articles";
+import { getCollection } from "astro:content";
+import type { Article } from "../../data/articles";
 import { posterOf } from "../../data/posters";
-import { talks, talkUrl } from "../../data/talks";
+import { talkById } from "../../data/talks";
 import Page from "../../layouts/Page.astro";
 import AfterArticle from "../../sections/AfterArticle.astro";
-import Contact from "../../sections/Contact.astro";
-import Nav from "../../sections/Nav.astro";
-import Player from "../../sections/Player.astro";
+import ArticleText from "../../sections/Article.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("articles");
@@ -20,9 +18,7 @@ export async function getStaticPaths() {
 type Props = { article: Article };
 
 const { article } = Astro.props;
-const { title, author, date, subject, fromTalk } = article.data;
-const talk = talks.find(({ id }) => id === fromTalk?.talk);
-const { Content } = await render(article);
+const { title, author, subject, fromTalk } = article.data;
 ---
 
 <Page
@@ -31,216 +27,8 @@ const { Content } = await render(article);
     fromTalk?.summary ??
     `${title}. Un artículo de ${subject} de ${author}, de la Red Interuniversitaria de Ciencias.`
   }
-  image={talk && posterOf(talk)}
+  image={fromTalk && posterOf(talkById(fromTalk.talk))}
 >
-  <Nav />
-  <main>
-    <article>
-      <h1>{title}</h1>
-      <div class:list={["columns", { retold: talk }]}>
-        <div class="aside">
-          {talk && <Player talk={talk} />}
-          <p class="facts">
-            {talk ? <a href={talkUrl(talk)}>De la charla de {talk.speaker}</a> : author}
-            <time datetime={date.toISOString().slice(0, 10)}>{writtenOn(article)}</time>
-          </p>
-        </div>
-        <div class="prose">
-          <Content />
-        </div>
-      </div>
-    </article>
-    <AfterArticle article={article} />
-  </main>
-  <Contact />
+  <ArticleText article={article} />
+  <AfterArticle article={article} />
 </Page>
-
-<style>
-  article {
-    padding: clamp(32px, 5vw, 80px) var(--edge) var(--section);
-  }
-
-  h1 {
-    max-width: 18ch;
-    margin: 0;
-    color: var(--strong);
-    font-size: clamp(2.5rem, 1.2rem + 5.4vw, 6.5rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.95;
-    text-wrap: balance;
-  }
-
-  .columns {
-    display: grid;
-    grid-template-columns: var(--reading-columns);
-    gap: 32px var(--reading-gap);
-    margin-top: clamp(32px, 5vw, 72px);
-    padding-top: 20px;
-    border-top: 2px solid var(--ink);
-  }
-
-  .retold {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-
-  /* The talk stays in view, so a minute in the text plays beside it. */
-  .retold .aside {
-    position: sticky;
-    top: 20px;
-    align-self: start;
-  }
-
-  .retold .facts {
-    margin-top: 16px;
-  }
-
-  .facts {
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  time {
-    display: block;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
-  }
-
-  .prose {
-    line-height: 1.65;
-    overflow-wrap: anywhere;
-  }
-
-  .prose :global(> *) {
-    max-width: var(--reading);
-  }
-
-  .prose :global(> * + *) {
-    margin-top: 1rem;
-  }
-
-  .prose :global(p) {
-    text-wrap: pretty;
-  }
-
-  .prose :global(h2) {
-    font-size: var(--text-title);
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-  }
-
-  .retold .prose :global(h2) {
-    margin-top: 3rem;
-  }
-
-  .prose :global(:is(ul, ol)) {
-    padding-left: 1.4em;
-  }
-
-  .prose :global(li + li) {
-    margin-top: 0.5rem;
-  }
-
-  .prose :global(blockquote) {
-    margin: 2.5rem 0 0;
-    font-size: var(--text-title);
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  /* A minute of the talk. */
-  .prose :global(a[href^="#ver-"]) {
-    color: var(--strong-deep);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .prose :global(a[href^="#ver-"])::before {
-    content: "";
-    display: inline-block;
-    width: 0.6em;
-    height: 0.7em;
-    margin-right: 0.3em;
-    background: currentColor;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-
-  .prose :global(a[href^="#ver-"]:hover) {
-    color: var(--ink);
-  }
-
-  /* A paragraph of slides is wider than the text, two in a row. */
-  .prose :global(p:has(> img)) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 60rem;
-    margin-block: 2.5rem;
-  }
-
-  .prose :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Pictures from a video are small, so they keep to the width of the text. */
-  .retold .prose :global(p:has(> img)) {
-    gap: 8px;
-    max-width: var(--reading);
-  }
-
-  .retold .prose :global(img) {
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .retold .prose :global(img:only-of-type) {
-    grid-column: 1 / -1;
-  }
-
-  .retold .prose :global(p > img ~ em) {
-    grid-column: 1 / -1;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-style: normal;
-    line-height: 1.45;
-  }
-
-  @media (max-width: 860px) {
-    .columns {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* The player sticks to the whole article, not to its own small box. */
-    .retold {
-      display: block;
-    }
-
-    .retold .aside {
-      display: contents;
-    }
-
-    .retold :global(.player[data-loading]) {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-    }
-
-    .retold .prose {
-      margin-top: 32px;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .prose :global(p:has(> img)) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .retold .prose :global(p:has(> img)) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-</style>

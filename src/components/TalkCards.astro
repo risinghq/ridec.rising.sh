@@ -5,11 +5,14 @@ import { duration, talkUrl, year, type Talk } from "../data/talks";
 
 type Props = {
   talks: Talk[];
+  class?: string;
 };
+
+const { talks, class: placed, ...rest } = Astro.props;
 ---
 
-<ul>
-  {Astro.props.talks.map((talk) => (
+<ul class={placed} {...rest}>
+  {talks.map((talk) => (
     <li>
       <a href={talkUrl(talk)} data-talk={talk.id}>
         <Image

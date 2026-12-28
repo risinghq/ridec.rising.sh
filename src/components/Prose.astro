@@ -1,0 +1,125 @@
+---
+type Props = {
+  /** Pictures cut from a video are small, so they keep to the width of the text. */
+  pictures: "wide" | "small";
+  class?: string;
+};
+
+const { pictures, class: placed, ...rest } = Astro.props;
+---
+
+<div class:list={["prose", pictures, placed]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  /* Markdown makes the elements inside, so they carry no class to style. */
+  .prose {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(> *) {
+    max-width: var(--reading);
+  }
+
+  .prose :global(> * + *) {
+    margin-top: 1rem;
+  }
+
+  .prose :global(p) {
+    text-wrap: pretty;
+  }
+
+  .prose :global(h2) {
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .small :global(h2) {
+    margin-top: 3rem;
+  }
+
+  .prose :global(:is(ul, ol)) {
+    padding-left: 1.4em;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.5rem;
+  }
+
+  .prose :global(blockquote) {
+    margin: 2.5rem 0 0;
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* A minute of the talk. */
+  .prose :global(a[href^="#ver-"]) {
+    color: var(--strong-deep);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .prose :global(a[href^="#ver-"])::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.7em;
+    margin-right: 0.3em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .prose :global(a[href^="#ver-"]:hover) {
+    color: var(--ink);
+  }
+
+  .prose :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* A paragraph of pictures, two in a row. */
+  .prose :global(p:has(> img)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 2.5rem;
+  }
+
+  .wide :global(p:has(> img)) {
+    gap: 16px;
+    max-width: 60rem;
+  }
+
+  .small :global(p:has(> img)) {
+    gap: 8px;
+  }
+
+  .small :global(img) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .small :global(img:only-of-type) {
+    grid-column: 1 / -1;
+  }
+
+  .small :global(p > img ~ em) {
+    grid-column: 1 / -1;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    font-style: normal;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 560px) {
+    .wide :global(p:has(> img)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

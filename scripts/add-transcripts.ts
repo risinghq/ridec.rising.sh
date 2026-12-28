@@ -4,9 +4,10 @@
  * Usage: bun scripts/add-transcripts.ts FOLDER
  *
  * FOLDER holds one ID.txt for each talk, with a passage in each line (second,
- * tab, who speaks or nothing, tab, text), and two lists by talk:
- * chapters.json (second and title) and abouts.json, which only fills in the
- * talks that have no description.
+ * tab, who speaks or nothing, tab, text), and three lists by talk:
+ * chapters.json (second and title), abouts.json, which only fills in the talks
+ * that have no description, and starts.json, with the second at which the talk
+ * starts and its long silences. A passage has to start at that second.
  */
 import { readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
@@ -53,17 +54,32 @@ function checkChapters(id: string, chapters: Chapter[], seconds: number[]): void
   });
 }
 
+async function checkStart(id: string, start: number): Promise<void> {
+  const transcript = await Bun.file(`src/transcripts/${id}.txt`).text();
+  if (!secondsOf(id, transcript).includes(start)) {
+    throw new Error(`${id}: no passage starts at ${start}, where the talk starts`);
+  }
+}
+
 const talks = await read<Talk[]>(TALKS);
 const chapters = await read<Record<string, Chapter[]>>(CHAPTERS);
 const newChapters = await read<Record<string, Chapter[]>>(join(folder, "chapters.json"));
 const abouts = await read<Record<string, string>>(join(folder, "abouts.json"));
+const starts = await read<Record<string, Pick<Talk, "startsAt" | "breaks">>>(
+  join(folder, "starts.json"),
+);
+
+function talkOf(id: string): Talk {
+  const talk = talks.find((candidate) => candidate.id === id);
+  if (!talk) throw new Error(`${id} is not in ${TALKS}`);
+  return talk;
+}
 
 const files = (await readdir(folder)).filter((name) => name.endsWith(".txt"));
 
 for (const file of files) {
   const id = basename(file, ".txt");
-  const talk = talks.find((candidate) => candidate.id === id);
-  if (!talk) throw new Error(`${id} is not in ${TALKS}`);
+  const talk = talkOf(id);
 
   const transcript = await Bun.file(join(folder, file)).text();
   const seconds = secondsOf(id, transcript);
@@ -73,6 +89,11 @@ for (const file of files) {
   await Bun.write(`src/transcripts/${file}`, transcript);
   if (marks) chapters[id] = marks;
   talk.about ??= abouts[id];
+}
+
+for (const [id, start] of Object.entries(starts)) {
+  if (start.startsAt) await checkStart(id, start.startsAt);
+  Object.assign(talkOf(id), start);
 }
 
 await save(CHAPTERS, chapters);

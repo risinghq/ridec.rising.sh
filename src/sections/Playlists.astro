@@ -1,0 +1,66 @@
+---
+import TalkCards from "../components/TalkCards.astro";
+import { playlists } from "../data/playlists";
+import { duration } from "../data/talks";
+---
+
+<div class="playlists">
+  {playlists.map(({ id, name, about, talks }) => (
+    <section id={id} aria-labelledby={`${id}-titulo`}>
+      <header>
+        <h2 id={`${id}-titulo`}>{name}</h2>
+        <p>
+          {about}
+          <span class="size">
+            {talks.length} charlas, {duration(talks)}
+          </span>
+        </p>
+      </header>
+      <TalkCards talks={talks} />
+    </section>
+  ))}
+</div>
+
+<style>
+  .playlists {
+    --between: clamp(56px, 6vw, 96px);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--between);
+    padding: var(--between) var(--edge);
+  }
+
+  section {
+    scroll-margin-top: 24px;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 8px 48px;
+    margin-bottom: 32px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
+  }
+
+  p {
+    max-width: 44ch;
+  }
+
+  .size {
+    display: block;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

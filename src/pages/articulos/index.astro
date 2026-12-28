@@ -1,8 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
 import Articles from "../../sections/Articles.astro";
-import Contact from "../../sections/Contact.astro";
-import Nav from "../../sections/Nav.astro";
 import Readings from "../../sections/Readings.astro";
 ---
 
@@ -10,10 +8,6 @@ import Readings from "../../sections/Readings.astro";
   title="Artículos | RIdeC"
   description="Artículos de física, química, biología y matemática escritos por la Red Interuniversitaria de Ciencias."
 >
-  <Nav />
-  <main>
-    <Readings heading="h1" />
-    <Articles />
-  </main>
-  <Contact />
+  <Readings heading="h1" />
+  <Articles />
 </Page>

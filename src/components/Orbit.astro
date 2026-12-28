@@ -7,9 +7,10 @@ type Props = {
   /** The playlist to light. Without one, the page's script lights them. */
   playlist?: Playlist;
   current?: Talk;
+  class?: string;
 };
 
-const { playlist, current } = Astro.props;
+const { playlist, current, class: placed, ...rest } = Astro.props;
 
 const drawn = (playlist ? [playlist] : playlists).map((entry) => {
   const first = route.indexOf(entry.talks[0]);
@@ -22,7 +23,7 @@ const drawn = (playlist ? [playlist] : playlists).map((entry) => {
 });
 ---
 
-<div class="orbit">
+<div class:list={["orbit", placed]} {...rest}>
   <img src="/orbita.svg" alt="" width="540" height="540" />
   <svg viewBox={ORBIT_BOX} aria-hidden="true">
     {drawn.map(({ id, line, stops }) => (
@@ -95,12 +96,12 @@ const drawn = (playlist ? [playlist] : playlists).map((entry) => {
     transform: scale(1.25);
   }
 
-  a:global(.watched) .stop {
+  .watched .stop {
     fill: currentColor;
   }
 
   .current .stop,
-  a:global(.marked) .stop {
+  .marked .stop {
     fill: var(--strong);
     transform: scale(2.2);
   }

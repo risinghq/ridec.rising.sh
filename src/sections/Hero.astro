@@ -1,6 +1,7 @@
 ---
+import Button from "../components/Button.astro";
 import { talks } from "../data/talks";
-import Nav from "./Nav.astro";
+import Nav from "../layouts/Nav.astro";
 ---
 
 <header class="hero">
@@ -22,9 +23,7 @@ import Nav from "./Nav.astro";
       Somos la Red Interuniversitaria de Ciencias. Estudiantes y profesionales que fomentan las
       ciencias básicas en el Perú.
     </p>
-    <a class="action" href="/charlas/">
-      Ver las {talks.length} charlas
-    </a>
+    <Button class="action" href="/charlas/">Ver las {talks.length} charlas</Button>
   </div>
 </header>
 
@@ -115,17 +114,7 @@ import Nav from "./Nav.astro";
 
   .action {
     flex: none;
-    padding: 16px 28px;
-    background: var(--ink);
-    color: var(--sheet);
-    font-weight: 600;
-    text-decoration: none;
     pointer-events: auto;
-    transition: background-color 150ms ease-out;
-  }
-
-  .action:hover {
-    background: #34343f;
   }
 
   @media (max-width: 720px) {

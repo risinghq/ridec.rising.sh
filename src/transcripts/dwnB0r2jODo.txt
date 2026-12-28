@@ -1,7 +1,8 @@
 3		Ya estamos ahora sí. Sí, ya estamos. Vamos a esperar entonces unos dos minutos que se vayan conectando porque recién estamos en vivo. Te dejo a ti, Alexis.
 18	Alexis	Gracias. Buenas tardes, vamos a esperar unos minutos, por favor. Para que se vayan conectando. Solo un minuto más y comenzamos, cinco y tres.
 99		Mm-hmm.
-114	Alexis	Bueno, creo que ya podemos comenzar. Muy buenas tardes con todos de parte del grupo RIdeC. Gracias por acompañarnos en una versión más de nuestra serie Explorando Ciencias. En esta oportunidad tenemos como expositor invitado al licenciado Renato Tovar, que lo están viendo ahí. Muchas gracias, profesor, por estar con nosotros. Que nos trae la ponencia titulada Geometría del espacio-tiempo entre la realidad y la percepción.
+114	Alexis	Bueno, creo que ya podemos comenzar.
+117	Alexis	Muy buenas tardes con todos de parte del grupo RIdeC. Gracias por acompañarnos en una versión más de nuestra serie Explorando Ciencias. En esta oportunidad tenemos como expositor invitado al licenciado Renato Tovar, que lo están viendo ahí. Muchas gracias, profesor, por estar con nosotros. Que nos trae la ponencia titulada Geometría del espacio-tiempo entre la realidad y la percepción.
 143	Alexis	Les voy a comentar un poco sobre el profesor Tobar es licenciado en la Universidad Rusa de la Amistad de los Pueblos. Siguió estudios de maestría en la Universidad Cayetano de Heredia de Física, maestría en Física. Actualmente es profesor de la Universidad Nacional Mayores San Marcos y profesor de la Universidad Nacional de Ingeniería. El profesor es dedicado a los temas de relatividad y gravitación.
 170	Alexis	Buenas tardes, profesor.
 172	Renato Tovar	Buenas tardes, Alexis. Buenas tardes a todos los que están aquí presentes. Agradezco a RIdeC la invitación para poder dar. Bueno, exponer un punto de vista, porque esto es solamente un punto de vista que me parece que es interesante.

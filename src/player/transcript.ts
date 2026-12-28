@@ -11,7 +11,11 @@ export function mountTranscript(section: HTMLElement): void {
 
     // Only a new chapter opens, so one that the reader closed stays closed.
     const chapter = now?.closest("details");
-    if (chapter && chapter !== playing?.closest("details")) chapter.open = true;
+    const chapterBefore = playing?.closest("details");
+    if (chapter && chapter !== chapterBefore) chapter.open = true;
+
+    chapterBefore?.removeAttribute("data-playing");
+    chapter?.setAttribute("data-playing", "");
 
     playing?.removeAttribute("data-now");
     now?.setAttribute("data-now", "");

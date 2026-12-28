@@ -10,16 +10,24 @@ bun install
 bun run dev
 ```
 
-- An archive of 76 talks, each linked to its recording: `src/data/talks.json`
+- An archive of 76 talks, each linked to its recording: `src/data/talks.json`.
+  Many recordings open with people waiting: `startsAt` is the second of the
+  welcome, and `breaks` lists the long silences. The player skips both.
 - What is said in them and by whom, transcribed by a machine: `src/transcripts`
   holds one passage per line (second, name, text, split by tabs). The name is
   empty when the recording does not make it certain. The chapters are in
   `src/data/chapters.json`. `bun scripts/add-transcripts.ts FOLDER` checks new
-  ones and adds them.
+  ones and adds them, with the starts and breaks in the folder's `starts.json`.
 - The search that plays a talk at the second a word is said: `src/search`
 - Articles by members and articles that retell a talk, one Markdown file each:
   `src/articles`
 - The programme of JOPICF 2026: `src/data/jopicf.ts`
 - The attractor and its drawing: `src/lorenz`
+
+A page in `src/pages` only places sections in the frame of `src/layouts`. A
+section is one band of a page (`src/sections`), and `src/components` holds the
+parts that several bands share. Each one owns its styles. A parent sets only
+where a part goes, with a `class`. `src/layouts/tokens.css` holds the colours
+and sizes, and `base.css` what bare elements look like.
 
 A push to `master` deploys to <https://ridec.rising.sh>.

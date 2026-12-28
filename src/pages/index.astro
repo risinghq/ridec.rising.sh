@@ -1,7 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
 import Ask from "../sections/Ask.astro";
-import Contact from "../sections/Contact.astro";
 import Doors from "../sections/Doors.astro";
 import Hero from "../sections/Hero.astro";
 import Latest from "../sections/Latest.astro";
@@ -13,13 +12,10 @@ import Start from "../sections/Start.astro";
   title="RIdeC, Red Interuniversitaria de Ciencias"
   description="Estudiantes y profesionales que fomentan las ciencias básicas en el Perú. Mira nuestras charlas de física, química, biología y matemática."
 >
-  <Hero />
-  <main>
-    <Start />
-    <Doors />
-    <Readings />
-    <Ask />
-    <Latest />
-  </main>
-  <Contact />
+  <Hero slot="header" />
+  <Start />
+  <Doors />
+  <Readings />
+  <Ask />
+  <Latest />
 </Page>
