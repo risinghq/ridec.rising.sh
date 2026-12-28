@@ -38,8 +38,10 @@ const work = [
     {work.map(({ name, about, url, link }) => (
       <li>
         <h3>{name}</h3>
-        <p>{about}</p>
-        <a href={url}>{link}</a>
+        <div>
+          <p>{about}</p>
+          <a href={url}>{link}</a>
+        </div>
       </li>
     ))}
   </ul>
@@ -47,37 +49,44 @@ const work = [
 
 <style>
   section {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    gap: 32px var(--reading-gap);
     padding: var(--section) var(--edge);
   }
 
+  h2 {
+    font-size: var(--text-margin);
+  }
+
   ul {
-    margin-top: clamp(32px, 5vw, 72px);
+    max-width: calc(var(--reading) + 8rem);
     border-bottom: 2px solid var(--ink);
     list-style: none;
   }
 
   li {
     display: grid;
-    grid-template-columns: 2fr 3fr 13rem;
+    grid-template-columns: 12rem minmax(0, 1fr);
     align-items: baseline;
-    gap: 8px 48px;
-    padding: 24px 0;
+    gap: 8px 32px;
+    padding: 24px 0 16px;
     border-top: 2px solid var(--ink);
   }
 
   h3 {
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
+    font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.05;
   }
 
   p {
-    max-width: 46ch;
+    text-wrap: pretty;
   }
 
   a {
-    justify-self: end;
+    display: inline-block;
     padding-block: 10px;
     font-weight: 600;
   }
@@ -87,12 +96,9 @@ const work = [
   }
 
   @media (max-width: 860px) {
+    section,
     li {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    a {
-      justify-self: start;
     }
   }
 </style>

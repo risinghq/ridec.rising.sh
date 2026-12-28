@@ -272,9 +272,18 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
 
   .talk {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 16px clamp(32px, 5vw, 88px);
-    padding-block: 24px clamp(32px, 4vw, 56px);
+    grid-template-columns: var(--reading-columns);
+    gap: 16px var(--reading-gap);
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+
+  .about {
+    padding-top: 16px;
+  }
+
+  .about + div {
+    max-width: calc(5rem + var(--reading));
+    padding-top: 8px;
     border-top: 2px solid var(--ink);
   }
 
@@ -301,8 +310,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
 
   .moment {
     display: grid;
-    grid-template-columns: 4.5em minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: 5rem minmax(0, 1fr);
     padding-block: 10px;
     text-decoration: none;
   }
