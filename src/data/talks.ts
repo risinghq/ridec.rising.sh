@@ -74,13 +74,6 @@ export const series: Series[] = [
   },
 ];
 
-/** RIdeC's channel does not let other sites play these. */
-const onlyOnYouTube = new Set(["crsbKX06hg8"]);
-
-export function playsHere(talk: Talk): boolean {
-  return !onlyOnYouTube.has(talk.id);
-}
-
 export function talkUrl(talk: Talk): string {
   return `/charlas/${talk.slug}/`;
 }
@@ -89,13 +82,10 @@ export function startOf(talk: Talk): number {
   return talk.startsAt ?? 0;
 }
 
-export function youtubeUrl(talk: Talk, second = startOf(talk)): string {
-  return `https://www.youtube.com/watch?v=${talk.id}${second > 0 ? `&t=${second}s` : ""}`;
-}
-
-/** Plays the talk from a second, for a link on the talk's own page. */
-export function secondUrl(talk: Talk, second: number): string {
-  return playsHere(talk) ? `#ver-${second}` : youtubeUrl(talk, second);
+/** For a visitor whose browser cannot play the talk on its page. */
+export function youtubeUrl(talk: Talk): string {
+  const start = startOf(talk);
+  return `https://www.youtube.com/watch?v=${talk.id}${start > 0 ? `&t=${start}s` : ""}`;
 }
 
 export function seriesOf(talk: Talk): Series {

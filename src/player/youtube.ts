@@ -13,6 +13,7 @@ type PlayerOptions = {
   events: {
     onReady(event: { target: YouTubePlayer }): void;
     onStateChange(event: { data: number }): void;
+    onError(event: { data: number }): void;
   };
 };
 
@@ -30,6 +31,14 @@ declare global {
 export const ENDED = 0;
 export const PLAYING = 1;
 export const PAUSED = 2;
+
+const GONE = 100;
+const EMBEDDING_OFF = [101, 150];
+
+/** Whether the video can play on no site but YouTube, so that a retry is useless. */
+export function isRefused(error: number): boolean {
+  return error === GONE || EMBEDDING_OFF.includes(error);
+}
 
 /** Loads YouTube's script. Call it only after someone asks for a video. */
 export function loadYouTube(): Promise<YouTubeApi> {

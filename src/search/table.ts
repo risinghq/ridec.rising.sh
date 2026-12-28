@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { route } from "../data/playlists";
-import { playsHere, talkUrl, year, youtubeUrl, type Talk } from "../data/talks";
+import { talkUrl, year, type Talk } from "../data/talks";
 import { passagesOf } from "../data/transcripts";
 import { gapsOf, packPlaces, type Places } from "./packing";
 import {
@@ -76,7 +76,6 @@ export function searchTable(): SearchTable {
     stop: route.indexOf(talk),
     starts: gapsOf(passagesOf(talk).map(({ second }) => second)),
     seconds: talk.seconds,
-    youtube: playsHere(talk) ? undefined : youtubeUrl(talk, 0),
   }));
 
   const starts = [...wordFiles.keys()].filter((name) => name.length <= START_LETTERS);

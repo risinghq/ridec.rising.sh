@@ -7,6 +7,5 @@ export function clock(seconds: number): string {
 
 /** Opens the talk at a second. */
 export function momentUrl(talk: SpokenTalk, second: number): string {
-  const start = Math.floor(second);
-  return talk.youtube ? `${talk.youtube}&t=${start}s` : `${talk.url}#ver-${start}`;
+  return `${talk.url}#ver-${Math.floor(second)}`;
 }

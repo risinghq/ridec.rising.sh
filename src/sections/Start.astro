@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import PlayBadge from "../components/PlayBadge.astro";
 import { playlists, route } from "../data/playlists";
 import { posterOf } from "../data/posters";
-import { duration, playsHere, talkUrl } from "../data/talks";
+import { duration, talkUrl } from "../data/talks";
 
 const first = route[0];
 ---
@@ -12,7 +12,7 @@ const first = route[0];
   <h2 id="empieza">Empieza por los meteoritos</h2>
 
   <div class="columns">
-    <a class="first" href={`${talkUrl(first)}${playsHere(first) ? "#ver" : ""}`}>
+    <a class="first" href={`${talkUrl(first)}#ver`}>
       <Image
         src={posterOf(first)}
         alt=""

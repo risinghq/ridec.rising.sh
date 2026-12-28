@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { playlists, type Playlist } from "../data/playlists";
 import { posterOf } from "../data/posters";
-import { duration, playsHere, talkUrl, type Talk } from "../data/talks";
+import { duration, talkUrl, type Talk } from "../data/talks";
 
 type Props = {
   playlist: Playlist;
@@ -26,7 +26,7 @@ const next = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
     {playlist.talks.map((talk) => (
       <li class:list={{ current: talk === current }}>
         <a
-          href={`${talkUrl(talk)}${playsHere(talk) ? "#ver" : ""}`}
+          href={`${talkUrl(talk)}#ver`}
           data-talk={talk.id}
           aria-current={talk === current ? "page" : undefined}
         >

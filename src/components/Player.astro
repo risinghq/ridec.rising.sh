@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { posterOf } from "../data/posters";
-import { duration, playsHere, startOf, talkUrl, youtubeUrl, type Talk } from "../data/talks";
+import { duration, startOf, talkUrl, youtubeUrl, type Talk } from "../data/talks";
 import PlayBadge from "./PlayBadge.astro";
 
 type Props = {
@@ -12,13 +12,12 @@ type Props = {
 };
 
 const { talk, next, class: placed, ...rest } = Astro.props;
-const here = playsHere(talk);
 ---
 
 <div
   class:list={["player", placed]}
   id="ver"
-  data-player={here ? talk.id : undefined}
+  data-player={talk.id}
   data-seconds={talk.seconds}
   data-start={startOf(talk)}
   data-breaks={JSON.stringify(talk.breaks ?? [])}
@@ -36,20 +35,36 @@ const here = playsHere(talk);
         fetchpriority="high"
       />
       <PlayBadge class="play">
-        <span data-label>{here ? "Ver la charla" : "Ver en YouTube"}</span>
+        <span data-label>Ver la charla</span>
         <span class="time">{duration([talk])}</span>
       </PlayBadge>
     </a>
 
     {next && (
-      <div class="next" data-next hidden>
+      <div class="cover" data-next hidden>
         <p>Sigue en la órbita</p>
-        <a href={`${talkUrl(next)}${playsHere(next) ? "#ver" : ""}`}>{next.title}</a>
+        <a href={`${talkUrl(next)}#ver`}>{next.title}</a>
         <button type="button" data-again>
           Ver otra vez
         </button>
       </div>
     )}
+
+    <div class="cover" data-failed role="alert" hidden>
+      <p class="trouble">El video no cargó</p>
+      <p>Revisa tu conexión. Un bloqueador de anuncios también puede detenerlo.</p>
+      <button type="button" data-retry>
+        Probar otra vez
+      </button>
+    </div>
+
+    <div class="cover" data-refused role="alert" hidden>
+      <p class="trouble">Este video todavía no se puede ver aquí</p>
+      <p>Por ahora, el canal de RIdeC solo permite verlo en YouTube.</p>
+      <a class="elsewhere" href={youtubeUrl(talk)}>
+        Abrir en YouTube
+      </a>
+    </div>
 
     <button class="hide" type="button" data-hide>
       Ocultar video
@@ -151,7 +166,7 @@ const here = playsHere(talk);
     pointer-events: none;
   }
 
-  .next {
+  .cover {
     --focus: var(--ink);
 
     position: absolute;
@@ -167,28 +182,33 @@ const here = playsHere(talk);
     color: var(--ink);
   }
 
-  .next[hidden] {
+  .cover[hidden] {
     display: none;
   }
 
-  .next p {
+  .cover p {
     font-weight: 600;
   }
 
-  .next a {
+  .cover .trouble,
+  [data-next] a {
     max-width: 20ch;
     font-size: clamp(1.5rem, 0.8rem + 3vw, 3.75rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.02;
+  }
+
+  [data-next] a {
     text-decoration-thickness: 0.05em;
   }
 
-  .next a:hover {
+  [data-next] a:hover {
     text-decoration-thickness: 0.1em;
   }
 
-  .next button {
+  .cover button,
+  .elsewhere {
     padding: 10px 0;
     border: 0;
     background: none;

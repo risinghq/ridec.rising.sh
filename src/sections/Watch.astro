@@ -3,7 +3,7 @@ import Player from "../components/Player.astro";
 import PlaylistNav from "../components/Playlist.astro";
 import { articlesAbout, articleUrl } from "../data/articles";
 import { playlistOf, route } from "../data/playlists";
-import { factsOf, youtubeUrl, type Talk } from "../data/talks";
+import { factsOf, type Talk } from "../data/talks";
 
 type Props = {
   talk: Talk;
@@ -23,12 +23,13 @@ const articles = await articlesAbout(talk);
       <p class="facts">{factsOf(talk)}</p>
       {talk.about && <p class="about">{talk.about}</p>}
     </div>
-    <p class="links">
-      {articles.map((article) => (
-        <a href={articleUrl(article)}>Leer «{article.data.title}»</a>
-      ))}
-      <a href={youtubeUrl(talk)}>Ver en YouTube</a>
-    </p>
+    {articles.length > 0 && (
+      <p class="links">
+        {articles.map((article) => (
+          <a href={articleUrl(article)}>Leer «{article.data.title}»</a>
+        ))}
+      </p>
+    )}
   </div>
 
   <PlaylistNav class="list" playlist={playlistOf(talk)} current={talk} />

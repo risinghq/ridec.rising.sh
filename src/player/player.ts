@@ -1,7 +1,7 @@
 import type { Break } from "../data/talks";
 import { mountDock } from "./dock";
 import { resumeAt, saveProgress } from "./progress";
-import { ENDED, loadYouTube, PAUSED, PLAYING, type YouTubePlayer } from "./youtube";
+import { ENDED, isRefused, loadYouTube, PAUSED, PLAYING, type YouTubePlayer } from "./youtube";
 
 const SAVE_EVERY_MS = 5000;
 const TELL_EVERY_MS = 500;
@@ -9,7 +9,13 @@ const TELL_EVERY_MS = 500;
 /** "#ver" plays the talk, and "#ver-754" plays it from that second. */
 const ASKS_TO_PLAY = /^#ver(?:-(\d+))?$/;
 
-/** Turns the poster, a link to YouTube, into a player on the page. */
+/** "?t=754" does the same in the addresses that search engines keep, which drop the hash. */
+function secondInAddress(): number | undefined {
+  const second = Number(new URLSearchParams(location.search).get("t"));
+  return second > 0 ? second : undefined;
+}
+
+/** Turns the poster into a player on the page. */
 export function mountPlayer(element: HTMLElement): void {
   const { player: id = "", seconds, start, breaks = "[]", heading = "" } = element.dataset;
   const length = Number(seconds);
@@ -20,6 +26,8 @@ export function mountPlayer(element: HTMLElement): void {
   const poster = element.querySelector<HTMLAnchorElement>("[data-play]")!;
   const label = element.querySelector<HTMLElement>("[data-label]")!;
   const nextCard = element.querySelector<HTMLElement>("[data-next]");
+  const failed = element.querySelector<HTMLElement>("[data-failed]")!;
+  const refused = element.querySelector<HTMLElement>("[data-refused]")!;
   const dock = mountDock(element);
   let video: YouTubePlayer | undefined;
   let saving: number | undefined;
@@ -83,7 +91,28 @@ export function mountPlayer(element: HTMLElement): void {
     player.playVideo();
   }
 
+  /** Leaves the player as it was before the video, so the next play loads it again. */
+  function giveUp(): void {
+    video?.getIframe().remove();
+    video = undefined;
+    askedMeanwhile = undefined;
+    delete element.dataset.loading;
+
+    failed.hidden = false;
+    dock(false);
+  }
+
+  function followError(error: number): void {
+    if (isRefused(error)) {
+      refused.hidden = false;
+      dock(false);
+    } else {
+      giveUp();
+    }
+  }
+
   async function load(start: number): Promise<void> {
+    failed.hidden = true;
     element.dataset.loading = "true";
     label.textContent = "Cargando el video";
     dock(true);
@@ -100,10 +129,11 @@ export function mountPlayer(element: HTMLElement): void {
         events: {
           onReady: ({ target }) => showVideo(target),
           onStateChange: ({ data }) => followState(data),
+          onError: ({ data }) => followError(data),
         },
       });
     } catch {
-      location.assign(poster.href);
+      giveUp();
     }
   }
 
@@ -142,6 +172,7 @@ export function mountPlayer(element: HTMLElement): void {
     play();
   });
 
+  element.querySelector("[data-retry]")!.addEventListener("click", () => play());
   element.querySelector("[data-again]")?.addEventListener("click", () => play(talkStart));
 
   // Handled here and not by the hash, so the same moment can be played twice.
@@ -156,5 +187,6 @@ export function mountPlayer(element: HTMLElement): void {
   window.addEventListener("hashchange", () => playIfAsked(location.hash));
 
   offerToResume();
-  playIfAsked(location.hash);
+  const second = secondInAddress();
+  if (!playIfAsked(location.hash) && second !== undefined) play(second);
 }
