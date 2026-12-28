@@ -22,6 +22,22 @@ function copyOf(template: HTMLTemplateElement): HTMLElement {
   return template.content.firstElementChild!.cloneNode(true) as HTMLElement;
 }
 
+/** Runs one click at a time, since a second one would add the same items while the first loads. */
+function onClick(button: HTMLElement, act: () => Promise<void>): void {
+  let busy = false;
+
+  button.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
+
+    try {
+      await act();
+    } finally {
+      busy = false;
+    }
+  });
+}
+
 export function mountResults(section: HTMLElement): (found: Found) => Promise<void> {
   const list = part(section, "list");
   const more = part(section, "more");
@@ -78,7 +94,7 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
     others.hidden = rest.length === 0;
     others.textContent =
       rest.length === 1 ? "Ver 1 momento más" : `Ver ${rest.length} momentos más`;
-    others.addEventListener("click", async () => {
+    onClick(others, async () => {
       const next = moments.children.length;
       await show(rest);
       others.hidden = true;
@@ -100,7 +116,7 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
     return items;
   }
 
-  more.addEventListener("click", async () => {
+  onClick(more, async () => {
     const items = await showMore();
     list.append(...items);
     items[0]?.querySelector("a")?.focus();
