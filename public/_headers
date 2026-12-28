@@ -1,0 +1,9 @@
+# The address of each of these files changes when its content does.
+/_astro/*
+  Cache-Control: public, max-age=31556952, immutable
+
+/palabras/*
+  Cache-Control: public, max-age=31556952, immutable
+
+/dichos/*
+  Cache-Control: public, max-age=31556952, immutable

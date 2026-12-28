@@ -1,16 +1,26 @@
-import { find, type Found } from "./find";
+import { find, prepare, type Found } from "./find";
+import { fromGaps } from "./packing";
 import { mountResults } from "./results";
 import { sparksOn } from "./sparks";
 import type { SearchTable } from "./words";
 
-const TYPING_PAUSE_MS = 180;
+const TYPING_PAUSE_MS = 120;
+
+/** A search that takes longer than this says that it is working. */
+const PATIENCE_MS = 300;
+
+function readTable(page: HTMLElement): SearchTable {
+  const table: SearchTable = JSON.parse(page.querySelector("[data-table]")!.textContent!);
+  const talks = table.talks.map((talk) => ({ ...talk, starts: fromGaps(talk.starts) }));
+  return { ...table, talks };
+}
 
 function countOf(number: number, one: string, many: string): string {
   return number === 1 ? `1 ${one}` : `${number} ${many}`;
 }
 
 export function mountSearch(page: HTMLElement): void {
-  const table: SearchTable = JSON.parse(page.querySelector("[data-table]")!.textContent!);
+  const table = readTable(page);
   const form = page.querySelector("form")!;
   const input = form.querySelector("input")!;
   const answer = page.querySelector<HTMLElement>("[data-answer]")!;
@@ -42,10 +52,15 @@ export function mountSearch(page: HTMLElement): void {
     if (question === latest) return;
     latest = question;
 
+    const slow = window.setTimeout(() => {
+      if (question === latest) answer.textContent = `Buscando «${question}»…`;
+    }, PATIENCE_MS);
+
     try {
       const found = await find(question, table);
       if (question !== latest) return;
 
+      window.clearTimeout(slow);
       answer.textContent = describe(question, found);
       caption.textContent = "";
       showSparks(found.talks);
@@ -53,7 +68,9 @@ export function mountSearch(page: HTMLElement): void {
     } catch {
       if (question !== latest) return;
       latest = "";
-      answer.textContent = "No se pudo buscar. Revisa tu conexión y presiona Enter otra vez.";
+      answer.textContent = "No se pudo buscar. Revisa tu conexión y recarga la página.";
+    } finally {
+      window.clearTimeout(slow);
     }
   }
 
@@ -69,6 +86,7 @@ export function mountSearch(page: HTMLElement): void {
 
   input.addEventListener("input", () => {
     fitWord();
+    prepare(input.value, table);
     window.clearTimeout(typing);
     typing = window.setTimeout(() => {
       remember();

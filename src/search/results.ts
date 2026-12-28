@@ -1,4 +1,5 @@
-import { saidIn, type Found, type FoundTalk } from "./find";
+import { saidAt } from "./files";
+import type { Found, FoundTalk } from "./find";
 import { clock, momentUrl } from "./moment";
 import type { Marker } from "./phrase";
 import type { Said, SpokenTalk } from "./words";
@@ -59,26 +60,27 @@ export function mountResults(section: HTMLElement): (found: Found) => Promise<vo
   }
 
   async function talkItem({ talk, passages }: FoundTalk): Promise<HTMLElement> {
-    const said = await saidIn(talk);
     const item = copyOf(talkTemplate);
     const moments = part(item, "moments");
     const others = part(item, "others");
-    const show = (some: number[]) =>
-      moments.append(...some.map((passage) => moment(talk, passage, said[passage])));
+    const show = async (some: number[]) => {
+      const said = await Promise.all(some.map((passage) => saidAt(talk, passage)));
+      moments.append(...some.map((passage, at) => moment(talk, passage, said[at])));
+    };
 
     const title = part(item, "title") as HTMLAnchorElement;
     title.href = talk.url;
     title.textContent = talk.title;
     part(item, "facts").textContent = talk.facts;
 
-    show(passages.slice(0, MOMENTS_AT_ONCE));
+    await show(passages.slice(0, MOMENTS_AT_ONCE));
     const rest = passages.slice(MOMENTS_AT_ONCE);
     others.hidden = rest.length === 0;
     others.textContent =
       rest.length === 1 ? "Ver 1 momento más" : `Ver ${rest.length} momentos más`;
-    others.addEventListener("click", () => {
+    others.addEventListener("click", async () => {
       const next = moments.children.length;
-      show(rest);
+      await show(rest);
       others.hidden = true;
       moments.children[next].querySelector("a")!.focus();
     });
