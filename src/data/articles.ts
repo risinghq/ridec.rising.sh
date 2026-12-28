@@ -32,9 +32,12 @@ export async function readings(): Promise<Article[]> {
   return articles.filter((article) => article.data.fromTalk);
 }
 
-export async function readingOf(talk: Talk): Promise<Article | undefined> {
-  const articles = await readings();
-  return articles.find((article) => article.data.fromTalk?.talk === talk.id);
+/** What to read about a talk: the article that retells it, then the related ones. */
+export async function articlesAbout(talk: Talk): Promise<Article[]> {
+  const articles = await newestFirst();
+  const retelling = articles.filter((article) => article.data.fromTalk?.talk === talk.id);
+  const related = articles.filter((article) => article.data.related.includes(talk.id));
+  return [...retelling, ...related];
 }
 
 async function writtenByMembers(): Promise<Article[]> {
@@ -55,4 +58,12 @@ export async function articlesBySubject(): Promise<Subject[]> {
   return [...subjects]
     .map(([name, group]) => ({ name, articles: group }))
     .sort((a, b) => b.articles.length - a.articles.length);
+}
+
+/** The article below this one on the articles page. The last leads to the first. */
+export async function articleAfter(article: Article): Promise<Article> {
+  const subjects = await articlesBySubject();
+  const all = [...(await readings()), ...subjects.flatMap((subject) => subject.articles)];
+  const place = all.findIndex(({ id }) => id === article.id);
+  return all[(place + 1) % all.length];
 }

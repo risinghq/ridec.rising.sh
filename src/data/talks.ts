@@ -82,11 +82,22 @@ export function seriesOf(talk: Talk): Series {
   return series.find((entry) => entry.id === talk.series)!;
 }
 
+export function talkById(id: string): Talk {
+  const talk = talks.find((candidate) => candidate.id === id);
+  if (!talk) throw new Error(`The talk ${id} is not in talks.json`);
+  return talk;
+}
+
+/** Two people can give a talk together. */
+export function speakersOf(talk: Talk): string[] {
+  return talk.speaker?.split(" y ") ?? [];
+}
+
 export function year(talk: Talk): string {
   return talk.heldIn ? String(talk.heldIn) : `publicada en ${talk.published.slice(0, 4)}`;
 }
 
 export function duration(someTalks: Talk[]): string {
   const minutes = Math.round(someTalks.reduce((sum, talk) => sum + talk.seconds, 0) / 60);
-  return minutes < 100 ? `${minutes} min` : `${Math.round(minutes / 60)} horas`;
+  return minutes < 100 ? `${minutes}\u00a0min` : `${Math.round(minutes / 60)}\u00a0horas`;
 }

@@ -3,6 +3,7 @@ title: "Agujeros negros: aspectos históricos"
 author: "Alvaro Escudero"
 date: 2023-02-01
 subject: física
+related: [crsbKX06hg8, dwnB0r2jODo]
 ---
 
 ## ¿Qué son los agujeros negros?

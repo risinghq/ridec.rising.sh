@@ -4,6 +4,7 @@ import { writtenOn, type Article } from "../../data/articles";
 import { posterOf } from "../../data/posters";
 import { talks, talkUrl } from "../../data/talks";
 import Page from "../../layouts/Page.astro";
+import AfterArticle from "../../sections/AfterArticle.astro";
 import Contact from "../../sections/Contact.astro";
 import Nav from "../../sections/Nav.astro";
 import Player from "../../sections/Player.astro";
@@ -49,6 +50,7 @@ const { Content } = await render(article);
         </div>
       </div>
     </article>
+    <AfterArticle article={article} />
   </main>
   <Contact />
 </Page>

@@ -1,0 +1,86 @@
+---
+import { articleAfter, articleUrl, type Article } from "../data/articles";
+import { talkById } from "../data/talks";
+import TalkCards from "./TalkCards.astro";
+
+type Props = {
+  article: Article;
+};
+
+const { article } = Astro.props;
+const related = article.data.related.map(talkById);
+const next = await articleAfter(article);
+---
+
+{related.length > 0 && (
+  <section aria-labelledby="ver-tambien">
+    <h2 id="ver-tambien">Para seguir en video</h2>
+    <TalkCards talks={related} />
+  </section>
+)}
+
+<a class="next" href={articleUrl(next)}>
+  <span>Siguiente artículo</span>
+  <strong>{next.data.title}</strong>
+</a>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) 3fr;
+    gap: 28px 48px;
+    padding: 0 var(--edge) var(--section);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  /* Two cards keep the width of the text above them. */
+  section :global(ul) {
+    max-width: 40rem;
+  }
+
+  .next {
+    display: block;
+    padding: clamp(32px, 4vw, 64px) var(--edge);
+    background: var(--ink);
+    color: var(--sheet);
+    text-decoration: none;
+  }
+
+  .next span {
+    display: block;
+    color: #c3c5d2;
+    font-weight: 500;
+  }
+
+  .next strong {
+    display: block;
+    max-width: 28ch;
+    margin-top: 8px;
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .next:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .next:focus-visible {
+    outline-color: var(--sheet);
+    outline-offset: -8px;
+  }
+
+  @media (max-width: 860px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

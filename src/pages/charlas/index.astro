@@ -1,13 +1,12 @@
 ---
-import { Image } from "astro:assets";
 import { playlists, route } from "../../data/playlists";
-import { posterOf } from "../../data/posters";
-import { duration, talkUrl, year } from "../../data/talks";
+import { duration } from "../../data/talks";
 import Page from "../../layouts/Page.astro";
 import Ask from "../../sections/Ask.astro";
 import Contact from "../../sections/Contact.astro";
 import Nav from "../../sections/Nav.astro";
 import Orbit from "../../sections/Orbit.astro";
+import TalkCards from "../../sections/TalkCards.astro";
 ---
 
 <Page
@@ -53,24 +52,7 @@ import Orbit from "../../sections/Orbit.astro";
             </span>
           </p>
         </header>
-        <ol tabindex="0" aria-labelledby={`${playlist.id}-titulo`}>
-          {playlist.talks.map((talk) => (
-            <li>
-              <a href={talkUrl(talk)} data-talk={talk.id}>
-                <Image
-                  src={posterOf(talk)}
-                  alt=""
-                  widths={[320, 640]}
-                  sizes="(max-width: 720px) 74vw, 320px"
-                />
-                <span class="title">{talk.title}</span>
-                <span class="facts">
-                  {[talk.speaker, year(talk), duration([talk])].filter(Boolean).join(", ")}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <TalkCards talks={playlist.talks} />
       </section>
     ))}
   </main>
@@ -105,7 +87,7 @@ import Orbit from "../../sections/Orbit.astro";
 
   function offerToResume(): void {
     const id = lastUnfinished();
-    const link = document.querySelector<HTMLAnchorElement>(`ol [data-talk="${id}"]`);
+    const link = document.querySelector<HTMLAnchorElement>(`section [data-talk="${id}"]`);
     const resume = chooser.querySelector<HTMLAnchorElement>("[data-resume]")!;
     if (!id || !link) return;
 
@@ -195,7 +177,7 @@ import Orbit from "../../sections/Orbit.astro";
   }
 
   section {
-    padding-bottom: clamp(56px, 6vw, 96px);
+    padding: 0 var(--edge) clamp(56px, 6vw, 96px);
     scroll-margin-top: 24px;
   }
 
@@ -204,7 +186,7 @@ import Orbit from "../../sections/Orbit.astro";
     grid-template-columns: 3fr 2fr;
     align-items: end;
     gap: 8px 48px;
-    margin-inline: var(--edge);
+    margin-bottom: 32px;
     padding-top: 20px;
     border-top: 2px solid var(--ink);
   }
@@ -220,64 +202,6 @@ import Orbit from "../../sections/Orbit.astro";
   .size {
     display: block;
     color: var(--ink-soft);
-  }
-
-  ol {
-    display: flex;
-    gap: 24px;
-    margin-top: 28px;
-    padding: 4px var(--edge) 16px;
-    overflow-x: auto;
-    list-style: none;
-    scroll-padding-inline: var(--edge);
-    scroll-snap-type: x proximity;
-    scrollbar-color: var(--ink) transparent;
-    scrollbar-width: thin;
-  }
-
-  li {
-    min-width: 0;
-  }
-
-  ol li {
-    flex: 0 0 min(74vw, 320px);
-    scroll-snap-align: start;
-  }
-
-  ol a {
-    display: block;
-    text-decoration: none;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .title {
-    display: block;
-    margin-top: 12px;
-    font-weight: 600;
-    line-height: 1.25;
-    text-wrap: pretty;
-  }
-
-  ol a:hover .title {
-    color: var(--strong-deep);
-    text-decoration: underline;
-  }
-
-  .facts {
-    display: block;
-    margin-top: 4px;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.35;
-  }
-
-  .watched .facts::after {
-    content: ", vista";
   }
 
   @media (max-width: 860px) {

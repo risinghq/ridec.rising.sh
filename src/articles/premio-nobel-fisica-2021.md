@@ -3,6 +3,7 @@ title: "Premio Nobel de Física 2021: los sistemas físicos complejos"
 author: "Camila Suarez"
 date: 2022-01-01
 subject: física
+related: [kFyPd4YgY7g, URP_SpSCExM]
 ---
 
 📌 Syukuro Manabe, Klaus Hasselmann y Giorgio Parisi fueron galardonados este año con el Premio Nobel de Física 2021 por sus contribuciones innovadoras a nuestra comprensión de los sistemas físicos. A los dos primeros se les otorgó un cuarto del premio, y a Parisi, la mitad.

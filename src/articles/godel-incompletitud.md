@@ -3,6 +3,7 @@ title: "Teorema de incompletitud de Gödel: ¿las matemáticas tienen contradicc
 author: "Comisión de Redes"
 date: 2021-11-14
 subject: matemática
+related: [hT0sZ2Fryos, uaJB-GMw3SE]
 ---
 
 ¿Te imaginas despertar y que todo lo que hayas experimentado sea parte de tu imaginación? ¿Qué es lo que hace válido la realidad?
