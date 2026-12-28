@@ -1,0 +1,33 @@
+{
+  "name": "@ridec/editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "bun run seed && astro build",
+    "check": "bun run seed && astro check",
+    "seed": "bun scripts/make-seed.ts",
+    "deploy": "bun run build && cf deploy --prebuilt"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.10",
+    "@emdash-cms/cloudflare": "^1.8.0",
+    "astro": "^7.5.3",
+    "emdash": "^1.8.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20260820.1",
+    "@types/node": "^26.0.0",
+    "cf": "^1.1.0",
+    "typescript": "5",
+    "wrangler": "^4.177.0"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
+  }
+}

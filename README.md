@@ -10,14 +10,28 @@ bun install
 bun run dev
 ```
 
-- An archive of 76 talks, each linked to its recording: `src/data/talks.json`.
-  Many recordings open with people waiting: `startsAt` is the second of the
-  welcome, and `breaks` lists the long silences. The player skips both.
-- What is said in them and by whom, transcribed by a machine: `src/transcripts`
-  holds one passage per line (second, name, text, split by tabs). The name is
-  empty when the recording does not make it certain. The chapters are in
-  `src/data/chapters.json`. `bun scripts/add-transcripts.ts FOLDER` checks new
-  ones and adds them, with the starts and breaks in the folder's `starts.json`.
+- `apps/site` is the website. It is static and builds from the files in this
+  repository.
+- `apps/editor` is where RIdeC writes: [EmDash](https://emdashcms.com) on a
+  Cloudflare Worker, with a database and a bucket for pictures.
+
+A push to `master` deploys the site to <https://ridec.rising.sh>.
+
+## The site
+
+These paths start at `apps/site`.
+
+- An archive of recorded talks: `src/data/talks.json`. Many recordings open with
+  people waiting: `startsAt` is the second of the welcome, and `breaks` lists
+  the long silences. The player skips both.
+- The lists the talks are watched in: `src/data/playlists.json`. Each talk is in
+  one list.
+- What is said in the talks and by whom, transcribed by a machine:
+  `src/transcripts` holds one passage per line (second, name, text, split by
+  tabs). The name is empty when the recording does not make it certain. The
+  chapters are in `src/data/chapters.json`. `bun scripts/add-transcripts.ts
+  FOLDER` checks new ones and adds them, with the starts and breaks in the
+  folder's `starts.json`.
 - The search that plays a talk at the second a word is said: `src/search`
 - Articles by members and articles that retell a talk, one Markdown file each:
   `src/articles`
@@ -34,4 +48,33 @@ parts that several bands share. Each one owns its styles. A parent sets only
 where a part goes, with a `class`. `src/layouts/tokens.css` holds the colours
 and sizes, and `base.css` what bare elements look like.
 
-A push to `master` deploys to <https://ridec.rising.sh>.
+## The editor
+
+The editor is not online yet. `bun run editor` starts it on this computer, with
+its own database. Open `/_emdash/admin` there: the terminal prints a link that
+signs you in. With a new database the first try loads the content for half a
+minute and ends in an error. Open the link again.
+
+`scripts/model.ts` says what people can write, and `scripts/make-seed.ts` fills
+a new editor with what the site has today.
+
+The site never asks the editor for anything while people read it. The editor
+shows what is published at `/contenido.json`, and `bun run sync EDITOR_URL`
+writes that to `talks.json`, `people.json`, `playlists.json` and `src/articles`,
+and gets the poster of a new talk from YouTube. The `content` workflow does this
+every 15 minutes, checks that the site builds, commits what changed and deploys
+it. It does nothing until the repository variable `EDITOR_URL` has the address
+of the editor.
+
+Once it does, change talks, people, lists and articles in the editor only. The
+next sync overwrites what was changed here, including the starts, breaks and
+descriptions that `add-transcripts.ts` writes. Transcripts and chapters stay in
+this repository.
+
+To put the editor online:
+
+1. `bun run --filter @ridec/editor deploy`.
+2. Open its address at once and create the first account. The first person to do
+   so becomes the administrator.
+3. Choose to include the sample content: that is the content of the site.
+4. Set `EDITOR_URL` and start the `content` workflow by hand.

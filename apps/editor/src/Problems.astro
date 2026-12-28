@@ -1,0 +1,43 @@
+---
+type Props = {
+  problems: string[];
+};
+
+const { problems } = Astro.props;
+---
+
+{problems.length > 0 && (
+  <section>
+    <h2>Por corregir</h2>
+    <ul>
+      {problems.map((problem) => (
+        <li>{problem}</li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  section {
+    display: grid;
+    gap: 12px;
+    justify-self: stretch;
+    margin-top: 24px;
+  }
+
+  h2 {
+    font-size: var(--text-title);
+    letter-spacing: -0.01em;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  li {
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: var(--text-small);
+    overflow-wrap: anywhere;
+  }
+</style>

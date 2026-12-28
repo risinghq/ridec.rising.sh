@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "types": ["node"], "jsx": "react-jsx", "resolveJsonModule": true },
+  "include": ["src", "scripts", ".astro/types.d.ts", ".cloudflare/types/index.d.ts", "emdash-env.d.ts"]
+}
