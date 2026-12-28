@@ -1,0 +1,51 @@
+---
+import Button from "../components/Button.astro";
+import PeopleList from "../components/PeopleList.astro";
+import { speakersByPlaylist, writers, type Person } from "../data/people";
+
+type Props = {
+  person: Person;
+};
+
+const { person } = Astro.props;
+const circle = speakersByPlaylist().find(({ people }) => people.includes(person));
+const others = (circle?.people ?? writers).filter((other) => other !== person);
+---
+
+<section aria-labelledby="mas-personas">
+  <h2 id="mas-personas">{circle?.playlist.name ?? "También escriben"}</h2>
+  <div class="others">
+    {others.length > 0 && <PeopleList class="list" people={others} />}
+    <Button href="/personas/">Ver a todas las personas</Button>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    gap: 28px var(--reading-gap);
+    padding: 0 var(--edge) var(--section);
+  }
+
+  h2 {
+    max-width: 14ch;
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .others {
+    max-width: 52rem;
+  }
+
+  .list {
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 860px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

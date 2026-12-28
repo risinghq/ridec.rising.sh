@@ -1,0 +1,13 @@
+---
+import { trail } from "../../data/things";
+import Page from "../../layouts/Page.astro";
+import People from "../../sections/People.astro";
+---
+
+<Page
+  title="Personas"
+  description="Quién investiga qué: las personas que contaron su trabajo en las charlas de la Red Interuniversitaria de Ciencias, por tema."
+  things={[trail({ name: "Personas", path: "/personas/" })]}
+>
+  <People />
+</Page>

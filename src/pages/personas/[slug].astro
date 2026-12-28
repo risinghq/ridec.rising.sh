@@ -1,0 +1,27 @@
+---
+import { introductionOf, people, personUrl, type Person } from "../../data/people";
+import { profileOf, trail } from "../../data/things";
+import Page from "../../layouts/Page.astro";
+import Profile from "../../sections/Profile.astro";
+import SamePlaylist from "../../sections/SamePlaylist.astro";
+
+export function getStaticPaths() {
+  return people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+}
+
+type Props = { person: Person };
+
+const { person } = Astro.props;
+---
+
+<Page
+  title={person.name}
+  description={introductionOf(person)}
+  things={[
+    profileOf(person),
+    trail({ name: "Personas", path: "/personas/" }, { name: person.name, path: personUrl(person) }),
+  ]}
+>
+  <Profile person={person} />
+  <SamePlaylist person={person} />
+</Page>

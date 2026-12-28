@@ -1,0 +1,62 @@
+---
+import PeopleList from "../components/PeopleList.astro";
+import { speakersByPlaylist, writers } from "../data/people";
+
+const circles = speakersByPlaylist();
+---
+
+<section>
+  <h1>Quién investiga qué</h1>
+
+  {circles.map(({ playlist, people }) => (
+    <div class="circle">
+      <h2>{playlist.name}</h2>
+      <PeopleList class="list" people={people} />
+    </div>
+  ))}
+
+  <div class="circle">
+    <h2>Escriben en la red</h2>
+    <PeopleList class="list" people={writers} />
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: clamp(48px, 6vw, 88px);
+    padding: clamp(32px, 5vw, 80px) var(--edge) var(--section);
+  }
+
+  h1 {
+    color: var(--strong);
+    font-size: clamp(3rem, 1.2rem + 5.4vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .circle {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    gap: 20px var(--reading-gap);
+  }
+
+  h2 {
+    max-width: 14ch;
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .list {
+    max-width: 52rem;
+  }
+
+  @media (max-width: 860px) {
+    .circle {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

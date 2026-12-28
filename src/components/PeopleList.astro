@@ -1,0 +1,58 @@
+---
+import { personUrl, type Person } from "../data/people";
+
+type Props = {
+  people: Person[];
+  class?: string;
+};
+
+const { people, class: placed, ...rest } = Astro.props;
+---
+
+<ul class={placed} {...rest}>
+  {people.map((person) => (
+    <li>
+      <a href={personUrl(person)}>
+        <span class="name">{person.name}</span>
+        <span class="field">{person.field}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    border-top: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: baseline;
+    gap: 2px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  a:hover .name {
+    color: var(--strong-deep);
+    text-decoration: underline;
+  }
+
+  .field {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,9 +1,10 @@
 ---
 import Player from "../components/Player.astro";
 import PlaylistNav from "../components/Playlist.astro";
+import TalkFacts from "../components/TalkFacts.astro";
 import { articlesAbout, articleUrl } from "../data/articles";
 import { playlistOf, route } from "../data/playlists";
-import { factsOf, type Talk } from "../data/talks";
+import type { Talk } from "../data/talks";
 
 type Props = {
   talk: Talk;
@@ -20,7 +21,7 @@ const articles = await articlesAbout(talk);
   <div class="talk">
     <h1>{talk.title}</h1>
     <div class="told">
-      <p class="facts">{factsOf(talk)}</p>
+      <TalkFacts class="facts" talk={talk} />
       {talk.about && <p class="about">{talk.about}</p>}
     </div>
     {articles.length > 0 && (
