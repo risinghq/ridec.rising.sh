@@ -118,7 +118,7 @@ const { talk, next, class: placed, ...rest } = Astro.props;
     display: none;
     padding: 10px 16px;
     border: 0;
-    background: var(--ink);
+    background: var(--band);
     color: var(--sheet);
     font: inherit;
     font-size: var(--text-small);
@@ -127,7 +127,7 @@ const { talk, next, class: placed, ...rest } = Astro.props;
   }
 
   .hide:hover {
-    background: var(--ink-light);
+    background: var(--band-light);
   }
 
   [data-docked] .hide {
@@ -167,7 +167,7 @@ const { talk, next, class: placed, ...rest } = Astro.props;
   }
 
   .cover {
-    --focus: var(--ink);
+    --focus: var(--on-strong);
 
     position: absolute;
     inset: 0;
@@ -179,7 +179,7 @@ const { talk, next, class: placed, ...rest } = Astro.props;
     gap: 12px;
     padding: clamp(20px, 4vw, 56px);
     background: var(--strong);
-    color: var(--ink);
+    color: var(--on-strong);
   }
 
   .cover[hidden] {

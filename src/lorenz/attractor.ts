@@ -42,6 +42,25 @@ function measure(canvas: HTMLCanvasElement): Frame {
   };
 }
 
+/** The ink of the page above the seam, and the ink on the orange below it. */
+function inkFor(
+  canvas: HTMLCanvasElement,
+  context: CanvasRenderingContext2D,
+  { height, centreY }: Frame,
+): CanvasGradient {
+  const style = getComputedStyle(canvas);
+  const above = style.getPropertyValue("--ink");
+  const below = style.getPropertyValue("--on-strong");
+  const seam = centreY / height;
+
+  const ink = context.createLinearGradient(0, 0, 0, height);
+  ink.addColorStop(0, above);
+  ink.addColorStop(seam, above);
+  ink.addColorStop(seam, below);
+  ink.addColorStop(1, below);
+  return ink;
+}
+
 /**
  * Draws the attractor on a canvas: the line runs once when the page opens, and
  * a drag anywhere on the surface turns it.
@@ -54,6 +73,7 @@ export function mountAttractor(canvas: HTMLCanvasElement, surface: HTMLElement):
   const view: View = { ...LOGO_VIEW };
 
   let frame = measure(canvas);
+  let ink = inkFor(canvas, context, frame);
   let drawnSteps = STEPS;
   let queued = false;
 
@@ -66,7 +86,7 @@ export function mountAttractor(canvas: HTMLCanvasElement, surface: HTMLElement):
     if (!context) return;
 
     const { scale, centreX, centreY } = frame;
-    context.strokeStyle = "#16161f";
+    context.strokeStyle = ink;
     // Small lobes pack the lines closer, so thinner lines keep the letters clear.
     context.lineWidth = Math.min(Math.max(scale / 16, 0.5), 1);
     context.globalAlpha = 0.62;
@@ -104,6 +124,12 @@ export function mountAttractor(canvas: HTMLCanvasElement, surface: HTMLElement):
     canvas.height = Math.round(frame.height * density);
     context?.setTransform(density, 0, 0, density, 0, 0);
 
+    changeInk();
+  }
+
+  function changeInk(): void {
+    if (!context) return;
+    ink = inkFor(canvas, context, frame);
     draw();
   }
 
@@ -140,6 +166,7 @@ export function mountAttractor(canvas: HTMLCanvasElement, surface: HTMLElement):
   const stillPreferred = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!stillPreferred) drawnSteps = INTRO_FIRST_STEPS;
 
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", changeInk);
   new ResizeObserver(resize).observe(canvas);
   if (!stillPreferred) playIntro();
 }

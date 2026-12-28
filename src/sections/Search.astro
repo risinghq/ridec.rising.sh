@@ -107,7 +107,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     grid-template-rows: 1fr 1fr;
     gap: 28px clamp(24px, 3vw, 56px);
     padding: clamp(24px, 3vw, 48px) var(--edge);
-    background: var(--ink);
+    background: var(--band);
     color: var(--sheet);
   }
 
@@ -159,7 +159,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
 
   input::selection {
     background: var(--strong);
-    color: var(--ink);
+    color: var(--on-strong);
   }
 
   .told {
@@ -350,7 +350,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
   .quote :global(mark) {
     padding-inline: 0.15em;
     background: var(--strong);
-    color: var(--ink);
+    color: var(--on-strong);
   }
 
   .others {

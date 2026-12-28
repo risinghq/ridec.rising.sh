@@ -39,7 +39,8 @@ const safeFacts = facts.replaceAll("<", "\\u003c");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} | ${site.name}` : siteTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#eef0f5" />
+    <meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a24" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icono.png" />
     <meta name="robots" content={site.isDraft ? "noindex" : "max-image-preview:large"} />
