@@ -1,20 +1,18 @@
 ---
-import { secondUrl, type Talk } from "../data/talks";
 import type { Passage } from "../data/transcripts";
 import { clock } from "../search/moment";
 
 type Props = {
-  talk: Talk;
   passages: Passage[];
 };
 
-const { talk, passages } = Astro.props;
+const { passages } = Astro.props;
 ---
 
 <div data-passages>
   {passages.map(({ second, name, text }, number) => (
     <div class="passage" data-second={second}>
-      <a href={secondUrl(talk, second)} aria-label={`Oír desde el minuto ${clock(second)}`}>
+      <a href={`#ver-${second}`} aria-label={`Oír desde el minuto ${clock(second)}`}>
         {clock(second)}
       </a>
       <p>

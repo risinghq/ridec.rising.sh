@@ -10,8 +10,6 @@ export type SpokenTalk = {
   /** The second at which each passage starts. The page carries them as gaps. */
   starts: number[];
   seconds: number;
-  /** Only when RIdeC's channel does not let the talk play here. */
-  youtube?: string;
 };
 
 export type SearchTable = {

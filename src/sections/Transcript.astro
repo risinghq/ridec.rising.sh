@@ -1,7 +1,7 @@
 ---
 import Passages from "../components/Passages.astro";
 import { chaptersOf } from "../data/chapters";
-import { secondUrl, type Talk } from "../data/talks";
+import type { Talk } from "../data/talks";
 import { passagesOf, voicesOf } from "../data/transcripts";
 import { clock } from "../search/moment";
 
@@ -39,18 +39,18 @@ const chapters = marks.map((mark, number) => {
   </header>
 
   {chapters.length === 0 ? (
-    <Passages talk={talk} passages={passages} />
+    <Passages passages={passages} />
   ) : (
     <ol>
       {chapters.map(({ second, title, passages }) => (
         <li>
-          <a href={secondUrl(talk, second)} aria-label={`Oír desde el minuto ${clock(second)}`}>
+          <a href={`#ver-${second}`} aria-label={`Oír desde el minuto ${clock(second)}`}>
             {clock(second)}
           </a>
           <details>
             <summary>{title}</summary>
             <div class="text">
-              <Passages talk={talk} passages={passages} />
+              <Passages passages={passages} />
             </div>
           </details>
         </li>
