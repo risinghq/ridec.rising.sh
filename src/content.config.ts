@@ -20,6 +20,8 @@ const articles = defineCollection({
           coverAlt: z.string(),
         })
         .optional(),
+      /** YouTube video IDs of the talks to watch after it. */
+      related: z.array(z.string()).default([]),
     }),
 });
 

@@ -1,4 +1,4 @@
-import { talks, type Talk } from "./talks";
+import { talkById, talks, type Talk } from "./talks";
 
 export type Playlist = {
   id: string;
@@ -140,12 +140,6 @@ const order = [
     ],
   },
 ];
-
-function talkById(id: string): Talk {
-  const talk = talks.find((candidate) => candidate.id === id);
-  if (!talk) throw new Error(`A playlist names the talk ${id}, which is not in talks.json`);
-  return talk;
-}
 
 export const playlists: Playlist[] = order.map((playlist) => ({
   ...playlist,

@@ -3,6 +3,7 @@ title: "El bosón de Higgs, ¿el origen de la masa?"
 author: "Alvaro Escudero"
 date: 2023-01-25
 subject: física
+related: [12QD27ZqTZo, gxU-ta7a8Kg]
 ---
 
 Las últimas décadas no son ajenas al gran avance del conocimiento científico por medio de los grandes descubrimientos y nuevas teorías en el campo de la física de partículas. Particularmente, el Bosón de Higgs y su descubrimiento en el CERN son hitos y un triunfo de la física experimental en la búsqueda de respuestas a una de las preguntas más fundamentales en la física de partículas: el origen de la masa.

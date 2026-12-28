@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { articleUrl, readingOf } from "../../data/articles";
+import { articlesAbout, articleUrl } from "../../data/articles";
 import { playlistOf, playlists, route } from "../../data/playlists";
 import { posterOf } from "../../data/posters";
 import {
@@ -33,7 +33,7 @@ const stop = route.indexOf(talk);
 const next = route[(stop + 1) % route.length];
 const nextPlaylist = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
 
-const article = await readingOf(talk);
+const articles = await articlesAbout(talk);
 const facts = [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).join(", ");
 ---
 
@@ -54,7 +54,9 @@ const facts = [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).jo
         <p class="facts">{facts}</p>
         {talk.about && <p class="about">{talk.about}</p>}
         <p class="links">
-          {article && <a href={articleUrl(article)}>Leer el artículo</a>}
+          {articles.map((article) => (
+            <a href={articleUrl(article)}>Leer «{article.data.title}»</a>
+          ))}
           <a href={youtubeUrl(talk)}>Ver en YouTube</a>
         </p>
       </div>

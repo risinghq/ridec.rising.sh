@@ -3,6 +3,7 @@ title: "Tráfico ilícito de animales silvestres"
 author: "Luz Bello Noa"
 date: 2021-07-11
 subject: biología
+related: [uQB3M5NukQs, Mikq1FUFPZg]
 ---
 
 El tráfico ilegal de vida silvestre se ha incrementado con los años y se sitúa entre los negocios ilícitos más atractivos, por la falta de sanciones reales y las ganancias que se obtienen, aproximadamente US$ 7 800 y 10 000 millones por año.
@@ -25,6 +26,6 @@ _¿Cómo podemos ayudar a reducir el tráfico ilegal de la fauna silvestre?_
 
 Referencias:
 
-- https://bit.ly/3qQvAo1
-- https://bit.ly/3qTl2EB
-- https://bit.ly/3nzEJiQ
+- [Universidad Santiago de Cali, «Estado del arte»](https://repository.usc.edu.co/handle/20.500.12421/626)
+- [SERFOR, «Estrategia nacional para reducir el tráfico ilegal de fauna silvestre en el Perú 2017-2027»](https://www.gob.pe/institucion/serfor/informes-publicaciones/1124177-estrategia-nacional-para-reducir-el-trafico-ilegal-de-fauna-silvestre-en-el-peru-2017-2027)
+- «Rescate y reinserción de fauna», documento que ya no está en línea.

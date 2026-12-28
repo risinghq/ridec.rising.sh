@@ -1,0 +1,74 @@
+---
+import { route } from "../data/playlists";
+import { speakersOf, talkUrl } from "../data/talks";
+
+const turns = route.flatMap((talk) => speakersOf(talk).map((name) => ({ name, talk })));
+const people = [...Map.groupBy(turns, ({ name }) => name)]
+  .map(([name, [first]]) => ({ name, talk: first.talk }))
+  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+---
+
+<section aria-labelledby="hablaron">
+  <h2 id="hablaron">{people.length} personas nos contaron en qué trabajan</h2>
+  <ul>
+    {people.map(({ name, talk }) => (
+      <li>
+        <a href={talkUrl(talk)} title={talk.title}>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    También conversamos con grupos que <a href="/charlas/#investigacion">investigan</a> y que{" "}
+    <a href="/charlas/#divulgacion">divulgan</a>.
+  </p>
+</section>
+
+<style>
+  section {
+    padding: var(--section) var(--edge);
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
+  h2 {
+    max-width: 16ch;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9em;
+    margin-top: clamp(32px, 4vw, 64px);
+    font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    list-style: none;
+  }
+
+  li:nth-child(3n + 2) {
+    color: #ff8a45;
+  }
+
+  li a {
+    display: block;
+    padding-block: 5px;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+  }
+
+  a:focus-visible {
+    outline-color: var(--sheet);
+  }
+
+  p {
+    margin-top: 32px;
+    color: #c3c5d2;
+  }
+</style>

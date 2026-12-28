@@ -14,45 +14,52 @@ const channels = [
 ---
 
 <footer id="contacto">
-  <h2>¿Investigas, estudias o tienes un grupo?</h2>
-  <p>Cuéntanos qué haces. La próxima charla puede ser contigo.</p>
-  <a class="mail" href="mailto:ridecperu@gmail.com">
-    ridecperu@gmail.com
-  </a>
+  <div>
+    <h2>¿Investigas, estudias o tienes un grupo?</h2>
+    <p>Cuéntanos qué haces. La próxima charla puede ser contigo.</p>
+  </div>
 
-  <ul>
-    {channels.map(({ name, url }) => (
-      <li>
-        <a href={url}>{name}</a>
-      </li>
-    ))}
-  </ul>
+  <div>
+    <a class="mail" href="mailto:ridecperu@gmail.com">
+      ridecperu@gmail.com
+    </a>
+    <ul>
+      {channels.map(({ name, url }) => (
+        <li>
+          <a href={url}>{name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </footer>
 
 <style>
   footer {
-    padding: var(--section) var(--edge) 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 28px clamp(32px, 5vw, 88px);
+    padding: clamp(40px, 4.5vw, 72px) var(--edge) clamp(28px, 3vw, 48px);
     background: var(--strong);
   }
 
   h2 {
-    max-width: 15ch;
+    max-width: 18ch;
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
   }
 
   p {
-    margin-top: 24px;
+    margin-top: 12px;
     font-weight: 500;
   }
 
   .mail {
-    display: block;
-    margin-top: clamp(40px, 6vw, 96px);
-    font-size: clamp(1.9rem, 8.1vw, 8.6rem);
+    display: inline-block;
+    font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.75rem);
     font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1;
-    text-decoration-thickness: 0.05em;
-    text-underline-offset: 0.12em;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration-thickness: 0.06em;
   }
 
   .mail:hover {
@@ -62,14 +69,21 @@ const channels = [
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 32px;
-    margin-top: clamp(40px, 6vw, 96px);
+    gap: 0 24px;
+    margin-top: 8px;
     list-style: none;
   }
 
   li a {
     display: block;
     padding-block: 10px;
+    font-size: var(--text-small);
     font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    footer {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

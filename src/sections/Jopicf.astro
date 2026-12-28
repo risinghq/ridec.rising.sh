@@ -1,107 +1,143 @@
 ---
-import { days, recapUrl } from "../data/jopicf";
+import { Image } from "astro:assets";
+import everyone from "../assets/jopicf-2026.jpg";
+import { days, posterGroups, recapUrl, related } from "../data/jopicf";
+import TalkCards from "./TalkCards.astro";
 ---
 
-<section>
-  <div class="sheet">
-    <header>
-      <h1>JOPICF 2026</h1>
+<header>
+  <h1>JOPICF 2026</h1>
+  <p>
+    El 28 y 29 de setiembre reunimos a quienes investigan en física e ingeniería en la Facultad de
+    Ciencias de la UNI. La organizamos con AEPIF: cinco charlas y una feria de pósteres.
+  </p>
+</header>
+
+<figure>
+  <Image
+    src={everyone}
+    alt="Ponentes, organizadores y asistentes juntos en el escenario del auditorio, con el logo de la JOPICF en la pantalla"
+    widths={[720, 1280, 1920]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <figcaption>Al cierre de la jornada. Foto de AEPIF UNI.</figcaption>
+</figure>
+
+<section class="programme" aria-labelledby="programa">
+  <h2 id="programa">Lo que se contó</h2>
+  {days.map((day) => (
+    <div class="day">
+      <h3>
+        <time datetime={day.date}>{day.name}</time>
+      </h3>
+      <ul>
+        {day.sessions.map((session) => (
+          <li>
+            <p class="title">{session.title}</p>
+            <p class="speaker">{session.speaker}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  <div class="day">
+    <h3>Pósteres</h3>
+    <div>
       <p>
-        Jornada de Proyectos de Ingeniería y Ciencias Físicas. La organizamos con AEPIF en la
-        Facultad de Ciencias de la UNI, con charlas y una feria de pósteres.
+        {posterGroups.map((handle, index) => (
+          <>
+            {index > 0 && (index === posterGroups.length - 1 ? " y " : ", ")}
+            <a href={`https://www.instagram.com/${handle}/`}>@{handle}</a>
+          </>
+        ))}{" "}
+        presentaron sus proyectos.
       </p>
-    </header>
-
-    {days.map((day) => (
-      <div class="day">
-        <h2>
-          <time datetime={day.date}>{day.name}</time>
-          <span>de setiembre</span>
-        </h2>
-        <ol>
-          {day.sessions.map((session) => (
-            <li>
-              <time datetime={`${day.date}T${session.starts}-05:00`}>{session.starts}</time>
-              <div>
-                <p class="title">{session.title}</p>
-                <p class="speaker">{session.speaker}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    ))}
-
-    <a class="recap" href={recapUrl}>
-      Mira cómo fue en Instagram
-    </a>
+      <a class="recap" href={recapUrl}>
+        Ver el video de la jornada
+      </a>
+    </div>
   </div>
 </section>
 
+<section class="related" aria-labelledby="mas">
+  <h2 id="mas">¿No llegaste? Mira charlas de temas cercanos</h2>
+  <TalkCards talks={related} />
+</section>
+
 <style>
-  section {
-    padding: clamp(8px, 2vw, 32px) var(--edge) var(--section);
-  }
-
-  .sheet {
-    padding: clamp(24px, 4.5vw, 72px);
-    background: var(--ink);
-    color: var(--sheet);
-  }
-
   header {
     display: grid;
     grid-template-columns: 3fr 2fr;
     align-items: end;
     gap: 20px 48px;
+    padding: clamp(24px, 4vw, 64px) var(--edge) clamp(28px, 3.5vw, 56px);
   }
 
   h1 {
+    color: var(--strong);
     font-size: clamp(3rem, 0.6rem + 9.2vw, 9rem);
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 0.85;
   }
 
+  figure {
+    margin: 0;
+  }
+
+  /* The picture has much ceiling and stage. People are across its middle. */
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: 50% 58%;
+  }
+
+  figcaption {
+    padding: 10px var(--edge) 0;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .programme,
+  .related {
+    padding: clamp(56px, 7vw, 112px) var(--edge);
+  }
+
+  .programme {
+    margin-top: clamp(40px, 5vw, 80px);
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
   .day {
     display: grid;
     grid-template-columns: minmax(150px, 1fr) 4fr;
     gap: 16px 48px;
-    margin-top: clamp(40px, 5vw, 72px);
+    margin-top: clamp(32px, 4vw, 64px);
   }
 
-  h2 {
+  h3 {
     color: var(--strong);
     font-size: var(--text-title);
-    letter-spacing: normal;
-    line-height: 1.15;
-  }
-
-  h2 span {
-    display: block;
-  }
-
-  ol {
-    list-style: none;
-  }
-
-  li {
-    display: grid;
-    grid-template-columns: 5.2ch 1fr;
-    gap: 32px;
-    padding: 20px 0;
-    border-top: 1px solid #4a4b5a;
-  }
-
-  li time {
-    font-size: var(--text-title);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
     line-height: 1.2;
   }
 
+  ul {
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 28px;
+  }
+
   .title {
-    max-width: 44ch;
+    max-width: 40ch;
     font-size: var(--text-title);
     font-weight: 600;
     line-height: 1.2;
@@ -115,7 +151,7 @@ import { days, recapUrl } from "../data/jopicf";
 
   .recap {
     display: inline-block;
-    margin-top: 32px;
+    margin-top: 28px;
     padding: 16px 28px;
     background: var(--strong);
     color: var(--ink);
@@ -128,18 +164,25 @@ import { days, recapUrl } from "../data/jopicf";
     background: #ff8a45;
   }
 
-  .recap:focus-visible {
+  .programme a:focus-visible {
     outline-color: var(--sheet);
+  }
+
+  .related h2 {
+    max-width: 20ch;
+    margin-bottom: clamp(32px, 4vw, 56px);
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
   }
 
   @media (max-width: 860px) {
     header,
     .day {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    li {
-      gap: 16px;
+    img {
+      aspect-ratio: 4 / 3;
+      object-position: 50% 50%;
     }
   }
 </style>

@@ -3,6 +3,7 @@ title: "¿Confinar electrones ultrarrápidos del grafeno?"
 author: "Alvaro Escudero"
 date: 2022-06-25
 subject: física
+related: [A6MosJ88ODw, yVbmO-Z7r58]
 ---
 
 Oskar Klein publicó 🧾 en 1929 unos resultados desconcertantes en su época relacionado al comportamiento que adopta un electrón según algunas soluciones de la ecuación de Dirac.
@@ -17,9 +18,3 @@ Definitivamente las conclusiones que vemos de esta paradoja es que nos dice que 
 Con esta única pista en mente un equipo internacional de científicos 👨🏽‍🔬👩🏻‍🔬 han logrado resolver este problema haciendo uso de ladrillos atómicos de hidrógeno 🧱 para construir muros capaces de detener los electrones ultrarelativistas del grafeno.
 
 Este método permite construir y reconstruir las estructuras de grafeno dándole la forma que deseemos 👨🏻‍🎨 , una de las aplicaciones que se están considerando es la de abrir un gap eléctrico 🔌 en el grafeno con un valor modulable 🎚️ , haciendo de este posiblemente un material con la capacidad de revolucionar la tecnología actual de transporte de información 🖥️📱💻.
-
-_Referencias_:
-
-- https://url2.cl/mDmqA
-
-📣 Comparte esta información para ayudar a difundir la ciencia en nuestro país 🇵🇪 #ComunidadRIdeC #CienciaPerú

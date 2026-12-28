@@ -1,5 +1,6 @@
+import { talkById, type Talk } from "./talks";
+
 export type Session = {
-  starts: string;
   title: string;
   speaker: string;
 };
@@ -17,18 +18,15 @@ export const days: Day[] = [
     date: "2026-09-28",
     sessions: [
       {
-        starts: "13:30",
         title:
           "Del grafeno a las nanopartículas magnéticas: nanomateriales para agua limpia, energía y sostenibilidad",
         speaker: "María Quintana Cáceda",
       },
       {
-        starts: "15:00",
         title: "Radioactividad natural para caracterizar rocas del subsuelo: la Formación Muerto",
         speaker: "Brayan Nolasco Villacampa",
       },
       {
-        starts: "15:35",
         title: "De la física de la luz a la innovación automotriz",
         speaker: "Merlyn Rojas",
       },
@@ -39,12 +37,10 @@ export const days: Day[] = [
     date: "2026-09-29",
     sessions: [
       {
-        starts: "14:30",
         title: "Tecnologías fotovoltaicas para sistemas agrivoltaicos: cultivos bajo sombra solar",
         speaker: "Alessandro Lachira Sosa",
       },
       {
-        starts: "15:10",
         title:
           "Objetos compactos bajo perturbación: estabilidad, órbitas y gravedad más allá de Einstein",
         speaker: "Marco Cuyubamba Espinoza",
@@ -52,5 +48,13 @@ export const days: Day[] = [
     ],
   },
 ];
+
+/** The Instagram names of the groups AEPIF thanked for their posters. */
+export const posterGroups = ["ieee.ras.utec", "ieee.edsoc.upc", "chasqui.ll.peru", "geft_unac"];
+
+/** Recorded talks on the subjects of the sessions, in the order of the sessions. */
+export const related: Talk[] = ["A6MosJ88ODw", "Uvj8xj_pn60", "8EPkieDDBRs", "QKsAed-NnPo"].map(
+  talkById,
+);
 
 export const recapUrl = "https://www.instagram.com/ridecperu/reel/DefSTSqS67f/";

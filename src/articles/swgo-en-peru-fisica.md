@@ -3,6 +3,7 @@ title: "SWGO en Perú: astronomía gamma en el hemisferio sur"
 author: "David Luzquiños"
 date: 2021-12-09
 subject: física
+related: [bTp754I-RvM, dT7VAy--mM4]
 ---
 
 Actualmente se tiene un mapeo de las fuentes de rayos gamma de nuestra galaxia (Vía Láctea) mediante satélites (e.g. Fermi), telescopios Cherenkov (e.g. MAGIC, HESS) y tanques de agua Cherenkov (e.g. HAWC, LHAASO). Sin embargo, los datos para las más altas energías provienen de detectores que yacen en el hemisferio norte del globo. Es aquí donde nace SWGO (Southern Wide-field Gamma-ray Observatory): un proyecto que propone colocar detectores de agua Cherenkov en el hemisferio sur para poder hacer un mapeo de nuestra galaxia que incluya al centro galáctico, solo accesible desde estas latitudes.
@@ -13,12 +14,6 @@ En el grupo mencionado, se exponen distintos artículos como el proceeding de SW
 
 Estos son puntos importantes para poder evaluar los sitios candidatos en Perú.
 
-- Si el experimento se llegara a instalar en nuestro país, estaríamos trayendo astronomía gamma de primera generación al país.
-- Puedes conocer más del proyecto en las ponencias de CESPreFi 2021 este 21 de diciembre.
-
-Para participar de estas, puedes ingresar al siguiente link y darle a asistir al evento: https://web.facebook.com/events/578502226604812/?ref=newsfeed
+Si el experimento se llegara a instalar en nuestro país, estaríamos trayendo astronomía gamma de primera generación al país.
 
 Y tú, ¿crees que en Perú se desarrollará el proyecto SWGO de astronomía gamma?
-
-Comparte esta información para ayudar a difundir la ciencia en nuestro país
-Conoce más de nosotros en: https://beacons.page/ridec

@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import { posterOf } from "../data/posters";
+import { duration, talkUrl, year, type Talk } from "../data/talks";
+
+type Props = {
+  talks: Talk[];
+};
+---
+
+<ul>
+  {Astro.props.talks.map((talk) => (
+    <li>
+      <a href={talkUrl(talk)} data-talk={talk.id}>
+        <Image
+          src={posterOf(talk)}
+          alt=""
+          widths={[320, 480, 640]}
+          sizes="(max-width: 560px) 40vw, 340px"
+        />
+        <span>
+          <span class="title">{talk.title}</span>
+          <span class="facts">
+            {[talk.speaker, year(talk), duration([talk])].filter(Boolean).join(", ")}
+          </span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 32px 24px;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .title {
+    display: block;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+
+  a:hover .title {
+    color: var(--strong-deep);
+    text-decoration: underline;
+  }
+
+  .facts {
+    display: block;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    line-height: 1.35;
+  }
+
+  .watched .facts::after {
+    content: ", vista";
+  }
+
+  @media (max-width: 560px) {
+    ul {
+      gap: 20px;
+    }
+
+    a {
+      grid-template-columns: 40vw minmax(0, 1fr);
+      gap: 14px;
+    }
+  }
+</style>

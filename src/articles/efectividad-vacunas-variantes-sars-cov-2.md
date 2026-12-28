@@ -3,6 +3,7 @@ title: "La efectividad de las vacunas frente a las variantes del SARS-CoV-2"
 author: "Luz Bello Noa"
 date: 2021-07-12
 subject: biología
+related: [qVQOj5EK2mg, lz4AWLmzFA0]
 ---
 
 La posibilidad de nuevas variantes más "fuertes" o "resistentes" hace que se propague no solo la infección si no también el pánico entre la población.
@@ -17,6 +18,6 @@ El estar vacunado significa prevenir y alertar a tu cuerpo de una futura infecci
 
 Referencias:
 
-- https://bit.ly/3hVYKgD
-- https://bit.ly/3eLCfcn
-- https://bit.ly/3xUCKbv
+- [El Comercio, noticias sobre la covid-19](https://elcomercio.pe/noticias/covid-19/)
+- [Comité Asesor de Vacunas de la AEP, sobre las nuevas variantes y la efectividad de las vacunas](https://vacunasaep.org/profesionales/noticias/coronavirus-nuevas-variantes-impacto-efectividad-vacunal)
+- [Kantor, Lüthy y Ritacco (2021), «Las variantes de SARS-CoV-2 y la llamada resistencia a las vacunas», _Medicina (Buenos Aires)_, 81, 421-426](https://www.medicinabuenosaires.com/revistas/vol81-21/n3/421.pdf)

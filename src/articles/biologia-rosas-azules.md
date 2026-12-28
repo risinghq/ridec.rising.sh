@@ -3,6 +3,7 @@ title: "¡Rosas azules!"
 author: "Brenda Gordillo"
 date: 2022-05-22
 subject: biología
+related: [ICMjFcV--YA, XVKn6Z2FspM]
 ---
 
 ➡️ En la naturaleza el color 🌈de las flores 🌷es uno los principales atractivos para los polinizadores (aves o insectos)🐝 de igual forma, en el mercado de las plantas ornamentales, también es atractivo para las personas. Es así que los colores muy poco observados, de forma natural, como los que asemejan al azul 🔵, son muy cotizados.💵
@@ -30,5 +31,5 @@ Obteniendose una producción y acumulación de delfinidina más eficiente y excl
 
 Referencias:
 
-- https://bit.ly/3aV2IDh
-- https://bit.ly/3rsIMxd
+- [_Plant and Cell Physiology_, volumen 48, número 11, página 1589](https://academic.oup.com/pcp/article/48/11/1589/1910852)
+- [Nishihara y Nakatsuka (2009), «Genetic Engineering of Novel Flower Colors in Floricultural Plants»](https://link.springer.com/protocol/10.1007/978-1-60327-114-1_29)

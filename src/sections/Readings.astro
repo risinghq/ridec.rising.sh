@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { articleUrl, readings } from "../data/articles";
-import { talks } from "../data/talks";
+import { talkById } from "../data/talks";
 
 type Props = {
   /** The heading is the page's own on the articles page. */
@@ -11,8 +11,8 @@ type Props = {
 const { heading: Heading = "h2" } = Astro.props;
 
 const entries = (await readings()).map((article) => {
-  const { talk: id, ...reading } = article.data.fromTalk!;
-  const { speaker } = talks.find((talk) => talk.id === id)!;
+  const { talk, ...reading } = article.data.fromTalk!;
+  const { speaker } = talkById(talk);
   return { url: articleUrl(article), title: article.data.title, speaker, ...reading };
 });
 ---
@@ -28,11 +28,9 @@ const entries = (await readings()).map((article) => {
       <li>
         <a href={url}>
           <Image src={cover} alt={coverAlt} />
-          <span>
-            <span class="title">{title}</span>
-            <span class="summary">{summary}</span>
-            <span class="facts">De la charla de {speaker}</span>
-          </span>
+          <span class="title">{title}</span>
+          <span class="summary">{summary}</span>
+          <span class="facts">De la charla de {speaker}</span>
         </a>
       </li>
     ))}
@@ -41,15 +39,18 @@ const entries = (await readings()).map((article) => {
 
 <style>
   section {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 40px clamp(32px, 5vw, 88px);
     padding: clamp(32px, 5vw, 80px) var(--edge) var(--section);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 20px 48px;
   }
 
   h1,
   h2 {
-    max-width: 8ch;
     font-size: clamp(3rem, 1.2rem + 5.4vw, 6.5rem);
     font-weight: 700;
     letter-spacing: -0.04em;
@@ -62,22 +63,19 @@ const entries = (await readings()).map((article) => {
   }
 
   header p {
-    max-width: 34ch;
-    margin-top: 24px;
+    max-width: 38ch;
   }
 
   ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px clamp(20px, 2.4vw, 40px);
+    margin-top: clamp(32px, 4vw, 64px);
     list-style: none;
   }
 
-  li + li {
-    margin-top: clamp(32px, 4vw, 56px);
-  }
-
   a {
-    display: grid;
-    grid-template-columns: clamp(180px, 20vw, 300px) minmax(0, 1fr);
-    gap: 16px clamp(20px, 2.4vw, 36px);
+    display: block;
     text-decoration: none;
   }
 
@@ -85,12 +83,13 @@ const entries = (await readings()).map((article) => {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 
   .title {
     display: block;
+    margin-top: 20px;
     font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.375rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -119,18 +118,9 @@ const entries = (await readings()).map((article) => {
   }
 
   @media (max-width: 960px) {
-    section {
+    header,
+    ul {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 560px) {
-    a {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    img {
-      aspect-ratio: 16 / 10;
     }
   }
 </style>
