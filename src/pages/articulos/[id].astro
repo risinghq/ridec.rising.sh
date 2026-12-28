@@ -73,8 +73,8 @@ const { Content } = await render(article);
 
   .columns {
     display: grid;
-    grid-template-columns: minmax(150px, 1fr) 3fr;
-    gap: 32px 48px;
+    grid-template-columns: var(--reading-columns);
+    gap: 32px var(--reading-gap);
     margin-top: clamp(32px, 5vw, 72px);
     padding-top: 20px;
     border-top: 2px solid var(--ink);
@@ -82,7 +82,6 @@ const { Content } = await render(article);
 
   .retold {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: clamp(32px, 5vw, 88px);
   }
 
   /* The talk stays in view, so a minute in the text plays beside it. */
@@ -114,7 +113,7 @@ const { Content } = await render(article);
   }
 
   .prose :global(> *) {
-    max-width: 40rem;
+    max-width: var(--reading);
   }
 
   .prose :global(> * + *) {
@@ -190,7 +189,7 @@ const { Content } = await render(article);
   /* Pictures from a video are small, so they keep to the width of the text. */
   .retold .prose :global(p:has(> img)) {
     gap: 8px;
-    max-width: 40rem;
+    max-width: var(--reading);
   }
 
   .retold .prose :global(img) {

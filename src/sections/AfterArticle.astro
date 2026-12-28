@@ -27,8 +27,8 @@ const next = await articleAfter(article);
 <style>
   section {
     display: grid;
-    grid-template-columns: minmax(150px, 1fr) 3fr;
-    gap: 28px 48px;
+    grid-template-columns: var(--reading-columns);
+    gap: 28px var(--reading-gap);
     padding: 0 var(--edge) var(--section);
   }
 
@@ -40,7 +40,7 @@ const next = await articleAfter(article);
 
   /* Two cards keep the width of the text above them. */
   section :global(ul) {
-    max-width: 40rem;
+    max-width: var(--reading);
   }
 
   .next {
