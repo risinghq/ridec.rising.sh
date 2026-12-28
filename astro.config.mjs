@@ -1,7 +1,11 @@
+import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   site: "https://ridec.rising.sh",
+  integrations: [sitemap()],
+  // The cards take most of the build, and each one can use its own core.
+  build: { concurrency: 8 },
   fonts: [
     {
       provider: fontProviders.fontsource(),

@@ -112,6 +112,11 @@ export function factsOf(talk: Talk): string {
   return [talk.speaker, seriesOf(talk).name, year(talk)].filter(Boolean).join(", ");
 }
 
+/** What RIdeC published about the talk, or else its facts. */
+export function aboutOf(talk: Talk): string {
+  return talk.about ?? `${talk.title}. ${factsOf(talk)}. Una charla de RIdeC.`;
+}
+
 /** How long the talk plays, without the waiting that the player skips. */
 function playingSeconds(talk: Talk): number {
   const breaks = talk.breaks ?? [];

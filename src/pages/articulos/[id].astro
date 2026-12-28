@@ -1,8 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import type { Article } from "../../data/articles";
-import { posterOf } from "../../data/posters";
-import { talkById } from "../../data/talks";
+import { articleUrl, summaryOf, type Article } from "../../data/articles";
+import { readingOf, trail } from "../../data/things";
 import Page from "../../layouts/Page.astro";
 import AfterArticle from "../../sections/AfterArticle.astro";
 import ArticleText from "../../sections/Article.astro";
@@ -18,16 +17,17 @@ export async function getStaticPaths() {
 type Props = { article: Article };
 
 const { article } = Astro.props;
-const { title, author, subject, fromTalk } = article.data;
+const { title, date } = article.data;
 ---
 
 <Page
-  title={`${title} | RIdeC`}
-  description={
-    fromTalk?.summary ??
-    `${title}. Un artículo de ${subject} de ${author}, de la Red Interuniversitaria de Ciencias.`
-  }
-  image={fromTalk && posterOf(talkById(fromTalk.talk))}
+  title={title}
+  description={summaryOf(article)}
+  publishedOn={date}
+  things={[
+    readingOf(article),
+    trail({ name: "Artículos", path: "/articulos/" }, { name: title, path: articleUrl(article) }),
+  ]}
 >
   <ArticleText article={article} />
   <AfterArticle article={article} />
