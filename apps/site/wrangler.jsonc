@@ -9,6 +9,9 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/pedidos"]
   },
+  // The editor's entrypoint runs where this Worker runs, and asks its database, in the eastern United
+  // States, many questions in turn. Pages do not wait: they are files, served near the visitor.
+  "placement": { "region": "aws:us-east-1" },
   // The editor must be online with this entrypoint before the site is deployed.
   "services": [{ "binding": "EDITOR", "service": "ridec-editor", "entrypoint": "Requests" }],
   "ratelimits": [
