@@ -1,6 +1,6 @@
 ---
 import KindGround from "../components/KindGround.astro";
-import { sectionOf, sourceOf, universityName, type Group } from "../data/groups";
+import { correctionUrl, sectionOf, sourceOf, universityName, type Group } from "../data/groups";
 import { personNamed, personUrl } from "../data/people";
 
 type Props = {
@@ -31,14 +31,16 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
 
 <div class="columns">
   <div class="told">
-    <section aria-labelledby="hace">
-      <h2 id="hace">Qué hace</h2>
-      <ul class="does">
-        {group.does.map((line) => (
-          <li>{line}</li>
-        ))}
-      </ul>
-    </section>
+    {group.does.length > 0 && (
+      <section aria-labelledby="hace">
+        <h2 id="hace">Qué hace</h2>
+        <ul class="does">
+          {group.does.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {group.join && (
       <section aria-labelledby="entrar">
@@ -69,7 +71,7 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
       ) : (
         <p>
           No encontramos una página ni un correo del grupo. Si conoces uno,{" "}
-          <a href="#contacto">avísanos</a>.
+          <a href={correctionUrl(group)}>avísanos</a>.
         </p>
       )}
     </section>
@@ -102,7 +104,7 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
     </section>
 
     <p class="source">
-      {sourceOf(group)} ¿Eres del grupo y algo cambió? <a href="#contacto">Escríbenos</a>.
+      {sourceOf(group)} ¿Algo cambió? <a href={correctionUrl(group)}>Corrige esta página</a>.
     </p>
   </aside>
 </div>

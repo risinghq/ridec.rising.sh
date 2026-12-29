@@ -1,0 +1,21 @@
+---
+import { groups, type Group } from "../../../data/groups";
+import Page from "../../../layouts/Page.astro";
+import CorrectionForm from "../../../sections/CorrectionForm.astro";
+
+export function getStaticPaths() {
+  return groups.map((group) => ({ params: { slug: group.slug }, props: { group } }));
+}
+
+type Props = { group: Group };
+
+const { group } = Astro.props;
+---
+
+<Page
+  title={`Corrige la página de ${group.name}`}
+  description={`Dile a RIdeC qué cambió en ${group.name}.`}
+  unlisted
+>
+  <CorrectionForm group={group} />
+</Page>

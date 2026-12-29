@@ -1,5 +1,6 @@
 ---
-import { cities, groups, subjects, universities } from "../data/groups";
+import { cities, EVERY_SUBJECT, groups, subjects, universities } from "../data/groups";
+import Choices from "./Choices.astro";
 
 type Props = {
   class?: string;
@@ -7,22 +8,15 @@ type Props = {
 
 const { class: placed, ...rest } = Astro.props;
 
-/** Groups of every science show under any subject. */
-const choices = subjects.filter((subject) => subject !== "todas las ciencias");
+const themes = subjects.filter((subject) => subject !== EVERY_SUBJECT);
+const choices = [
+  { value: "", label: "todos", checked: true },
+  ...themes.map((theme) => ({ value: theme, label: theme })),
+];
 ---
 
 <form class={placed} data-filter hidden {...rest}>
-  <fieldset>
-    <legend>Tema</legend>
-    <div class="subjects">
-      {["", ...choices].map((subject) => (
-        <label>
-          <input type="radio" name="tema" value={subject} checked={subject === ""} />
-          <span>{subject || "todos"}</span>
-        </label>
-      ))}
-    </div>
-  </fieldset>
+  <Choices legend="Tema" name="tema" type="radio" options={choices} />
 
   <label class="where">
     <span>Lugar</span>
@@ -61,64 +55,10 @@ const choices = subjects.filter((subject) => subject !== "todas las ciencias");
     display: none;
   }
 
-  fieldset {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  legend,
   .where > span {
     margin-bottom: 8px;
-    padding: 0;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
     font-weight: 600;
-  }
-
-  .subjects {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .subjects label {
-    position: relative;
-    cursor: pointer;
-  }
-
-  input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .subjects span {
-    display: block;
-    padding: 9px 16px;
-    border: 2px solid var(--ink);
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .subjects span::first-letter {
-    text-transform: uppercase;
-  }
-
-  .subjects label:hover span {
-    background: var(--panel);
-  }
-
-  .subjects input:checked + span {
-    background: var(--ink);
-    color: var(--ground);
-  }
-
-  .subjects input:focus-visible + span {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
+    line-height: 1.3;
   }
 
   .where {

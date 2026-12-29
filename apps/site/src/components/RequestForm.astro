@@ -1,0 +1,73 @@
+---
+/** What both forms share: who asks, the button and the sending. */
+
+import { REQUESTS_PATH, TRAP, type GroupRequest } from "../requests/request";
+import Button from "./Button.astro";
+import Field from "./Field.astro";
+import FormPart from "./FormPart.astro";
+
+type Props = {
+  wants: GroupRequest["wants"];
+  /** What the button says. */
+  send: string;
+};
+
+const { wants, send } = Astro.props;
+---
+
+<form method="post" action={REQUESTS_PATH} data-request>
+  <input type="hidden" name="pedido" value={wants} />
+  <slot />
+
+  <FormPart title="Para responderte">
+    <Field
+      label="Tu correo"
+      name="contacto"
+      hint="Solo lo ve RIdeC, para escribirte si falta algo. No sale en la página."
+      type="email"
+      autocomplete="email"
+    />
+    <div class="trap" aria-hidden="true">
+      <label for={TRAP}>Deja esto vacío</label>
+      <input id={TRAP} name={TRAP} type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="send">
+      <Button type="submit">{send}</Button>
+      <p role="status" data-status></p>
+    </div>
+  </FormPart>
+</form>
+
+<script>
+  import { mountRequest } from "../requests/send";
+
+  document.querySelectorAll<HTMLFormElement>("[data-request]").forEach(mountRequest);
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: clamp(48px, 6vw, 88px);
+    padding-inline: var(--edge);
+  }
+
+  .trap {
+    position: absolute;
+    left: -100vw;
+  }
+
+  .send {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+  }
+
+  [data-status] {
+    min-height: 1.5em;
+    font-weight: 600;
+  }
+
+  [data-status][data-failed] {
+    color: var(--strong-deep);
+  }
+</style>
