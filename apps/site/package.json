@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "thumbnails": "bun scripts/thumbnails.ts",
+    "pictures": "bun scene/render.ts",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
@@ -17,8 +18,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@fontsource/cabin": "^6.0.1",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
     "satori": "^0.67.1",
     "sharp": "^0.35.6",
+    "three": "^0.188.0",
     "typescript": "5",
     "wrangler": "^4.177.0"
   }

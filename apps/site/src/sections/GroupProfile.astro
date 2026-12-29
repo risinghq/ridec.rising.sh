@@ -1,13 +1,5 @@
 ---
-import KindGround from "../components/KindGround.astro";
-import {
-  correctionUrl,
-  EVERY_SUBJECT,
-  sectionOf,
-  sourceOf,
-  universityName,
-  type Group,
-} from "../data/groups";
+import { correctionUrl, EVERY_SUBJECT, sourceOf, type Group } from "../data/groups";
 import { personNamed, personUrl } from "../data/people";
 
 type Props = {
@@ -16,25 +8,8 @@ type Props = {
 
 const { group } = Astro.props;
 
-const facts = [
-  group.faculty,
-  group.university && universityName(group.university),
-  group.city,
-  group.since && `Desde ${group.since}`,
-].filter(Boolean);
-
 const members = group.people.map((member) => ({ ...member, person: personNamed(member.name) }));
 ---
-
-<KindGround class="sign" kind={group.kind}>
-  <p class="kind">{sectionOf(group).one}</p>
-  <h1>{group.name}</h1>
-  <p class="about">{group.about}</p>
-  <div class="who">
-    {group.fullName && <p class="full">{group.fullName}</p>}
-    <p>{facts.join(". ")}</p>
-  </div>
-</KindGround>
 
 <div class="columns">
   <div class="told">
@@ -62,16 +37,17 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
       )}
     </section>
 
-    {group.does.length > 0 && (
-      <section aria-labelledby="hace">
-        <h2 id="hace">Qué hace</h2>
+    <section aria-labelledby="hace">
+      <h2 id="hace">Qué hace</h2>
+      <p>{group.about}</p>
+      {group.does.length > 0 && (
         <ul class="does">
           {group.does.map((line) => (
             <li>{line}</li>
           ))}
         </ul>
-      </section>
-    )}
+      )}
+    </section>
   </div>
 
   <aside>
@@ -95,7 +71,7 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
           subject === EVERY_SUBJECT ? (
             <span>{subject}</span>
           ) : (
-            <a href={`/grupos/?tema=${encodeURIComponent(subject)}`}>{subject}</a>
+            <a href={`/?tema=${encodeURIComponent(subject)}#grupos`}>{subject}</a>
           ),
         )}
       </p>
@@ -107,52 +83,6 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
 </div>
 
 <style>
-  .sign {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: end;
-    gap: clamp(20px, 2.5vw, 40px) 48px;
-    padding: clamp(32px, 5vw, 80px) var(--edge) clamp(32px, 4vw, 64px);
-  }
-
-  .kind {
-    grid-column: 1 / -1;
-    font-weight: 600;
-  }
-
-  h1 {
-    grid-column: 1 / -1;
-    max-width: 14ch;
-    font-size: clamp(2.75rem, 0.8rem + 8vw, 8.5rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.9;
-    overflow-wrap: break-word;
-    text-wrap: balance;
-  }
-
-  .who {
-    display: grid;
-    gap: 8px;
-    max-width: 48ch;
-    color: var(--on-here-soft);
-    font-size: var(--text-small);
-    line-height: 1.45;
-  }
-
-  .full {
-    color: var(--on-here);
-    font-weight: 600;
-  }
-
-  .about {
-    max-width: 32ch;
-    font-size: var(--text-title);
-    font-weight: 600;
-    line-height: 1.25;
-    text-wrap: pretty;
-  }
-
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -190,6 +120,7 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
   .does {
     display: grid;
     gap: 12px;
+    margin-top: 12px;
   }
 
   .enter p + p {
@@ -263,7 +194,6 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
   }
 
   @media (max-width: 860px) {
-    .sign,
     .columns {
       grid-template-columns: minmax(0, 1fr);
     }

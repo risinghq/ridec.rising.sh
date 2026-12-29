@@ -1,0 +1,90 @@
+---
+/** The thing the group studies, seen from close, and who the group is. */
+
+import { Image } from "astro:assets";
+import KindGround from "../components/KindGround.astro";
+import { sectionOf, universityName, type Group } from "../data/groups";
+import { placeInPeru } from "../data/places";
+
+type Props = {
+  group: Group;
+};
+
+const { group } = Astro.props;
+const place = placeInPeru(group);
+
+const facts = [
+  sectionOf(group).one,
+  group.faculty,
+  group.university && universityName(group.university),
+  group.city,
+  group.since && `Desde ${group.since}`,
+].filter(Boolean);
+---
+
+{place && (
+  <Image
+    class="picture"
+    src={place.picture}
+    alt={place.shows}
+    widths={[800, 1200, 1800]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+)}
+
+<KindGround class="sign" kind={group.kind}>
+  <h1>{place?.line ?? group.name}</h1>
+  <div class="who">
+    <p class="name">
+      {place && group.name}
+      {group.fullName && <span class="full">{group.fullName}</span>}
+    </p>
+    <p>{facts.join(". ")}</p>
+  </div>
+</KindGround>
+
+<style>
+  .picture {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 52.8vw, 68svh);
+    object-fit: cover;
+  }
+
+  .sign {
+    padding: clamp(28px, 4vw, 64px) var(--edge);
+  }
+
+  h1 {
+    max-width: 17ch;
+    font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .who {
+    display: grid;
+    gap: 6px;
+    max-width: 60ch;
+    margin-top: clamp(20px, 2.5vw, 40px);
+    color: var(--on-here-soft);
+  }
+
+  .name {
+    color: var(--on-here);
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .full {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,149 @@
+[
+  {
+    "slug": "gmcan",
+    "left": 25.36,
+    "top": 47.94,
+    "width": 23.82,
+    "height": 5.25
+  },
+  {
+    "slug": "fisica-teorica-uni",
+    "left": 49.18,
+    "top": 47.94,
+    "width": 23.82,
+    "height": 5.25
+  },
+  {
+    "slug": "gem-uni",
+    "left": 72.95,
+    "top": 47.94,
+    "width": 23.87,
+    "height": 5.25
+  },
+  {
+    "slug": "matematicas-y-vida",
+    "left": 25.41,
+    "top": 53.19,
+    "width": 23.77,
+    "height": 5.23
+  },
+  {
+    "slug": "bioutec",
+    "left": 49.18,
+    "top": 53.19,
+    "width": 23.77,
+    "height": 5.23
+  },
+  {
+    "slug": "cientificos-pe",
+    "left": 72.91,
+    "top": 53.19,
+    "width": 23.82,
+    "height": 5.23
+  },
+  {
+    "slug": "ciencia-en-tu-comunidad",
+    "left": 25.46,
+    "top": 58.43,
+    "width": 23.73,
+    "height": 5.21
+  },
+  {
+    "slug": "journal-club-unt",
+    "left": 49.18,
+    "top": 58.43,
+    "width": 23.73,
+    "height": 5.21
+  },
+  {
+    "slug": "gica-pucp",
+    "left": 72.86,
+    "top": 58.43,
+    "width": 23.77,
+    "height": 5.21
+  },
+  {
+    "slug": "journal-club-unmsm",
+    "left": 25.5,
+    "top": 63.64,
+    "width": 23.68,
+    "height": 5.19
+  },
+  {
+    "slug": "giqcnmit-unmsm",
+    "left": 49.18,
+    "top": 63.64,
+    "width": 23.68,
+    "height": 5.19
+  },
+  {
+    "slug": "journal-club-unfv",
+    "left": 72.82,
+    "top": 63.64,
+    "width": 23.72,
+    "height": 5.19
+  },
+  {
+    "slug": "proyecto-wanka",
+    "left": 38.88,
+    "top": 14.37,
+    "width": 52.45,
+    "height": 18.47
+  },
+  {
+    "slug": "computacion-utec",
+    "left": 6.65,
+    "top": 33.62,
+    "width": 35.44,
+    "height": 4.4
+  },
+  {
+    "slug": "space-unmsm",
+    "left": 27.42,
+    "top": 41.64,
+    "width": 33.67,
+    "height": 5.96
+  },
+  {
+    "slug": "astronomia-trujillo",
+    "left": 66.3,
+    "top": 33.91,
+    "width": 31.5,
+    "height": 10.2
+  },
+  {
+    "slug": "los-caminos-de-feynman",
+    "left": 10.53,
+    "top": 63.32,
+    "width": 13.76,
+    "height": 5.55
+  },
+  {
+    "slug": "instrumentacion-unmsm",
+    "left": 24.69,
+    "top": 66.67,
+    "width": 7.74,
+    "height": 6.7
+  },
+  {
+    "slug": "macroalgas-del-peru",
+    "left": 0,
+    "top": 69.89,
+    "width": 15.4,
+    "height": 9.73
+  },
+  {
+    "slug": "altas-energias-uni",
+    "left": 35.37,
+    "top": 76.77,
+    "width": 57.19,
+    "height": 4.55
+  },
+  {
+    "slug": "altas-energias-pucp",
+    "left": 41.87,
+    "top": 83.82,
+    "width": 47.15,
+    "height": 11.1
+  }
+]

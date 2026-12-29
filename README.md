@@ -1,8 +1,8 @@
 # ridec.rising.sh
 
-Website of RIdeC, a network of science students and professionals in Peru. It
-draws the Lorenz attractor of the RIdeC logo from its equations and places each
-recorded talk on it. The text is in Spanish.
+Website of RIdeC, a network of science students and professionals in Peru. The
+home page is a drawing of the country cut open, where each thing is the work of a
+science group and opens its page. The text is in Spanish.
 
 ```sh
 mise install
@@ -38,6 +38,14 @@ These paths start at `apps/site`.
 - The directory of science groups: `src/data/groups.json`. Each group says where
   its facts come from and from when they are, and names the talk where it was
   interviewed.
+- What a group has in the drawing: `src/data/places.ts` holds a short line for
+  it, what its picture shows, and one sentence from its interview. The build
+  stops when that sentence is not in the transcript. A group that is new in the
+  editor is in the list and has its page without any of this.
+- The drawing: `scene` is a 3D model in code, and `bun run pictures` renders it
+  into `src/peru` with Chrome, in about ten minutes. `bun run pictures gica-pucp
+  --draft --out FOLDER` tries one group fast. The site ships only the pictures.
+  `src/peru/areas.ts` says where the captions go.
 - The events, with their programme: `src/data/events.json`. The photos of an
   event are in `src/photos/EVENT`, and the first one opens its page. An event
   without photos shows its date instead. Remove the location and other camera

@@ -1,10 +1,12 @@
 ---
 import { eventsOf } from "../../../data/events";
 import { groups, groupUrl, interviewOf, type Group } from "../../../data/groups";
+import { voiceOf } from "../../../data/places";
 import { groupThing, trail } from "../../../data/things";
 import Page from "../../../layouts/Page.astro";
 import GroupEvents from "../../../sections/GroupEvents.astro";
 import GroupInterview from "../../../sections/GroupInterview.astro";
+import GroupOpening from "../../../sections/GroupOpening.astro";
 import GroupProfile from "../../../sections/GroupProfile.astro";
 import NearbyGroups from "../../../sections/NearbyGroups.astro";
 
@@ -22,13 +24,11 @@ const events = eventsOf(group);
 <Page
   title={group.name}
   description={`${group.fullName ?? group.name}. ${group.about}`}
-  things={[
-    groupThing(group),
-    trail({ name: "Grupos", path: "/grupos/" }, { name: group.name, path: groupUrl(group) }),
-  ]}
+  things={[groupThing(group), trail({ name: group.name, path: groupUrl(group) })]}
 >
+  <GroupOpening group={group} />
+  {interview && <GroupInterview talk={interview} voice={voiceOf(group)} />}
   <GroupProfile group={group} />
-  {interview && <GroupInterview talk={interview} />}
   {events.length > 0 && <GroupEvents events={events} />}
   <NearbyGroups group={group} />
 </Page>

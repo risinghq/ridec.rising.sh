@@ -1,16 +1,17 @@
 ---
+import { groups } from "../data/groups";
 import { organization, website } from "../data/things";
 import Page from "../layouts/Page.astro";
-import Hero from "../sections/Hero.astro";
+import Cut from "../sections/Cut.astro";
+import Directory from "../sections/Directory.astro";
 import Invitations from "../sections/Invitations.astro";
-import Meet from "../sections/Meet.astro";
 ---
 
 <Page
   things={[organization, website]}
-  description="Los grupos que hacen ciencia en el Perú: qué investigan y cómo se entra. Y charlas de física, química, biología y matemática para ver gratis."
+  description={`Qué se investiga en el Perú y quién lo hace: ${groups.length} grupos de ciencia, cómo se entra a cada uno y charlas para ver gratis.`}
 >
-  <Hero slot="header" />
-  <Meet />
+  <Cut slot="header" />
+  <Directory />
   <Invitations />
 </Page>

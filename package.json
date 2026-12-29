@@ -11,11 +11,12 @@
     "sync": "bun apps/site/scripts/sync-content.ts",
     "commit-content": "bun apps/site/scripts/commit-content.ts",
     "thumbnails": "bun run --filter @ridec/site thumbnails",
+    "pictures": "bun run --filter @ridec/site pictures",
     "deploy": "bun run --filter @ridec/site deploy",
     "check": "bun run --filter '*' check",
     "build": "bun run --filter '*' build",
-    "format": "oxfmt apps/site/src apps/site/scripts apps/editor/src apps/editor/scripts",
-    "format:check": "oxfmt --check apps/site/src apps/site/scripts apps/editor/src apps/editor/scripts"
+    "format": "oxfmt apps/site/src apps/site/scripts apps/site/scene apps/editor/src apps/editor/scripts",
+    "format:check": "oxfmt --check apps/site/src apps/site/scripts apps/site/scene apps/editor/src apps/editor/scripts"
   },
   "devDependencies": {
     "oxfmt": "^0.84.0"

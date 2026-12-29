@@ -28,7 +28,7 @@ const path = Astro.url.pathname;
 
 const card = (await cardsByPage()).get(path);
 const picture = fullAddress(card ? cardAddress(path) : shareCard.src);
-const pictureText = card ? `${card.by}: ${card.title}` : "Cambia tu órbita";
+const pictureText = card ? `${card.by}: ${card.title}` : "Esto se investiga en el Perú";
 
 // A "<" inside a title could close the script.
 const facts = JSON.stringify({ "@context": "https://schema.org", "@graph": things });

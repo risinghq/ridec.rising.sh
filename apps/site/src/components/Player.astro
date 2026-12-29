@@ -6,10 +6,12 @@ type Props = {
   talk: Talk;
   /** Offered when the talk ends. */
   next?: Talk;
+  /** The largest picture of its page, so it loads first. */
+  isMain?: boolean;
   class?: string;
 };
 
-const { talk, next, class: placed, ...rest } = Astro.props;
+const { talk, next, isMain = true, class: placed, ...rest } = Astro.props;
 ---
 
 <div
@@ -24,7 +26,7 @@ const { talk, next, class: placed, ...rest } = Astro.props;
 >
   <div class="stage" data-stage>
     <a class="poster" href={youtubeUrl(talk)} data-play>
-      <CoverToPlay talk={talk} isMain />
+      <CoverToPlay talk={talk} isMain={isMain} />
     </a>
 
     {next && (

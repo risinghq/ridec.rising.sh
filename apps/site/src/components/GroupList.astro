@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import { groupUrl, type Group } from "../data/groups";
+import { placeInPeru } from "../data/places";
 
 type Props = {
   groups: Group[];
@@ -7,20 +9,32 @@ type Props = {
 };
 
 const { groups, class: placed, ...rest } = Astro.props;
+
+const entries = groups.map((group) => {
+  const places = [group.university, group.city].filter(Boolean);
+  return { group, places, place: placeInPeru(group) };
+});
 ---
 
 <ul class={placed} {...rest}>
-  {groups.map((group) => (
-    <li
-      data-group
-      data-subjects={group.subjects.join("|")}
-      data-places={[group.university, group.city].filter(Boolean).join("|")}
-    >
+  {entries.map(({ group, places, place }) => (
+    <li data-group data-subjects={group.subjects.join("|")} data-places={places.join("|")}>
       <a href={groupUrl(group)}>
-        <span class="name">{group.name}</span>
-        <span class="about">{group.about}</span>
-        <span class="place">
-          {[group.university, group.city].filter(Boolean).join(", ") || "En línea"}
+        {place ? (
+          <Image
+            src={place.picture}
+            alt=""
+            widths={[400, 800]}
+            sizes="(max-width: 700px) 100vw, 400px"
+          />
+        ) : (
+          <span class="sign" aria-hidden="true">
+            {group.name}
+          </span>
+        )}
+        <span class="line">{place?.line ?? group.about}</span>
+        <span class="who">
+          <strong>{group.name}</strong> {places.join(", ") || "En línea"}
         </span>
       </a>
     </li>
@@ -31,12 +45,8 @@ const { groups, class: placed, ...rest } = Astro.props;
   ul {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 0 clamp(24px, 3vw, 48px);
+    gap: clamp(36px, 3.5vw, 56px) clamp(20px, 2.5vw, 40px);
     list-style: none;
-  }
-
-  li {
-    border-top: 1px solid var(--rule);
   }
 
   li[hidden] {
@@ -44,37 +54,59 @@ const { groups, class: placed, ...rest } = Astro.props;
   }
 
   a {
-    display: grid;
-    align-content: start;
-    gap: 6px;
-    height: 100%;
-    padding: 20px 0 28px;
+    display: block;
     text-decoration: none;
   }
 
-  .name {
+  img,
+  .sign {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 760;
+    margin-bottom: 14px;
+    object-fit: cover;
+  }
+
+  /* A group without a picture shows its name as large as one. */
+  .sign {
+    display: flex;
+    align-items: end;
+    padding: 16px 20px;
+    overflow: hidden;
+    background: var(--strong);
+    color: var(--on-strong);
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  .line {
+    display: block;
     font-size: var(--text-title);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
-  a:hover .name {
+  a:hover .line {
     color: var(--strong-deep);
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
   }
 
-  .about {
-    max-width: 42ch;
-    font-size: var(--text-small);
-    line-height: 1.45;
-    text-wrap: pretty;
-  }
-
-  .place {
+  .who {
+    display: block;
+    margin-top: 6px;
     color: var(--ink-soft);
     font-size: var(--text-small);
+  }
+
+  .who strong {
+    margin-right: 0.4em;
+    color: var(--ink);
+    font-weight: 600;
   }
 </style>
