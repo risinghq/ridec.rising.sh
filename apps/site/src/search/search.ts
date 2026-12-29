@@ -1,5 +1,6 @@
 import { find, prepare, type Found } from "./find";
 import { fromGaps } from "./packing";
+import { mountPages, pagesFor } from "./pages";
 import { mountResults } from "./results";
 import { sparksOn } from "./sparks";
 import type { SearchTable } from "./words";
@@ -28,19 +29,20 @@ export function mountSearch(page: HTMLElement): void {
   const orbit = page.querySelector<SVGSVGElement>("[data-sparks]")!;
 
   const showSparks = sparksOn(orbit.querySelector("g")!, Number(orbit.dataset.stops));
+  const showPages = mountPages(page.querySelector<HTMLElement>("[data-pages]")!);
   const showResults = mountResults(page.querySelector<HTMLElement>("[data-results]")!);
 
   let latest = "";
   let typing: number | undefined;
 
-  function describe(question: string, { talks, tooPlain }: Found): string {
+  function describe(question: string, { talks, tooPlain }: Found, hasPages: boolean): string {
+    const next = hasPages ? "Mira las páginas de abajo." : "Prueba con otra palabra.";
+
     if (!question) return "Escribe una palabra y mira en qué charlas se dijo.";
     if (tooPlain) {
-      return `«${question}» es muy corta o se dice en casi todas las charlas. Prueba con otra palabra.`;
+      return `«${question}» es muy corta o se dice en casi todas las charlas. ${next}`;
     }
-    if (talks.length === 0) {
-      return `No encontramos «${question}» en estas charlas. Prueba con otra palabra.`;
-    }
+    if (talks.length === 0) return `No encontramos «${question}» en estas charlas. ${next}`;
 
     const moments = talks.reduce((sum, { passages }) => sum + passages.length, 0);
     const where = countOf(talks.length, "charla", "charlas");
@@ -52,6 +54,9 @@ export function mountSearch(page: HTMLElement): void {
     if (question === latest) return;
     latest = question;
 
+    const pages = pagesFor(question, table.pages);
+    showPages(pages);
+
     const slow = window.setTimeout(() => {
       if (question === latest) answer.textContent = `Buscando «${question}»…`;
     }, PATIENCE_MS);
@@ -61,7 +66,7 @@ export function mountSearch(page: HTMLElement): void {
       if (question !== latest) return;
 
       window.clearTimeout(slow);
-      answer.textContent = describe(question, found);
+      answer.textContent = describe(question, found, pages.length > 0);
       caption.textContent = "";
       showSparks(found.talks);
       await showResults(found);
