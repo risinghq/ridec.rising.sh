@@ -1,7 +1,8 @@
-import { getEmDashCollection, getEmDashReferences } from "emdash";
 import type { portableTextToMarkdown } from "emdash/client";
 import { pictureOf, writeArticle } from "./article";
 import { toSeconds } from "./clock";
+import { collectEvents, collectGroups } from "./directory";
+import { addressOf, entriesOf, filled, referenced, type Media } from "./entries";
 import type {
   ArticleMatter,
   PersonRecord,
@@ -33,34 +34,8 @@ type Article = {
   subject: string;
   body: Parameters<typeof portableTextToMarkdown>[0];
   summary?: string;
-  cover?: { src?: string; alt?: string; meta?: { storageKey?: string } };
+  cover?: Media;
 };
-
-/** Published entries, in the order they were written. */
-async function entriesOf<Data>(collection: string) {
-  const { entries, error } = await getEmDashCollection<string, Data>(collection, {
-    status: "published",
-    orderBy: { created_at: "asc" },
-  });
-  if (error) throw error;
-
-  return entries;
-}
-
-async function referenced<Data>(collection: string, id: string, field: string) {
-  const { entries, error } = await getEmDashReferences<Data>(collection, id, field, { limit: 100 });
-  if (error) throw error;
-
-  return entries.map((entry) => entry.data);
-}
-
-/** Leaves out the fields nobody filled in. */
-function filled<Fields extends object>(fields: Fields): Fields {
-  const kept = Object.entries(fields).filter(
-    ([, value]) => value != null && value !== "" && !(Array.isArray(value) && value.length === 0),
-  );
-  return Object.fromEntries(kept) as Fields;
-}
 
 async function collectPeople(): Promise<PersonRecord[]> {
   const entries = await entriesOf<Person>("people");
@@ -82,17 +57,22 @@ async function collectTalks(): Promise<TalkRecord[]> {
         series: data.series,
         title: data.title,
         about: data.about,
-        speaker: speakers.map((speaker) => speaker.name).join(" y "),
+        speaker: speakers.map((speaker) => speaker.data.name).join(" y "),
         heldIn: data.held_in,
         published: data.published,
         seconds: toSeconds(data.duration),
         startsAt: data.starts_at ? toSeconds(data.starts_at) : undefined,
-        breaks: data.breaks?.map(({ from, to }) => ({ from: toSeconds(from), to: toSeconds(to) })),
+        breaks: breaksIn(data),
       });
     }),
   );
 
   return talks.sort((a, b) => a.published.localeCompare(b.published));
+}
+
+function breaksIn({ breaks }: Talk): TalkRecord["breaks"] {
+  if (!breaks?.length) return undefined;
+  return breaks.map(({ from, to }) => ({ from: toSeconds(from), to: toSeconds(to) }));
 }
 
 async function collectPlaylists(): Promise<PlaylistRecord[]> {
@@ -106,7 +86,7 @@ async function collectPlaylists(): Promise<PlaylistRecord[]> {
         id,
         name: data.name,
         about: data.about,
-        talks: talks.map((talk) => talk.youtube_id),
+        talks: talks.map((talk) => talk.data.youtube_id),
       };
     }),
   );
@@ -116,7 +96,8 @@ async function collectArticles(shown: Set<string>, problems: string[]) {
   const entries = await entriesOf<Article>("articles");
   const articles = await Promise.all(
     entries.map(async ({ id, data }) => {
-      const [source] = await referenced<Talk>("articles", id, "from_talk");
+      const [origin] = await referenced<Talk>("articles", id, "from_talk");
+      const source = origin?.data;
       const related = await referenced<Talk>("articles", id, "related");
       const matter: ArticleMatter = {
         title: data.title,
@@ -127,14 +108,14 @@ async function collectArticles(shown: Set<string>, problems: string[]) {
       const pictures = [];
 
       if (source) {
-        const address = data.cover?.src ?? data.cover?.meta?.storageKey;
+        const address = addressOf(data.cover);
         if (!shown.has(source.youtube_id) || !data.summary || !address || !data.cover?.alt) {
           problems.push(
             `El artículo «${data.title}» sale de una charla. Le falta la charla publicada, el resumen, la portada o la descripción de la portada.`,
           );
           return [];
         }
-        const cover = pictureOf(id, mediaUrl(address));
+        const cover = pictureOf(id, address);
         pictures.push(cover);
         matter.fromTalk = {
           talk: source.youtube_id,
@@ -144,7 +125,7 @@ async function collectArticles(shown: Set<string>, problems: string[]) {
         };
       }
 
-      const after = related.map((talk) => talk.youtube_id).filter((talk) => shown.has(talk));
+      const after = related.map((talk) => talk.data.youtube_id).filter((talk) => shown.has(talk));
       if (after.length > 0) matter.related = after;
 
       const article = writeArticle(id, matter, data.body);
@@ -153,10 +134,6 @@ async function collectArticles(shown: Set<string>, problems: string[]) {
   );
 
   return articles.flat().sort((a, b) => a.slug.localeCompare(b.slug));
-}
-
-function mediaUrl(address: string): string {
-  return address.includes("/") ? address : `/_emdash/api/media/file/${address}`;
 }
 
 /** The site needs each talk in exactly one list, and lists with published talks only. */
@@ -189,7 +166,13 @@ export async function collectPublished(): Promise<Published> {
   const problems: string[] = [];
   const people = await collectPeople();
   const { talks, playlists } = placeTalks(await collectTalks(), await collectPlaylists(), problems);
-  const articles = await collectArticles(new Set(talks.map((talk) => talk.id)), problems);
+  const shownTalks = new Set(talks.map((talk) => talk.id));
+
+  const groups = await collectGroups(shownTalks);
+  const shownGroups = new Set(groups.map((group) => group.slug));
+  const { events, photos } = await collectEvents(shownTalks, shownGroups, problems);
+
+  const articles = await collectArticles(shownTalks, problems);
 
   const pictures = new Map(
     articles.flatMap((article) => article.pictures).map((picture) => [picture.name, picture]),
@@ -199,6 +182,9 @@ export async function collectPublished(): Promise<Published> {
     talks,
     people,
     playlists,
+    groups,
+    events,
+    photos,
     articles: articles.map(({ slug, markdown }) => ({ slug, markdown })),
     pictures: [...pictures.values()],
     problems,

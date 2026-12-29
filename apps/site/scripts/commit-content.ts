@@ -6,7 +6,7 @@
 import { $ } from "bun";
 import { existsSync } from "node:fs";
 
-const CONTENT = ["apps/site/src/data", "apps/site/src/articles"];
+const CONTENT = ["apps/site/src/data", "apps/site/src/articles", "apps/site/src/photos"];
 
 const { GITHUB_TOKEN, GITHUB_REPOSITORY, CONTENT_BRANCH = "master" } = process.env;
 if (!GITHUB_TOKEN || !GITHUB_REPOSITORY) throw new Error("Needs the variables of a workflow run");

@@ -7,6 +7,24 @@ const base = {
   supports: ["drafts", "revisions"],
 };
 
+const university = { slug: "university", label: "Universidad, en siglas (UNI)", type: "string" };
+const city = { slug: "city", label: "Ciudad", type: "string" };
+
+/** A list of names, each with its link. */
+function links(slug: string, label: string) {
+  return {
+    slug,
+    label,
+    type: "repeater",
+    validation: {
+      subFields: [
+        { slug: "name", label: "Nombre", type: "string", required: true },
+        { slug: "url", label: "Enlace", type: "url", required: true },
+      ],
+    },
+  };
+}
+
 const people = {
   ...base,
   slug: "people",
@@ -14,7 +32,7 @@ const people = {
   label: "Personas",
   labelSingular: "Persona",
   icon: "users",
-  sortOrder: 3,
+  sortOrder: 5,
   titleField: "name",
   fields: [
     { slug: "name", label: "Nombre", type: "string", required: true },
@@ -30,7 +48,7 @@ const talks = {
   label: "Charlas",
   labelSingular: "Charla",
   icon: "video",
-  sortOrder: 1,
+  sortOrder: 2,
   titleField: "title",
   fields: [
     { slug: "title", label: "Título", type: "string", required: true },
@@ -106,13 +124,175 @@ const talks = {
   ],
 };
 
+const groups = {
+  ...base,
+  slug: "groups",
+  urlPattern: "/grupos/{slug}",
+  label: "Grupos",
+  labelSingular: "Grupo",
+  icon: "users",
+  sortOrder: 1,
+  titleField: "name",
+  fields: [
+    { slug: "name", label: "Nombre corto", type: "string", required: true },
+    { slug: "full_name", label: "Nombre completo", type: "string" },
+    {
+      slug: "kind",
+      label: "Qué es",
+      type: "select",
+      required: true,
+      validation: { options: ["investigación", "estudiantes", "divulgación"] },
+    },
+    university,
+    { slug: "faculty", label: "Facultad", type: "string" },
+    city,
+    {
+      slug: "subjects",
+      label: "Temas",
+      type: "multiSelect",
+      required: true,
+      validation: {
+        options: [
+          "astronomía",
+          "biología",
+          "computación",
+          "física",
+          "ingeniería",
+          "matemática",
+          "materiales",
+          "química",
+          "todas las ciencias",
+        ],
+      },
+    },
+    { slug: "about", label: "Qué hace, en una oración", type: "text", required: true },
+    {
+      slug: "does",
+      label: "Qué hace, punto por punto",
+      type: "repeater",
+      validation: {
+        subFields: [{ slug: "line", label: "Una oración", type: "text", required: true }],
+      },
+    },
+    {
+      slug: "since",
+      label: "Año en que empezó",
+      type: "string",
+      validation: { pattern: "^\\d{4}$" },
+    },
+    {
+      slug: "people",
+      label: "Quiénes aceptan aparecer (con el mismo nombre que en Personas)",
+      type: "repeater",
+      validation: {
+        subFields: [
+          { slug: "name", label: "Nombre", type: "string", required: true },
+          { slug: "role", label: "Qué hace en el grupo", type: "string" },
+        ],
+      },
+    },
+    { slug: "how_to_join", label: "Cómo se entra", type: "text" },
+    { slug: "looks_for", label: "A quién o qué busca ahora", type: "text" },
+    links("channels", "Dónde encontrarlo (el enlace de un correo empieza con mailto:)"),
+    {
+      slug: "talk",
+      label: "Charla en que lo entrevistamos",
+      type: "reference",
+      validation: { targetCollection: "talks", multiple: false },
+    },
+    {
+      slug: "as_of",
+      label: "De cuándo son estos datos (2026 o 2026-12)",
+      type: "string",
+      validation: { pattern: "^\\d{4}(-(0[1-9]|1[0-2]))?$" },
+    },
+    {
+      slug: "checked_by",
+      label: "De dónde salen estos datos",
+      type: "select",
+      required: true,
+      validation: { options: ["entrevista", "grupo", "evento"] },
+    },
+  ],
+};
+
+const events = {
+  ...base,
+  slug: "events",
+  urlPattern: "/eventos/{slug}",
+  label: "Eventos",
+  labelSingular: "Evento",
+  icon: "calendar",
+  sortOrder: 3,
+  titleField: "name",
+  fields: [
+    { slug: "name", label: "Nombre", type: "string", required: true },
+    {
+      slug: "date",
+      label: "Día (2026-12-31)",
+      type: "string",
+      required: true,
+      validation: { pattern: DAY },
+    },
+    {
+      slug: "end_date",
+      label: "Último día, si duró más de uno",
+      type: "string",
+      validation: { pattern: DAY },
+    },
+    { slug: "place", label: "Lugar", type: "string", required: true },
+    university,
+    city,
+    { slug: "about", label: "Qué pasó, en dos o tres oraciones", type: "text", required: true },
+    {
+      slug: "took_part",
+      label: "Grupos que participaron",
+      type: "reference",
+      validation: { targetCollection: "groups", multiple: true },
+    },
+    {
+      slug: "sessions",
+      label: "Programa, en orden",
+      type: "repeater",
+      validation: {
+        subFields: [
+          { slug: "date", label: "Día (2026-12-31)", type: "string", required: true },
+          { slug: "title", label: "Título", type: "string", required: true },
+          { slug: "speaker", label: "Quién habló", type: "string", required: true },
+        ],
+      },
+    },
+    links("posters", "Quiénes llevaron pósteres"),
+    { slug: "recap_url", label: "Enlace al video resumen", type: "url" },
+    {
+      slug: "photos",
+      label: "Fotos, solo de personas que dieron permiso (la primera abre la página)",
+      type: "repeater",
+      validation: {
+        subFields: [
+          { slug: "image", label: "Foto", type: "image", required: true },
+          { slug: "alt", label: "Qué se ve, para quien no la ve", type: "string", required: true },
+          { slug: "caption", label: "Leyenda", type: "string", required: true },
+          { slug: "by", label: "Quién la tomó", type: "string" },
+        ],
+      },
+    },
+    {
+      slug: "related",
+      label: "Charlas sobre lo mismo",
+      type: "reference",
+      validation: { targetCollection: "talks", multiple: true },
+    },
+  ],
+};
+
 const playlists = {
   ...base,
   slug: "playlists",
   label: "Listas de charlas",
   labelSingular: "Lista",
   icon: "list",
-  sortOrder: 4,
+  sortOrder: 6,
   titleField: "name",
   fields: [
     { slug: "name", label: "Nombre", type: "string", required: true },
@@ -139,7 +319,7 @@ const articles = {
   label: "Artículos",
   labelSingular: "Artículo",
   icon: "file-text",
-  sortOrder: 2,
+  sortOrder: 4,
   titleField: "title",
   fields: [
     { slug: "title", label: "Título", type: "string", required: true },
@@ -181,5 +361,5 @@ const articles = {
   ],
 };
 
-/** People come before the talks that name them, and talks before the lists and articles. */
-export const collections = [people, talks, playlists, articles];
+/** Each one comes after those it points to. */
+export const collections = [people, talks, groups, events, playlists, articles];
