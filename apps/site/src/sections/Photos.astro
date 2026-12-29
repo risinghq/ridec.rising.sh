@@ -1,0 +1,83 @@
+---
+import { Picture } from "astro:assets";
+import { fileOf, type Event } from "../data/events";
+
+type Props = {
+  event: Event;
+};
+
+const { event } = Astro.props;
+
+const photos = event.photos.slice(1).map((photo) => {
+  const file = fileOf(event, photo);
+  return { ...photo, file, ratio: file.width / file.height };
+});
+---
+
+{photos.length > 0 && (
+  <section aria-labelledby="fotos">
+    <h2 id="fotos">Cómo se vivió</h2>
+    <ul>
+      {photos.map(({ name, alt, caption, by, file, ratio }) => (
+        <li style={{ "--ratio": ratio.toFixed(3) }} data-photo={name}>
+          <figure>
+            <Picture
+              src={file}
+              alt={alt}
+              formats={["avif"]}
+              fallbackFormat="jpg"
+              widths={[480, 800, 1200, 1600]}
+              sizes="(max-width: 860px) 100vw, 50vw"
+            />
+            <figcaption>
+              {caption}
+              {by && `. Foto de ${by}`}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  section {
+    padding: clamp(56px, 7vw, 112px) var(--edge) 0;
+  }
+
+  h2 {
+    margin-bottom: clamp(28px, 3vw, 48px);
+    font-size: var(--text-margin);
+  }
+
+  /* Each photo grows by its own shape, so the photos of a row end at one height. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 12px;
+    list-style: none;
+  }
+
+  li {
+    flex: var(--ratio) 1 calc(var(--ratio) * 15rem);
+    min-width: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+  }
+
+  figcaption {
+    padding-top: 8px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+</style>

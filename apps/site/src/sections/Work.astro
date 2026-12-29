@@ -1,4 +1,5 @@
 ---
+import { groups } from "../data/groups";
 import { route } from "../data/playlists";
 
 const work = [
@@ -10,11 +11,11 @@ const work = [
     link: `Ver las ${route.length} charlas`,
   },
   {
-    name: "Entrevistas",
+    name: "Grupos",
     about:
-      "En Generando Lazos conversamos con los grupos que investigan y divulgan ciencia en el Perú.",
-    url: "/charlas/#investigacion",
-    link: "Conocer a los grupos",
+      "En Generando Lazos conversamos con los grupos que investigan y divulgan ciencia en el Perú. Con lo que cuentan armamos un directorio.",
+    url: "/grupos/",
+    link: `Conocer a los ${groups.length} grupos`,
   },
   {
     name: "Artículos",
@@ -23,11 +24,11 @@ const work = [
     link: "Leer los artículos",
   },
   {
-    name: "Jornadas",
+    name: "Eventos",
     about:
-      "En setiembre de 2026 organizamos la JOPICF con AEPIF en la Facultad de Ciencias de la UNI.",
-    url: "/jopicf/",
-    link: "Ver cómo fue",
+      "Nos juntamos en las universidades. En setiembre de 2026 organizamos la JOPICF con AEPIF en la Facultad de Ciencias de la UNI.",
+    url: "/eventos/",
+    link: "Ver los eventos",
   },
 ];
 ---

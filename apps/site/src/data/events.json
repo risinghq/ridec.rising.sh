@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "jopicf-2026",
+    "name": "JOPICF 2026",
+    "date": "2026-09-28",
+    "endDate": "2026-09-29",
+    "place": "Facultad de Ciencias",
+    "university": "UNI",
+    "city": "Lima",
+    "about": "Reunimos a quienes investigan en física e ingeniería. La organizamos con AEPIF: cinco charlas y una feria de pósteres.",
+    "groups": [],
+    "sessions": [
+      {
+        "date": "2026-09-28",
+        "title": "Del grafeno a las nanopartículas magnéticas: nanomateriales para agua limpia, energía y sostenibilidad",
+        "speaker": "María Quintana Cáceda"
+      },
+      {
+        "date": "2026-09-28",
+        "title": "Radioactividad natural para caracterizar rocas del subsuelo: la Formación Muerto",
+        "speaker": "Brayan Nolasco Villacampa"
+      },
+      {
+        "date": "2026-09-28",
+        "title": "De la física de la luz a la innovación automotriz",
+        "speaker": "Merlyn Rojas"
+      },
+      {
+        "date": "2026-09-29",
+        "title": "Tecnologías fotovoltaicas para sistemas agrivoltaicos: cultivos bajo sombra solar",
+        "speaker": "Alessandro Lachira Sosa"
+      },
+      {
+        "date": "2026-09-29",
+        "title": "Objetos compactos bajo perturbación: estabilidad, órbitas y gravedad más allá de Einstein",
+        "speaker": "Marco Cuyubamba Espinoza"
+      }
+    ],
+    "posters": [
+      { "name": "@ieee.ras.utec", "url": "https://www.instagram.com/ieee.ras.utec/" },
+      { "name": "@ieee.edsoc.upc", "url": "https://www.instagram.com/ieee.edsoc.upc/" },
+      { "name": "@chasqui.ll.peru", "url": "https://www.instagram.com/chasqui.ll.peru/" },
+      { "name": "@geft_unac", "url": "https://www.instagram.com/geft_unac/" }
+    ],
+    "recapUrl": "https://www.instagram.com/ridecperu/reel/DefSTSqS67f/",
+    "photos": [
+      {
+        "name": "cierre",
+        "alt": "Ponentes, organizadores y asistentes juntos en el escenario del auditorio, con el logo de la JOPICF en la pantalla",
+        "caption": "Al cierre de la jornada",
+        "by": "AEPIF UNI"
+      }
+    ],
+    "related": ["A6MosJ88ODw", "Uvj8xj_pn60", "8EPkieDDBRs", "QKsAed-NnPo"]
+  },
+  {
+    "slug": "generando-lazos-2024",
+    "name": "Generando Lazos 2024",
+    "date": "2024-05-25",
+    "place": "Facultad de Ciencias Físicas",
+    "university": "UNMSM",
+    "city": "Lima",
+    "about": "Un sábado en San Marcos, el grupo GMCAN contó qué investiga con computadoras y nanomateriales. Después respondió preguntas y sorteamos regalos.",
+    "groups": ["gmcan"],
+    "sessions": [
+      {
+        "date": "2024-05-25",
+        "title": "Métodos computacionales aplicados a nanomateriales: avances y perspectivas",
+        "speaker": "Robert M. Guzmán Arellano"
+      }
+    ],
+    "posters": [],
+    "photos": [
+      {
+        "name": "publico",
+        "alt": "Asistentes sentados escuchan con atención",
+        "caption": "Durante las preguntas"
+      },
+      {
+        "name": "exposicion",
+        "alt": "El ponente mira la pantalla, que muestra a los integrantes del GMCAN",
+        "caption": "El ponente presenta al grupo"
+      },
+      {
+        "name": "auditorio",
+        "alt": "El auditorio visto desde un costado, con asistentes sentados frente al escenario",
+        "caption": "El auditorio de posgrado"
+      },
+      {
+        "name": "facultad",
+        "alt": "La entrada de la facultad entre árboles, con el afiche del evento en un panel",
+        "caption": "El afiche, en la entrada de la facultad"
+      },
+      {
+        "name": "inicio",
+        "alt": "El ponente de pie junto al escenario, con el título de su charla en la pantalla",
+        "caption": "Empieza la charla"
+      },
+      {
+        "name": "preguntas",
+        "alt": "Un asistente de pie mira su celular entre las personas sentadas",
+        "caption": "Entre el público"
+      },
+      {
+        "name": "constancia",
+        "alt": "Un integrante de RIdeC y el ponente, con una constancia, junto a la mesa del escenario",
+        "caption": "La entrega de la constancia"
+      },
+      {
+        "name": "sorteo",
+        "alt": "Asistentes conversan de pie y sentados en el auditorio",
+        "caption": "Después del sorteo"
+      }
+    ],
+    "related": ["prH_b15IG2M", "ch9yO61rMVg", "c9V7qw7Djfo"]
+  }
+]

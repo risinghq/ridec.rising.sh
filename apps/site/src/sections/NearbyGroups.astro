@@ -1,0 +1,46 @@
+---
+import Button from "../components/Button.astro";
+import GroupTiles from "../components/GroupTiles.astro";
+import { groups, type Group } from "../data/groups";
+
+type Props = {
+  group: Group;
+};
+
+const { group } = Astro.props;
+
+function inCommon(other: Group): number {
+  const subjects = other.subjects.filter((subject) => group.subjects.includes(subject)).length;
+  return subjects + (group.university && other.university === group.university ? 1 : 0);
+}
+
+const nearby = groups
+  .filter((other) => other !== group)
+  .toSorted((a, b) => inCommon(b) - inCommon(a))
+  .slice(0, 3);
+---
+
+<section aria-labelledby="cerca">
+  <h2 id="cerca">Grupos parecidos</h2>
+  <GroupTiles groups={nearby} />
+  <div class="all">
+    <Button href="/grupos/">Ver los {groups.length} grupos</Button>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-bottom: var(--section);
+  }
+
+  h2 {
+    margin-bottom: 28px;
+    padding-inline: var(--edge);
+    font-size: var(--text-margin);
+  }
+
+  .all {
+    margin-top: 28px;
+    padding-inline: var(--edge);
+  }
+</style>

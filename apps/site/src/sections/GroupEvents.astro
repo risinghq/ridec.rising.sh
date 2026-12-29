@@ -1,0 +1,46 @@
+---
+import EventCard from "../components/EventCard.astro";
+import type { Event } from "../data/events";
+
+type Props = {
+  events: Event[];
+};
+
+const { events } = Astro.props;
+---
+
+<section aria-labelledby="eventos">
+  <h2 id="eventos">En persona</h2>
+  <div class="events">
+    {events.map((event) => (
+      <EventCard event={event} />
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    gap: 28px var(--reading-gap);
+    padding: 0 var(--edge) var(--section);
+  }
+
+  h2 {
+    font-size: var(--text-margin);
+  }
+
+  .events {
+    --edge: 28px;
+
+    display: grid;
+    gap: 28px;
+    max-width: 52rem;
+  }
+
+  @media (max-width: 860px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

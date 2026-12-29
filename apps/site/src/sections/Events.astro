@@ -1,0 +1,74 @@
+---
+import EventCard from "../components/EventCard.astro";
+import { events } from "../data/events";
+---
+
+<section>
+  <header>
+    <h1>Nos vemos en persona</h1>
+    <p>
+      Jornadas y encuentros donde los grupos cuentan qué investigan. Si quieres organizar uno en tu
+      universidad, <a href="#contacto">escríbenos</a>.
+    </p>
+  </header>
+
+  <ul>
+    {events.map((event) => (
+      <li>
+        <EventCard class="event" event={event} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    padding-top: clamp(32px, 5vw, 80px);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 20px 48px;
+    padding: 0 var(--edge) clamp(32px, 4vw, 64px);
+  }
+
+  h1 {
+    max-width: 10ch;
+    color: var(--strong);
+    font-size: clamp(3rem, 1.2rem + 5.4vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  /* The latest event takes the whole width, and the others share theirs. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    list-style: none;
+  }
+
+  li {
+    flex: 1 1 28rem;
+    min-width: 0;
+  }
+
+  .event {
+    height: 100%;
+  }
+
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

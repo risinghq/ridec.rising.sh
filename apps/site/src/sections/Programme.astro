@@ -1,0 +1,126 @@
+---
+import Button from "../components/Button.astro";
+import { dayName, daysOf, type Event } from "../data/events";
+import { groupBySlug, groupUrl } from "../data/groups";
+
+type Props = {
+  event: Event;
+};
+
+const { event } = Astro.props;
+const days = daysOf(event);
+const groups = event.groups.map(groupBySlug);
+---
+
+<section aria-labelledby="programa">
+  <h2 id="programa">Lo que se contó</h2>
+
+  {days.map(({ date, sessions }) => (
+    <div class="part">
+      <h3>
+        <time datetime={date}>{dayName(date)}</time>
+      </h3>
+      <ul>
+        {sessions.map(({ title, speaker }) => (
+          <li>
+            <p class="title">{title}</p>
+            <p class="speaker">{speaker}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  {groups.length > 0 && (
+    <div class="part">
+      <h3>{groups.length === 1 ? "El grupo" : "Los grupos"}</h3>
+      <ul>
+        {groups.map((group) => (
+          <li>
+            <a class="title" href={groupUrl(group)}>
+              {group.name}
+            </a>
+            <p class="speaker">{group.fullName ?? group.about}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {event.posters.length > 0 && (
+    <div class="part">
+      <h3>Pósteres</h3>
+      <p>
+        {event.posters.map(({ name, url }, index) => (
+          <>
+            {index > 0 && (index === event.posters.length - 1 ? " y " : ", ")}
+            <a href={url}>{name}</a>
+          </>
+        ))}{" "}
+        presentaron sus proyectos.
+      </p>
+    </div>
+  )}
+
+  {event.recapUrl && (
+    <Button class="recap" tone="orange" href={event.recapUrl}>
+      Ver el video del evento
+    </Button>
+  )}
+</section>
+
+<style>
+  section {
+    --focus: var(--sheet);
+
+    margin-top: clamp(40px, 5vw, 80px);
+    padding: clamp(56px, 7vw, 112px) var(--edge);
+    background: var(--band);
+    color: var(--sheet);
+  }
+
+  .part {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) 4fr;
+    gap: 16px 48px;
+    margin-top: clamp(32px, 4vw, 64px);
+  }
+
+  h3 {
+    color: var(--strong);
+    font-size: var(--text-title);
+    line-height: 1.2;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 28px;
+  }
+
+  .title {
+    max-width: 40ch;
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  .speaker {
+    max-width: 60ch;
+    margin-top: 6px;
+    color: var(--sheet-soft);
+  }
+
+  .recap {
+    margin-top: clamp(32px, 4vw, 64px);
+  }
+
+  @media (max-width: 860px) {
+    .part {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

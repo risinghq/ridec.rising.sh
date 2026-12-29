@@ -1,0 +1,95 @@
+---
+import Button from "../components/Button.astro";
+import GroupTiles from "../components/GroupTiles.astro";
+import { groupBySlug, groups, subjects } from "../data/groups";
+
+/** Two of each kind, on subjects far from each other. */
+const chosen = [
+  "proyecto-wanka",
+  "gica-pucp",
+  "macroalgas-del-peru",
+  "matematicas-y-vida",
+  "astronomia-trujillo",
+  "gem-uni",
+].map(groupBySlug);
+
+const links = subjects.filter((subject) => subject !== "todas las ciencias");
+---
+
+<section aria-labelledby="grupos">
+  <header>
+    <h2 id="grupos">¿Quién hace ciencia cerca de ti?</h2>
+    <div>
+      <p>Hay grupos que reciben a estudiantes de cualquier universidad. Busca por tema:</p>
+      <ul>
+        {links.map((subject) => (
+          <li>
+            <a href={`/grupos/?tema=${encodeURIComponent(subject)}`}>{subject}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </header>
+
+  <GroupTiles groups={chosen} />
+
+  <div class="all">
+    <Button href="/grupos/">Ver los {groups.length} grupos</Button>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: var(--section);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 24px 48px;
+    margin-bottom: clamp(32px, 4vw, 64px);
+    padding-inline: var(--edge);
+  }
+
+  h2 {
+    max-width: 12ch;
+  }
+
+  p {
+    max-width: 44ch;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin-top: 8px;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding-block: 8px;
+    font-weight: 600;
+  }
+
+  li a::first-letter {
+    text-transform: uppercase;
+  }
+
+  li a:hover {
+    color: var(--strong-deep);
+  }
+
+  .all {
+    margin-top: 28px;
+    padding-inline: var(--edge);
+  }
+
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

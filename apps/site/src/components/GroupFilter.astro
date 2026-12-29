@@ -1,0 +1,174 @@
+---
+import { cities, groups, subjects, universities } from "../data/groups";
+
+type Props = {
+  class?: string;
+};
+
+const { class: placed, ...rest } = Astro.props;
+
+/** Groups of every science show under any subject. */
+const choices = subjects.filter((subject) => subject !== "todas las ciencias");
+---
+
+<form class={placed} data-filter hidden {...rest}>
+  <fieldset>
+    <legend>Tema</legend>
+    <div class="subjects">
+      {["", ...choices].map((subject) => (
+        <label>
+          <input type="radio" name="tema" value={subject} checked={subject === ""} />
+          <span>{subject || "todos"}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <label class="where">
+    <span>Lugar</span>
+    <select name="lugar">
+      <option value="">Todo el Perú</option>
+      <optgroup label="Ciudad">
+        {cities.map((city) => (
+          <option>{city}</option>
+        ))}
+      </optgroup>
+      <optgroup label="Universidad">
+        {universities.map((university) => (
+          <option>{university}</option>
+        ))}
+      </optgroup>
+    </select>
+  </label>
+
+  <p>
+    <output data-count>{groups.length} grupos</output>
+    <button type="reset" hidden>
+      Ver todos
+    </button>
+  </p>
+</form>
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 20px clamp(32px, 5vw, 88px);
+  }
+
+  form[hidden] {
+    display: none;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  .where > span {
+    margin-bottom: 8px;
+    padding: 0;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .subjects label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .subjects span {
+    display: block;
+    padding: 9px 16px;
+    border: 2px solid var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .subjects span::first-letter {
+    text-transform: uppercase;
+  }
+
+  .subjects label:hover span {
+    background: var(--panel);
+  }
+
+  .subjects input:checked + span {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .subjects input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .where {
+    display: grid;
+  }
+
+  select {
+    min-width: 13rem;
+    padding: 9px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 20px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  button {
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    select {
+      width: 100%;
+    }
+  }
+</style>

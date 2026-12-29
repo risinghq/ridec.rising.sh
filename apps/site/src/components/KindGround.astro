@@ -1,0 +1,49 @@
+---
+import type { Kind } from "../data/groups";
+
+type Props = {
+  kind: Kind;
+  as?: "div" | "header" | "a";
+  href?: string;
+  class?: string;
+};
+
+const { kind, as: Tag = "div", class: placed, ...rest } = Astro.props;
+
+const looks: Record<Kind, string> = {
+  investigación: "dark",
+  estudiantes: "orange",
+  divulgación: "light",
+};
+---
+
+<Tag class:list={["ground", looks[kind], placed]} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+  .ground {
+    background: var(--here);
+    color: var(--on-here);
+  }
+
+  .dark {
+    --here: var(--band);
+    --on-here: var(--sheet);
+    --on-here-soft: var(--sheet-soft);
+    --focus: var(--sheet);
+  }
+
+  .orange {
+    --here: var(--strong);
+    --on-here: var(--on-strong);
+    --on-here-soft: var(--on-strong);
+    --focus: var(--on-strong);
+  }
+
+  .light {
+    --here: var(--panel);
+    --on-here: var(--ink);
+    --on-here-soft: var(--ink-soft);
+  }
+</style>

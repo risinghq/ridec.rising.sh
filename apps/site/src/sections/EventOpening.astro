@@ -1,0 +1,97 @@
+---
+import { Picture } from "astro:assets";
+import { datesOf, fileOf, placeOf, type Event } from "../data/events";
+
+type Props = {
+  event: Event;
+};
+
+const { event } = Astro.props;
+const [photo] = event.photos;
+---
+
+<header>
+  <h1>{event.name}</h1>
+  <div>
+    <p class="when">
+      {datesOf(event)}. {placeOf(event)}
+    </p>
+    <p>{event.about}</p>
+  </div>
+</header>
+
+{photo && (
+  <figure>
+    <Picture
+      src={fileOf(event, photo)}
+      alt={photo.alt}
+      formats={["avif"]}
+      fallbackFormat="jpg"
+      widths={[720, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <figcaption>
+      {photo.caption}. {photo.by && `Foto de ${photo.by}.`}
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 20px 48px;
+    padding: clamp(24px, 4vw, 64px) var(--edge) clamp(28px, 3.5vw, 56px);
+  }
+
+  h1 {
+    color: var(--strong);
+    font-size: clamp(3rem, 0.6rem + 9.2vw, 9rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.85;
+  }
+
+  .when {
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  p {
+    max-width: 48ch;
+    text-wrap: pretty;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: 50% 58%;
+  }
+
+  figcaption {
+    padding: 10px var(--edge) 0;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    img {
+      aspect-ratio: 4 / 3;
+      object-position: 50% 50%;
+    }
+  }
+</style>

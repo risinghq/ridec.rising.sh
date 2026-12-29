@@ -1,0 +1,27 @@
+---
+import TalkCards from "../components/TalkCards.astro";
+import type { Talk } from "../data/talks";
+
+type Props = {
+  talks: Talk[];
+};
+
+const { talks } = Astro.props;
+---
+
+<section aria-labelledby="mas">
+  <h2 id="mas">¿No llegaste? Mira charlas de temas cercanos</h2>
+  <TalkCards talks={talks} />
+</section>
+
+<style>
+  section {
+    padding: clamp(56px, 7vw, 112px) var(--edge);
+  }
+
+  h2 {
+    max-width: 20ch;
+    margin-bottom: clamp(32px, 4vw, 56px);
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
+  }
+</style>

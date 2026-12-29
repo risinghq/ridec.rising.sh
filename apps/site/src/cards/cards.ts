@@ -1,5 +1,7 @@
 import { getCollection } from "astro:content";
 import { articleUrl } from "../data/articles";
+import { datesOf, events, eventUrl, placeOf, type Event } from "../data/events";
+import { groups, groupUrl, interviewOf, sectionOf, type Group } from "../data/groups";
 import { people, personUrl, speakers, talksBy, type Person } from "../data/people";
 import { route } from "../data/playlists";
 import { site } from "../data/site";
@@ -40,11 +42,19 @@ const sections: [path: string, card: Card][] = [
     },
   ],
   [
-    "/jopicf/",
+    "/grupos/",
     {
-      title: "JOPICF 2026",
-      by: "Jornada de Proyectos de Ingeniería y Ciencias Físicas",
-      kind: "28 y 29 de setiembre, UNI",
+      title: "Encuentra tu grupo de ciencia",
+      by: `${groups.length} grupos del Perú`,
+      kind: "Qué hacen, cómo se entra y por dónde escribirles",
+    },
+  ],
+  [
+    "/eventos/",
+    {
+      title: "Nos vemos en persona",
+      by: site.fullName,
+      kind: "Jornadas y encuentros en universidades del Perú",
     },
   ],
   [
@@ -68,12 +78,27 @@ function personCard(person: Person): Card {
   };
 }
 
+function groupCard(group: Group): Card {
+  return {
+    title: group.name,
+    by: [group.university, group.city].filter(Boolean).join(", ") || "En línea",
+    kind: sectionOf(group).one,
+    talk: interviewOf(group),
+  };
+}
+
+function eventCard(event: Event): Card {
+  return { title: event.name, by: placeOf(event), kind: datesOf(event) };
+}
+
 /** The cards by the path of their page. The other pages share `share-card.jpg`. */
 export async function cardsByPage(): Promise<Map<string, Card>> {
   const articles = await getCollection("articles");
 
   return new Map([
     ...sections,
+    ...groups.map((group): [string, Card] => [groupUrl(group), groupCard(group)]),
+    ...events.map((event): [string, Card] => [eventUrl(event), eventCard(event)]),
     ...people.map((person): [string, Card] => [personUrl(person), personCard(person)]),
     ...talks.map((talk): [string, Card] => [talkUrl(talk), talkCard(talk)]),
     ...articles.map((article): [string, Card] => {

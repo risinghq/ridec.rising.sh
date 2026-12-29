@@ -1,6 +1,7 @@
 ---
 import TalkWithChapters from "../components/TalkWithChapters.astro";
 import { articleUrl } from "../data/articles";
+import { groupsOfPerson, groupUrl } from "../data/groups";
 import { articlesOf, talksBy, type Person } from "../data/people";
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
 };
 
 const { person } = Astro.props;
+const groups = groupsOfPerson(person.name);
 const talks = talksBy(person);
 const articles = await articlesOf(person);
 const heldIn = talks.find((talk) => talk.heldIn)?.heldIn;
@@ -26,6 +28,19 @@ const heldIn = talks.find((talk) => talk.heldIn)?.heldIn;
             Según su presentación en la charla{heldIn && ` de ${heldIn}`}. ¿Eres tú y algo cambió?{" "}
             <a href="#contacto">Escríbenos</a>.
           </p>
+        </div>
+      )}
+
+      {groups.length > 0 && (
+        <div>
+          <h2>{groups.length === 1 ? "Su grupo" : "Sus grupos"}</h2>
+          <ul>
+            {groups.map((group) => (
+              <li>
+                <a href={groupUrl(group)}>{group.name}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
