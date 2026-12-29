@@ -1,0 +1,92 @@
+---
+type Option = {
+  value: string;
+  label: string;
+  checked?: boolean;
+};
+
+/** A row of chips. With checkboxes, `some` asks for at least one. */
+type Props = {
+  legend: string;
+  name: string;
+  options: Option[];
+  type: "radio" | "checkbox";
+  required?: boolean;
+  some?: boolean;
+};
+
+const { legend, name, options, type, required, some } = Astro.props;
+---
+
+<fieldset data-some={some}>
+  <legend>{legend}</legend>
+  <div>
+    {options.map(({ value, label, checked }) => (
+      <label>
+        <input {type} {name} {value} {checked} {required} />
+        <span>{label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: block;
+    padding: 9px 16px;
+    border: 2px solid var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  span::first-letter {
+    text-transform: uppercase;
+  }
+
+  label:hover span {
+    background: var(--panel);
+  }
+
+  input:checked + span {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+</style>

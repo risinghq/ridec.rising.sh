@@ -1,0 +1,38 @@
+---
+import Field from "../components/Field.astro";
+import FormOpening from "../components/FormOpening.astro";
+import FormPart from "../components/FormPart.astro";
+import RequestForm from "../components/RequestForm.astro";
+import { groupUrl, type Group } from "../data/groups";
+
+type Props = {
+  group: Group;
+};
+
+const { group } = Astro.props;
+---
+
+<div class="correction">
+  <FormOpening title={`Corrige ${group.name}`}>
+    Dinos qué cambió en <a href={groupUrl(group)}>su página</a> o pide que la quitemos. Alguien de
+    RIdeC lo revisa y hace el cambio.
+  </FormOpening>
+
+  <RequestForm wants="corregir" send="Enviar corrección">
+    <input type="hidden" name="grupo" value={group.slug} />
+    <FormPart title="El cambio">
+      <Field
+        label="Qué hay que cambiar"
+        name="cambio"
+        hint="Escribe cómo debería decir. Si eres del grupo, cuéntanos también qué haces ahí."
+        lines={6}
+      />
+    </FormPart>
+  </RequestForm>
+</div>
+
+<style>
+  .correction {
+    padding-bottom: var(--section);
+  }
+</style>

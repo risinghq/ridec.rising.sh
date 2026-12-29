@@ -1,12 +1,12 @@
 ---
-import { eventsOf } from "../../data/events";
-import { groups, groupUrl, interviewOf, type Group } from "../../data/groups";
-import { groupThing, trail } from "../../data/things";
-import Page from "../../layouts/Page.astro";
-import GroupEvents from "../../sections/GroupEvents.astro";
-import GroupInterview from "../../sections/GroupInterview.astro";
-import GroupProfile from "../../sections/GroupProfile.astro";
-import NearbyGroups from "../../sections/NearbyGroups.astro";
+import { eventsOf } from "../../../data/events";
+import { groups, groupUrl, interviewOf, type Group } from "../../../data/groups";
+import { groupThing, trail } from "../../../data/things";
+import Page from "../../../layouts/Page.astro";
+import GroupEvents from "../../../sections/GroupEvents.astro";
+import GroupInterview from "../../../sections/GroupInterview.astro";
+import GroupProfile from "../../../sections/GroupProfile.astro";
+import NearbyGroups from "../../../sections/NearbyGroups.astro";
 
 export function getStaticPaths() {
   return groups.map((group) => ({ params: { slug: group.slug }, props: { group } }));

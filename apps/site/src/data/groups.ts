@@ -52,6 +52,9 @@ type Section = {
 
 export const groups = records as Group[];
 
+/** The groups that have it show under any subject. */
+export const EVERY_SUBJECT = "todas las ciencias";
+
 export const sections: Section[] = [
   { kind: "investigación", title: "Investigan", one: "Grupo de investigación" },
   { kind: "estudiantes", title: "Estudian juntos", one: "Grupo de estudiantes" },
@@ -80,6 +83,10 @@ function different(values: (string | undefined)[]): string[] {
 
 export function groupUrl(group: Group): string {
   return `/grupos/${group.slug}/`;
+}
+
+export function correctionUrl(group: Group): string {
+  return `${groupUrl(group)}corregir/`;
 }
 
 export function groupBySlug(slug: string): Group {

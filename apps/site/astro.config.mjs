@@ -1,9 +1,12 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 
+/** Pages that only make sense to someone who came from another one. */
+const UNLISTED = /\/(corregir|gracias)\/$/;
+
 export default defineConfig({
   site: "https://ridec.rising.sh",
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !UNLISTED.test(page) })],
   // The cards take most of the build, and each one can use its own core.
   build: { concurrency: 8 },
   fonts: [

@@ -18,9 +18,11 @@ type Props = {
   publishedOn?: Date;
   /** What search engines can know about the page. */
   things?: Thing[];
+  /** Keeps the page out of search engines. */
+  unlisted?: boolean;
 };
 
-const { title, description, publishedOn, things = [] } = Astro.props;
+const { title, description, publishedOn, things = [], unlisted = false } = Astro.props;
 const siteTitle = `${site.name}, ${site.fullName}`;
 const path = Astro.url.pathname;
 
@@ -44,7 +46,10 @@ const safeFacts = facts.replaceAll("<", "\\u003c");
     <meta name="theme-color" content="#1a1a24" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icono.png" />
-    <meta name="robots" content={site.isDraft ? "noindex" : "max-image-preview:large"} />
+    <meta
+      name="robots"
+      content={site.isDraft || unlisted ? "noindex" : "max-image-preview:large"}
+    />
     <link rel="canonical" href={fullAddress(path)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={publishedOn ? "article" : "website"} />

@@ -9,7 +9,8 @@ import { groups, sections } from "../data/groups";
     <h1>Encuentra tu grupo de ciencia</h1>
     <p>
       {groups.length} grupos del Perú que investigan, estudian juntos o acercan la ciencia a la
-      gente. Mira qué hacen, cómo se entra y por dónde escribirles.
+      gente. Mira qué hacen, cómo se entra y por dónde escribirles. ¿Falta el tuyo?{" "}
+      <a href="/grupos/sumar/">Súmalo</a>.
     </p>
   </header>
 
@@ -23,7 +24,7 @@ import { groups, sections } from "../data/groups";
   ))}
 
   <p class="none" data-none hidden>
-    Todavía no conocemos un grupo así. Si tú sí, <a href="#contacto">cuéntanos</a>.
+    Todavía no conocemos un grupo así. Si tú sí, <a href="/grupos/sumar/">súmalo</a>.
   </p>
 </section>
 

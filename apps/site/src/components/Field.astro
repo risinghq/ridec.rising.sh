@@ -1,0 +1,84 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { LIMITS } from "../requests/request";
+
+type Props = {
+  label: string;
+  name: string;
+  /** How to answer. It stays in sight while the person writes. */
+  hint?: string;
+  /** A box of this many lines. Without it, a single line. */
+  lines?: number;
+  /** People can leave it empty. */
+  optional?: boolean;
+  /** For an answer of one or two words. */
+  short?: boolean;
+} & Pick<HTMLAttributes<"input">, "type" | "autocomplete" | "list">;
+
+const { label, name, hint, lines, optional = false, short = false, ...rest } = Astro.props;
+
+const shared = {
+  id: name,
+  name,
+  required: !optional,
+  "aria-describedby": hint && `${name}-ayuda`,
+};
+---
+
+<div>
+  <label for={name}>
+    {label}
+    {optional && <span>(opcional)</span>}
+  </label>
+  {hint && <p id={`${name}-ayuda`}>{hint}</p>}
+  {lines ? (
+    <textarea {...shared} rows={lines} maxlength={LIMITS.text} />
+  ) : (
+    <input class:list={{ short }} type="text" {...shared} maxlength={LIMITS.line} {...rest} />
+  )}
+</div>
+
+<style>
+  label {
+    display: block;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  span,
+  p {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  span {
+    margin-left: 0.4em;
+    font-weight: 400;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.4;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .short {
+    max-width: 18rem;
+  }
+</style>

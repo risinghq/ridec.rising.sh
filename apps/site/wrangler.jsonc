@@ -6,8 +6,14 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/pedidos"]
   },
+  // The editor must be online with this entrypoint before the site is deployed.
+  "services": [{ "binding": "EDITOR", "service": "ridec-editor", "entrypoint": "Requests" }],
+  "ratelimits": [
+    { "name": "SENDERS", "namespace_id": "20261229", "simple": { "limit": 5, "period": 60 } }
+  ],
   "routes": [{ "pattern": "ridec.rising.sh", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false

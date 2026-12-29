@@ -83,7 +83,36 @@ Once it does, change all of that in the editor only. The next sync overwrites
 what was changed here, including the starts, breaks and descriptions that
 `add-transcripts.ts` writes. Transcripts and chapters stay in this repository.
 
-To start again with a new database online:
+## Groups that write to us
+
+`/grupos/sumar/` asks for a new group and `/grupos/GROUP/corregir/` for a
+correction. The site's Worker checks the answers (`apps/site/src/requests`) and
+hands them to the editor through a private binding. The editor keeps them as
+drafts (`apps/editor/src/requests.ts`), so nothing reaches the site by itself.
+Each address can send five a minute, and a field that people do not see catches
+programs that fill in everything.
+
+To review them, open "Pedidos de grupos" in the editor:
+
+- A new group has its page ready. Open the group, check it with what the group
+  publishes elsewhere, and publish it.
+- For a correction, change the group and publish it. Someone can also ask to
+  take a page down: unpublish the group.
+
+Then delete the request and empty the trash, because it holds a person's
+address. Never publish a request.
+
+The site needs the editor online first: deploy the editor, then the site. To try
+both on this computer, set `CLOUDFLARE_DEV_REGISTRY_PATH` to the same folder in
+two terminals. Run `bun run editor` in one, and `bun run build` and then
+`bunx wrangler dev` from `apps/site` in the other.
+
+## A change to what the editor asks
+
+`scripts/model.ts` fills only a new database. Make the same change by hand in
+the online editor, under its content types, before you deploy code that uses it.
+
+## A new database online
 
 1. Create a D1 database, write its `id` in `apps/editor/cloudflare.config.ts` and
    deploy.

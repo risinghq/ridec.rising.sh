@@ -361,5 +361,32 @@ const articles = {
   ],
 };
 
+/** What groups send from the site. It holds private addresses, so the site never reads it. */
+const requests = {
+  ...base,
+  slug: "requests",
+  label: "Pedidos de grupos (no se publican)",
+  labelSingular: "Pedido",
+  icon: "envelope",
+  sortOrder: 0,
+  titleField: "title",
+  fields: [
+    { slug: "title", label: "Pedido", type: "string", required: true },
+    { slug: "message", label: "Qué hay que cambiar", type: "text" },
+    {
+      slug: "group",
+      label: "Grupo (si es nuevo, revisa su página y publícala)",
+      type: "reference",
+      validation: { targetCollection: "groups", multiple: false },
+    },
+    {
+      slug: "contact",
+      label: "Correo para responder (borra el pedido cuando termines)",
+      type: "string",
+      required: true,
+    },
+  ],
+};
+
 /** Each one comes after those it points to. */
-export const collections = [people, talks, groups, events, playlists, articles];
+export const collections = [people, talks, groups, events, playlists, articles, requests];

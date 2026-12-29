@@ -1,0 +1,15 @@
+---
+import { trail } from "../../data/things";
+import Page from "../../layouts/Page.astro";
+import JoinForm from "../../sections/JoinForm.astro";
+---
+
+<Page
+  title="Suma tu grupo de ciencia"
+  description="Agrega un grupo de investigación, de estudiantes o de divulgación al directorio de ciencia del Perú."
+  things={[
+    trail({ name: "Grupos", path: "/grupos/" }, { name: "Suma tu grupo", path: "/grupos/sumar/" }),
+  ]}
+>
+  <JoinForm />
+</Page>
