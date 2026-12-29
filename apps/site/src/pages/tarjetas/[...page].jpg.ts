@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from "astro";
-import { cardsByPage, type Card } from "../../cards/cards";
+import type { Card } from "../../cards/card";
+import { cardsByPage } from "../../cards/cards";
 import { drawCard } from "../../cards/draw";
 
 export const getStaticPaths: GetStaticPaths = async () => {

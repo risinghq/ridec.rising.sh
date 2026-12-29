@@ -6,14 +6,14 @@ import { START, trajectory } from "./system";
  * no two stops touch and every playlist crosses a wide part of the orbit.
  */
 const STEPS_BEFORE_FIRST_STOP = 4630;
-const STEPS_BETWEEN_STOPS = 47;
+export const STEPS_BETWEEN_STOPS = 47;
 
 /** Holds the whole orbit in LOGO_VIEW. */
 export const ORBIT_BOX = "-27 -27 54 54";
 
 const firstStop = trajectory(START, STEPS_BEFORE_FIRST_STOP)[STEPS_BEFORE_FIRST_STOP];
 
-function orbit(stops: number): Flat[] {
+export function orbit(stops: number): Flat[] {
   return trajectory(firstStop, stops * STEPS_BETWEEN_STOPS).map((point) =>
     project(point, LOGO_VIEW),
   );

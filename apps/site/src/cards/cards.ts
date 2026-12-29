@@ -3,21 +3,8 @@ import { articleUrl } from "../data/articles";
 import { people, personUrl, speakers, talksBy, type Person } from "../data/people";
 import { route } from "../data/playlists";
 import { site } from "../data/site";
-import { seriesOf, talkById, talks, talkUrl, year, type Talk } from "../data/talks";
-
-/** The picture people see when they share a page. */
-export type Card = {
-  title: string;
-  /** Who made it. */
-  by: string;
-  /** What it is. */
-  kind: string;
-  /** The talk to mark on the orbit. */
-  talk?: Talk;
-};
-
-export const CARD_WIDTH = 1200;
-export const CARD_HEIGHT = 630;
+import { talkById, talks, talkUrl } from "../data/talks";
+import { talkCard, type Card } from "./card";
 
 const sections: [path: string, card: Card][] = [
   [
@@ -69,15 +56,6 @@ const sections: [path: string, card: Card][] = [
     },
   ],
 ];
-
-function talkCard(talk: Talk): Card {
-  return {
-    title: talk.title,
-    by: talk.speaker ?? seriesOf(talk).name,
-    kind: `Charla en video, ${year(talk)}`,
-    talk,
-  };
-}
 
 function personCard(person: Person): Card {
   const [talk] = talksBy(person);

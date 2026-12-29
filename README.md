@@ -37,6 +37,9 @@ These paths start at `apps/site`.
   `src/articles`
 - The programme of JOPICF 2026: `src/data/jopicf.ts`
 - The attractor and its drawing: `src/lorenz`
+- The cover of each talk, which is its own stretch of the attractor in the
+  colours of its list: `src/covers`. `bun run thumbnails` draws the covers with
+  their titles, to upload to YouTube.
 - What people and search engines see of a page before they open it: `src/cards`
   draws the picture for a shared link, and `src/data/things.ts` describes the
   page in the words of schema.org. While `isDraft` in `src/data/site.ts` is
@@ -60,11 +63,10 @@ a new editor with what the site has today.
 
 The site never asks the editor for anything while people read it. The editor
 shows what is published at `/contenido.json`, and `bun run sync EDITOR_URL`
-writes that to `talks.json`, `people.json`, `playlists.json` and `src/articles`,
-and gets the poster of a new talk from YouTube. The `content` workflow does this
-every 15 minutes, checks that the site builds, commits what changed and deploys
-it. It does nothing until the repository variable `EDITOR_URL` has the address
-of the editor.
+writes that to `talks.json`, `people.json`, `playlists.json` and `src/articles`.
+The `content` workflow does this every 15 minutes, checks that the site builds,
+commits what changed and deploys it. It does nothing until the repository
+variable `EDITOR_URL` has the address of the editor.
 
 Once it does, change talks, people, lists and articles in the editor only. The
 next sync overwrites what was changed here, including the starts, breaks and

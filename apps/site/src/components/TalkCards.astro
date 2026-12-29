@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import { posterOf } from "../data/posters";
 import { duration, talkUrl, year, type Talk } from "../data/talks";
+import Cover from "./Cover.astro";
 
 type Props = {
   talks: Talk[];
@@ -15,12 +14,7 @@ const { talks, class: placed, ...rest } = Astro.props;
   {talks.map((talk) => (
     <li>
       <a href={talkUrl(talk)} data-talk={talk.id}>
-        <Image
-          src={posterOf(talk)}
-          alt=""
-          widths={[320, 480, 640]}
-          sizes="(max-width: 560px) 40vw, 340px"
-        />
+        <Cover talk={talk} />
         <span>
           <span class="title">{talk.title}</span>
           <span class="facts">
@@ -45,12 +39,6 @@ const { talks, class: placed, ...rest } = Astro.props;
     align-content: start;
     gap: 12px;
     text-decoration: none;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   .title {

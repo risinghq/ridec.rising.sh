@@ -10,6 +10,7 @@
     "editor": "bun run --filter @ridec/editor dev",
     "sync": "bun apps/site/scripts/sync-content.ts",
     "commit-content": "bun apps/site/scripts/commit-content.ts",
+    "thumbnails": "bun run --filter @ridec/site thumbnails",
     "deploy": "bun run --filter @ridec/site deploy",
     "check": "bun run --filter '*' check",
     "build": "bun run --filter '*' build",

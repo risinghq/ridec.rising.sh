@@ -2,7 +2,6 @@ import { cardAddress } from "../cards/cards";
 import { articleUrl, summaryOf, type Article } from "./articles";
 import { chaptersOf } from "./chapters";
 import { personNamed, personUrl, speakersIn, type Person } from "./people";
-import { posterOf } from "./posters";
 import { channels, fullAddress, site } from "./site";
 import { aboutOf, talkUrl, type Talk } from "./talks";
 
@@ -92,7 +91,7 @@ export function videoOf(talk: Talk): Thing {
     "@type": "VideoObject",
     name: talk.title,
     description: aboutOf(talk),
-    thumbnailUrl: fullAddress(posterOf(talk).src),
+    thumbnailUrl: fullAddress(cardAddress(talkUrl(talk))),
     uploadDate: `${talk.published}T00:00:00-05:00`,
     duration: `PT${talk.seconds}S`,
     embedUrl: `https://www.youtube.com/embed/${talk.id}`,
