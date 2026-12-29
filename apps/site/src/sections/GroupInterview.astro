@@ -1,0 +1,41 @@
+---
+import TalkWithChapters from "../components/TalkWithChapters.astro";
+import type { Talk } from "../data/talks";
+
+type Props = {
+  talk: Talk;
+};
+
+const { talk } = Astro.props;
+---
+
+<section aria-labelledby="entrevista">
+  <h2 id="entrevista">Escúchalos contarlo</h2>
+  <div class="talk">
+    <TalkWithChapters talk={talk} />
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    gap: 28px var(--reading-gap);
+    padding: 0 var(--edge) var(--section);
+  }
+
+  h2 {
+    max-width: 8ch;
+    font-size: var(--text-margin);
+  }
+
+  .talk {
+    max-width: 52rem;
+  }
+
+  @media (max-width: 860px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

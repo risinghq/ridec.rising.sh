@@ -1,4 +1,5 @@
 ---
+import { groupIn, groupUrl } from "../data/groups";
 import { personUrl, speakersIn } from "../data/people";
 import { seriesOf, year, type Talk } from "../data/talks";
 
@@ -8,6 +9,7 @@ type Props = {
 };
 
 const { talk, class: placed, ...rest } = Astro.props;
+const group = groupIn(talk);
 ---
 
 <p class={placed} {...rest}>
@@ -15,4 +17,5 @@ const { talk, class: placed, ...rest } = Astro.props;
     <Fragment><a href={personUrl(person)}>{person.name}</a>, </Fragment>
   ))}
   {seriesOf(talk).name}, {year(talk)}
+  {group && <Fragment>. <a href={groupUrl(group)}>Conoce al grupo</a></Fragment>}
 </p>

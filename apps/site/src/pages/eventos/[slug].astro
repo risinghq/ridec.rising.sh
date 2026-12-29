@@ -1,0 +1,32 @@
+---
+import { datesOf, events, eventUrl, placeOf, type Event } from "../../data/events";
+import { talkById } from "../../data/talks";
+import { eventThing, trail } from "../../data/things";
+import Page from "../../layouts/Page.astro";
+import EventOpening from "../../sections/EventOpening.astro";
+import Photos from "../../sections/Photos.astro";
+import Programme from "../../sections/Programme.astro";
+import RelatedTalks from "../../sections/RelatedTalks.astro";
+
+export function getStaticPaths() {
+  return events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+type Props = { event: Event };
+
+const { event } = Astro.props;
+---
+
+<Page
+  title={event.name}
+  description={`${datesOf(event)}, ${placeOf(event)}. ${event.about}`}
+  things={[
+    eventThing(event),
+    trail({ name: "Eventos", path: "/eventos/" }, { name: event.name, path: eventUrl(event) }),
+  ]}
+>
+  <EventOpening event={event} />
+  <Programme event={event} />
+  <Photos event={event} />
+  {event.related.length > 0 && <RelatedTalks talks={event.related.map(talkById)} />}
+</Page>

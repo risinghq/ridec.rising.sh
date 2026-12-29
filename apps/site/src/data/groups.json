@@ -1,0 +1,561 @@
+[
+  {
+    "slug": "altas-energias-pucp",
+    "name": "Altas Energías PUCP",
+    "fullName": "Grupo de Altas Energías de la PUCP",
+    "kind": "investigación",
+    "university": "PUCP",
+    "city": "Lima",
+    "subjects": ["física", "astronomía", "computación"],
+    "about": "Estudia los neutrinos y otras partículas, y colabora en experimentos internacionales como ALICE y DUNE.",
+    "does": [
+      "Estudia la física de neutrinos: cómo oscilan, cómo decaen y si existen neutrinos pesados.",
+      "Colabora en los experimentos ALICE, MINERvA, DUNE y SWGO.",
+      "Construye detectores, entre ellos uno portátil para muones.",
+      "Estudia las partículas que llegan del espacio.",
+      "Organiza, junto con otros grupos, los Latin American Webinars on Physics."
+    ],
+    "people": [
+      { "name": "Alberto Gago", "role": "Fundador y líder del grupo" },
+      { "name": "Joel Jones", "role": "Profesor investigador" }
+    ],
+    "join": "Escribe a uno de los asesores; hay una evaluación. Suelen entrar estudiantes desde sexto ciclo, también de otras universidades y de carreras como mecatrónica o electrónica.",
+    "channels": [
+      { "name": "Página del grupo", "url": "https://investigacion.pucp.edu.pe/grupos/hep/" },
+      {
+        "name": "grupo.altas.energias@pucp.edu.pe",
+        "url": "mailto:grupo.altas.energias@pucp.edu.pe"
+      }
+    ],
+    "talk": "bTp754I-RvM",
+    "asOf": "2023",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "altas-energias-uni",
+    "name": "Altas Energías UNI",
+    "fullName": "Grupo de Altas Energías y Simulación Computacional",
+    "kind": "investigación",
+    "university": "UNI",
+    "city": "Lima",
+    "subjects": ["física", "computación"],
+    "about": "Estudia los neutrinos y usa la simulación por computadora en problemas que van de la microscopía a la arqueología.",
+    "does": [
+      "Participó en MINERvA, un experimento de Fermilab sobre cómo chocan los neutrinos con la materia.",
+      "Participa en DUNE, un experimento en construcción para medir cómo oscilan los neutrinos.",
+      "Aplica técnicas geofísicas a la arqueología sin excavar, sobre todo en Pachacámac y Cusco.",
+      "Simula piezas de instrumentos con elementos finitos.",
+      "Arma y calibra detectores con sus estudiantes."
+    ],
+    "people": [{ "name": "Javier Solano", "role": "Coordinador del grupo" }],
+    "join": "Reciben estudiantes, también de otras universidades. Piden ganas de trabajar y de participar en las actividades.",
+    "looksFor": "Investigadores de su área en regiones como Puerto Maldonado, Puno o Cusco.",
+    "channels": [],
+    "talk": "dT7VAy--mM4",
+    "asOf": "2023",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "astronomia-trujillo",
+    "name": "ATA",
+    "fullName": "Agrupación Trujillana de Astronomía",
+    "kind": "divulgación",
+    "city": "Trujillo",
+    "subjects": ["astronomía", "física"],
+    "about": "Lleva telescopios a plazas, colegios y pueblos de La Libertad para que cualquiera mire el cielo.",
+    "does": [
+      "Hace noches de observación con telescopios, charlas y arte.",
+      "Recibe a colegios para que los escolares miren el Sol.",
+      "Saca sus telescopios a lugares públicos, como la Plaza de Armas de Trujillo.",
+      "Lleva telescopios y exposiciones a la sierra de La Libertad.",
+      "Organiza campamentos para observar lejos de la ciudad."
+    ],
+    "people": [
+      { "name": "Noé Camacho", "role": "Integrante" },
+      { "name": "Manuel Alba", "role": "Integrante" }
+    ],
+    "join": "Puede entrar cualquier persona con interés, tiempo y ganas de ayudar, sea cual sea su carrera. Los integrantes antiguos enseñan a manejar los telescopios.",
+    "channels": [
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/ATA-Agrupaci%C3%B3n-Trujillana-de-Astronom%C3%ADa-785870821462946"
+      },
+      { "name": "Instagram", "url": "https://www.instagram.com/ata_trujillo/" }
+    ],
+    "talk": "ZADsj38BPEQ",
+    "asOf": "2020-10",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "bioutec",
+    "name": "BioUTEC",
+    "kind": "estudiantes",
+    "university": "UTEC",
+    "city": "Lima",
+    "subjects": ["biología", "ingeniería"],
+    "about": "Estudiantes de UTEC que aprenden y enseñan biotecnología y biología sintética.",
+    "does": [
+      "Dicta talleres de biología sintética abiertos al público.",
+      "Enseña microbiología con materiales baratos, también a escolares.",
+      "Publica infografías, animaciones y artículos que desmienten mitos.",
+      "Desarrolla proyectos de investigación con estudiantes de pregrado."
+    ],
+    "since": "2016",
+    "people": [],
+    "join": "La directiva y los comités son para estudiantes de UTEC de cualquier carrera. En los eventos y proyectos abiertos participa gente de cualquier universidad, por convocatoria.",
+    "looksFor": "Integrantes nuevos y personas que quieran fundar un espacio parecido. A ellas les ofrecen ayuda.",
+    "channels": [
+      { "name": "Instagram", "url": "https://www.instagram.com/bioutec" },
+      { "name": "Facebook", "url": "https://www.facebook.com/BioUTEC" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UC-1YibxlgRnVWU3JGRX_uww" }
+    ],
+    "talk": "n_ol2JjAoAY",
+    "asOf": "2020-12",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "ciencia-en-tu-comunidad",
+    "name": "Ciencia en tu Comunidad",
+    "kind": "divulgación",
+    "city": "Lima",
+    "subjects": ["todas las ciencias"],
+    "about": "Hace talleres de ciencia gratuitos para niñas y niños, sobre todo de barrios con menos recursos.",
+    "does": [
+      "Hace talleres de ciencia gratuitos para niñas y niños.",
+      "Les enseña a diseñar moléculas y virus en 3D.",
+      "Enseña a docentes a usar plataformas y simuladores.",
+      "Da cursos y mentorías de metodología de la investigación a universitarios.",
+      "Ofrece fiestas científicas para pagar los talleres gratuitos."
+    ],
+    "since": "2019",
+    "people": [],
+    "join": "Abren una convocatoria cada tres meses, con formulario y entrevista. Los talleres piden conocimientos de ciencia; quienes vienen de otras áreas apoyan en organización, logística y finanzas.",
+    "looksFor": "Voluntarios, aliados y quien contrate sus cursos y fiestas científicas.",
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/cienciaentucomunidad/" },
+      { "name": "Instagram", "url": "https://www.instagram.com/cienciaentucomunidad/" },
+      { "name": "LinkedIn", "url": "https://www.linkedin.com/company/ciencia-en-tu-comunidad/" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCApJ5Txufxmh2zkvtlQUeUA" }
+    ],
+    "talk": "7Mbca2S5dMY",
+    "asOf": "2020-10",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "cientificos-pe",
+    "name": "Científicos.pe",
+    "kind": "divulgación",
+    "subjects": ["todas las ciencias"],
+    "about": "Conecta a la comunidad científica peruana, dentro y fuera del país, y la ayuda a contar lo que hace.",
+    "does": [
+      "Mantiene un mapa de la comunidad científica peruana.",
+      "Ayuda a investigadores y estudiantes a escribir artículos de divulgación.",
+      "Lleva especialistas a dar charlas en grupos universitarios.",
+      "Difunde las publicaciones de investigadores peruanos.",
+      "Publica un calendario donde cualquiera puede anunciar un evento científico."
+    ],
+    "since": "2012",
+    "people": [{ "name": "Nahuel Monteblanco", "role": "Coordinación general" }],
+    "join": "Cualquier persona puede inscribirse en el mapa. Para ser voluntario o representante, escribe al equipo.",
+    "looksFor": "Voluntarios, representantes en otros países y universidades de regiones que quieran organizar charlas.",
+    "channels": [{ "name": "cientificos.pe", "url": "https://www.cientificos.pe/" }],
+    "talk": "CI8BOSS8rUE",
+    "asOf": "2021-01",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "computacion-utec",
+    "name": "Computación Científica UTEC",
+    "fullName": "Grupo de Investigación en Computación Científica",
+    "kind": "investigación",
+    "university": "UTEC",
+    "city": "Lima",
+    "subjects": ["computación", "física", "astronomía"],
+    "about": "Usa métodos numéricos para estudiar el universo temprano, la alta atmósfera y hasta el tráfico de la ciudad.",
+    "does": [
+      "Simula muchos cuerpos que se atraen para predecir dónde surgirán ondas gravitacionales.",
+      "Estudia la alta atmósfera con redes neuronales y datos del radar de Jicamarca.",
+      "Crea métodos numéricos para modelos del universo temprano.",
+      "Busca mejorar el tráfico de la ciudad con aprendizaje automático.",
+      "Organiza un journal club de computación científica."
+    ],
+    "people": [
+      { "name": "José Tomás Gálvez Ghersi", "role": "Estudia el universo temprano" },
+      { "name": "José Fiestas", "role": "Estudia astrofísica" },
+      { "name": "Enrique Rojas", "role": "Estudia la alta atmósfera" }
+    ],
+    "join": "Aceptan estudiantes de UTEC y de otras universidades con interés en la investigación numérica. Saber programar ayuda, pero no es obligatorio. Hay que escribir a los investigadores.",
+    "looksFor": "Personas que quieran presentar su trabajo en el journal club.",
+    "channels": [],
+    "talk": "ch9yO61rMVg",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "fisica-teorica-uni",
+    "name": "GEFT UNI",
+    "fullName": "Grupo Estudiantil de Física Teórica",
+    "kind": "estudiantes",
+    "university": "UNI",
+    "faculty": "Facultad de Ciencias",
+    "city": "Lima",
+    "subjects": ["física", "matemática"],
+    "about": "Desde hace unos treinta años, estudiantes de la UNI se juntan a aprender la física que no está en los cursos.",
+    "does": [
+      "Estudia en subgrupos los temas que la carrera no cubre.",
+      "Organiza los Seminarios de Física Teórica.",
+      "Organiza cada año Física Teórica en Río Rímac, donde peruanos presentan sus investigaciones.",
+      "Da charlas para todo público y expone en ferias de la universidad."
+    ],
+    "people": [
+      { "name": "Willy Anthony Izquierdo", "role": "Expresidente" },
+      { "name": "Anthony Figueroa", "role": "Junta directiva en 2020" },
+      { "name": "Cristian Calderón", "role": "Presidente en 2020" }
+    ],
+    "join": "Entran estudiantes de la facultad, después de participar un ciclo en un subgrupo. Gente de otras universidades puede ir a los debates y eventos.",
+    "looksFor": "Instituciones que ayuden a difundir sus eventos y apoyo para traer expositores.",
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/geft.uni" },
+      { "name": "Instagram", "url": "https://www.instagram.com/geftuni/" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCUzEOnTkHdl315EIPLD52SA" }
+    ],
+    "talk": "h-MFINmEUsI",
+    "asOf": "2020-11",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "gem-uni",
+    "name": "GEM UNI",
+    "fullName": "Grupo Estudiantil de Matemática",
+    "kind": "estudiantes",
+    "university": "UNI",
+    "faculty": "Facultad de Ciencias",
+    "city": "Lima",
+    "subjects": ["matemática"],
+    "about": "Estudiantes de la UNI que organizan seminarios de matemática abiertos a todo el mundo.",
+    "does": [
+      "Organiza los Seminarios de Divulgación Matemática: doce charlas por semestre, abiertas al público.",
+      "Organizó la Primera Jornada Matemática, con seis investigadoras peruanas.",
+      "Dicta talleres y minicursos, casi siempre a cargo de sus estudiantes.",
+      "Expone en ferias, por ejemplo sobre fractales."
+    ],
+    "people": [{ "name": "Juan Valdivia Fuentes", "role": "Presidente en 2020" }],
+    "join": "Los miembros activos son solo de la UNI: asisten a buena parte de las charlas y exponen un tema al final del semestre. A los eventos puede ir cualquiera.",
+    "looksFor": "Otras organizaciones para hacer eventos más grandes.",
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/GEMFCUNI" },
+      { "name": "Instagram", "url": "https://www.instagram.com/gem_uni" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCyALMJPXSZBnJ7DlF5yEOvw" }
+    ],
+    "talk": "JU2bj8Ew6c4",
+    "asOf": "2020-10",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "gica-pucp",
+    "name": "GICA",
+    "kind": "investigación",
+    "university": "PUCP",
+    "faculty": "Departamento de Ciencias",
+    "city": "Lima",
+    "subjects": ["química", "materiales"],
+    "about": "Convierte residuos agrícolas y marinos en materiales que limpian el agua, y construye una nariz electrónica.",
+    "does": [
+      "Prepara carbón activado con residuos agrícolas para retener contaminantes.",
+      "Modifica arcillas para sacar metales pesados del agua.",
+      "Usa quitosano de residuos marinos para conservar frutas como la piña y la palta.",
+      "Desarrolla sensores de gases y una nariz electrónica que detecta pisco adulterado.",
+      "Estudia cómo ahorrar combustible en los quemadores de cocina."
+    ],
+    "people": [{ "name": "Rosario Sun Kou", "role": "Coordinadora del grupo" }],
+    "join": "Buscan estudiantes avanzados o egresados que conozcan las técnicas de cada proyecto. Entran como asistentes o tesistas, por convocatoria. Han recibido a estudiantes de otras universidades.",
+    "looksFor": "Investigadores de temas cercanos para armar proyectos juntos.",
+    "channels": [{ "name": "grupo.gica@pucp.edu.pe", "url": "mailto:grupo.gica@pucp.edu.pe" }],
+    "talk": "0kzZRTczXCc",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "giqcnmit-unmsm",
+    "name": "Química Cuántica y Nuevos Materiales",
+    "kind": "investigación",
+    "university": "UNMSM",
+    "faculty": "Facultad de Química e Ingeniería Química",
+    "city": "Lima",
+    "subjects": ["química", "materiales", "computación"],
+    "about": "Mezcla nanopartículas de cobre y plata con plásticos para que las superficies maten bacterias.",
+    "does": [
+      "Desarrolla nanopartículas de cobre y plata para mezclarlas con plásticos como el PET y el PVC.",
+      "Fabrica láminas y recubrimientos antibacterianos con poco cobre.",
+      "Usa microondas para producir materiales, y tiene patentes con esta técnica.",
+      "Simula moléculas en la computadora para calcular sus propiedades."
+    ],
+    "people": [{ "name": "Aldo Javier Guzmán", "role": "Coordinador" }],
+    "join": "Piden voluntad, tiempo y dedicación. Cada estudiante puede proponer un tema. Han tenido estudiantes de otras universidades.",
+    "channels": [],
+    "talk": "c9V7qw7Djfo",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "gmcan",
+    "name": "GMCAN",
+    "fullName": "Grupo de Investigación Métodos Computacionales Aplicados a Nanomateriales",
+    "kind": "investigación",
+    "university": "UNMSM",
+    "faculty": "Facultad de Ciencias Físicas",
+    "city": "Lima",
+    "subjects": ["física", "materiales", "computación"],
+    "about": "Estudia materiales diminutos con métodos de computadora.",
+    "does": ["Presentó sus avances en Generando Lazos 2024 y buscó tesistas entre el público."],
+    "people": [{ "name": "Robert M. Guzmán Arellano", "role": "Expuso por el grupo en 2024" }],
+    "looksFor": "Tesistas.",
+    "channels": [],
+    "asOf": "2024-05",
+    "checkedBy": "evento"
+  },
+  {
+    "slug": "instrumentacion-unmsm",
+    "name": "INFISA",
+    "fullName": "Grupo de Investigación Instrumentación Física y Aplicaciones",
+    "kind": "investigación",
+    "university": "UNMSM",
+    "faculty": "Facultad de Ciencias Físicas",
+    "city": "Lima",
+    "subjects": ["física", "ingeniería"],
+    "about": "Construye instrumentos científicos de bajo costo y mide la radiactividad natural de los suelos.",
+    "does": [
+      "Desarrolla instrumentos de bajo costo para enseñar e investigar.",
+      "Mide la radiactividad natural de suelos en Lima y otros lugares del Perú.",
+      "Construye una cámara para calibrar detectores de radón.",
+      "Desarrolla un aplicador flexible para tratar el cáncer con radiación.",
+      "Prueba cuánto protegen del sol los bloqueadores y las telas.",
+      "Da charlas sobre radiactividad en colegios."
+    ],
+    "since": "2019",
+    "people": [
+      { "name": "Galo Patiño", "role": "Profesor responsable" },
+      { "name": "Oscar Baltuano", "role": "Profesor" }
+    ],
+    "join": "Puede entrar gente de cualquier universidad y carrera, incluso de primeros años. Hay que estar matriculado o pertenecer a una institución.",
+    "looksFor": "Colaboradores y tesistas de pregrado y posgrado.",
+    "channels": [],
+    "talk": "prH_b15IG2M",
+    "asOf": "2024",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "journal-club-unfv",
+    "name": "Journal Club UNFV",
+    "kind": "estudiantes",
+    "university": "UNFV",
+    "city": "Lima",
+    "subjects": ["biología"],
+    "about": "Estudiantes de la Villarreal que leen artículos científicos en grupos pequeños y los discuten.",
+    "does": [
+      "Discute artículos científicos en grupos pequeños para aprender a leerlos por partes.",
+      "Mantiene siete clubes por tema, cada uno con un asesor de fuera.",
+      "Organiza charlas abiertas con invitados peruanos y extranjeros."
+    ],
+    "since": "2020",
+    "people": [{ "name": "Alison Enríquez", "role": "Coordinación de actividades en 2020" }],
+    "join": "Entran estudiantes que pasan una selección. Cada club pide ciertos cursos aprobados. No hace falta experiencia; pesan el interés y el compromiso.",
+    "looksFor": "Organizaciones aliadas para llevar la ciencia a la comunidad.",
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/journalclubunfv/" },
+      { "name": "Instagram", "url": "https://www.instagram.com/journalclub.unfv/" },
+      { "name": "journalclubunfv@gmail.com", "url": "mailto:journalclubunfv@gmail.com" }
+    ],
+    "talk": "-vsP77iuryg",
+    "asOf": "2020-09",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "journal-club-unmsm",
+    "name": "Journal Club San Marcos",
+    "kind": "estudiantes",
+    "university": "UNMSM",
+    "city": "Lima",
+    "subjects": ["biología", "química", "ingeniería"],
+    "about": "Clubes de lectura de artículos científicos en cuatro facultades, de las células madre a la teledetección.",
+    "does": [
+      "Discute artículos recientes en clubes por tema, sin jerarquías.",
+      "Abrió diecisiete clubes en cuatro facultades.",
+      "Invita a especialistas a comentar los artículos.",
+      "Dicta talleres abiertos, por ejemplo sobre proyectos de tesis y presentaciones."
+    ],
+    "since": "2019",
+    "people": [{ "name": "Enrique Eduardo Sánchez Castro", "role": "Director en 2020" }],
+    "join": "Prefieren estudiantes desde tercer año que entiendan artículos en inglés. Las sesiones libres y los talleres están abiertos a todos.",
+    "looksFor": "Estudiantes de últimos años y egresados que quieran abrir o dirigir un club nuevo.",
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/JournalClubUNMSM" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCSScH1eeAMcrvEw8aUD55fw" }
+    ],
+    "talk": "pCsC0-7DNUs",
+    "asOf": "2020-11",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "journal-club-unt",
+    "name": "Journal Club UNT",
+    "kind": "estudiantes",
+    "university": "UNT",
+    "city": "Trujillo",
+    "subjects": ["biología", "física", "ingeniería"],
+    "about": "Estudiantes de Trujillo que leen y exponen artículos científicos de los últimos cinco años.",
+    "does": [
+      "Discute artículos recientes, preparados y expuestos por sus miembros.",
+      "Tiene clubes de genómica, ecología, diseño de vacunas, energías renovables y tratamiento de aguas.",
+      "Organiza charlas con científicos peruanos y extranjeros.",
+      "Cierra cada ciclo con sesiones abiertas al público."
+    ],
+    "since": "2019",
+    "people": [{ "name": "Noé Camacho", "role": "Cofundador" }],
+    "join": "Se postula por convocatoria, desde quinto ciclo. Estudiantes de ciclos menores y escolares de último año entran como oyentes.",
+    "channels": [{ "name": "Facebook", "url": "https://www.facebook.com/JournalClubUNT" }],
+    "talk": "DspIy1DNJHM",
+    "asOf": "2021-01",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "los-caminos-de-feynman",
+    "name": "Los Caminos de Feynman",
+    "kind": "divulgación",
+    "subjects": ["física"],
+    "about": "Pregunta a físicos e ingenieros peruanos cómo llegaron a sus pasantías, maestrías y doctorados.",
+    "does": [
+      "Entrevista a físicos e ingenieros sobre el camino que siguieron.",
+      "Publica cada entrevista como artículo en Científicos.pe.",
+      "Difunde becas y pasantías para estudiantes de física del Perú."
+    ],
+    "since": "2020",
+    "people": [
+      { "name": "Joan Cáceres", "role": "Integrante" },
+      { "name": "Sergio Núñez", "role": "Integrante" },
+      { "name": "Víctor Valera", "role": "Integrante" },
+      { "name": "Franz Coronado", "role": "Integrante" }
+    ],
+    "join": "Escribe a la página del grupo.",
+    "looksFor": "Personas que ayuden a escribir, a hacer videos y a conducir entrevistas en vivo.",
+    "channels": [{ "name": "Facebook", "url": "https://www.facebook.com/caminos.feynman" }],
+    "talk": "iY0PXBkVGFw",
+    "asOf": "2020-12",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "macroalgas-del-peru",
+    "name": "Macroalgas del Perú",
+    "fullName": "Grupo de Macroalgas Marinas del Perú",
+    "kind": "divulgación",
+    "subjects": ["biología"],
+    "about": "Cuenta en lenguaje sencillo lo que se sabe de las algas del mar peruano.",
+    "does": [
+      "Explica estudios sobre macroalgas en redes sociales.",
+      "Dirige desde 2021 el Club de Macroalgas, con talleres, charlas y lectura de artículos.",
+      "Publica un boletín gratuito cada semestre.",
+      "Organizó cuatro simposios gratuitos sobre algas.",
+      "Publicó una revisión actualizada de las algas del Perú."
+    ],
+    "since": "2013",
+    "people": [
+      { "name": "José Ávila", "role": "Integrante" },
+      { "name": "Samuel Arbaiza", "role": "Integrante" },
+      { "name": "Grecia Gutiérrez", "role": "Integrante" }
+    ],
+    "join": "Basta con tener interés en las algas: no hace falta ser científico ni saber inglés. Se entra por convocatoria.",
+    "looksFor": "Alianzas con universidades, y fotos o resúmenes de tesis para el boletín.",
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/macroalgas.peru" },
+      { "name": "clubdemacroalgas@gmail.com", "url": "mailto:clubdemacroalgas@gmail.com" }
+    ],
+    "talk": "BObWXhFlDds",
+    "asOf": "2023-02",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "matematicas-y-vida",
+    "name": "CMAT Vida",
+    "fullName": "Ciencias Matemáticas para las Ciencias de la Vida",
+    "kind": "investigación",
+    "university": "UNMSM",
+    "faculty": "Facultad de Ciencias Matemáticas",
+    "city": "Lima",
+    "subjects": ["matemática", "biología", "computación"],
+    "about": "Usa la matemática y la estadística para entender cómo se propagan las enfermedades.",
+    "does": [
+      "Investiga modelos matemáticos de cómo se contagian varias enfermedades.",
+      "Estudió la mortalidad por COVID en las regiones del Perú.",
+      "Participa en un proyecto con equipos de Francia, Chile y Colombia.",
+      "Asesora tesis de pregrado, maestría y doctorado."
+    ],
+    "people": [
+      { "name": "Roxana López Cruz", "role": "Coordinadora" },
+      { "name": "Emma Cambillo Moyano", "role": "Investigadora en estadística" }
+    ],
+    "join": "Los miembros estudiantes deben ser de San Marcos. Las investigadoras sí pueden recibir a estudiantes de otras universidades en sus proyectos. Piden entusiasmo y bases de matemática o estadística.",
+    "looksFor": "Estudiantes que quieran hacer su tesis.",
+    "channels": [
+      {
+        "name": "Página de la coordinadora",
+        "url": "https://sites.google.com/a/unmsm.edu.pe/roxanalopez"
+      }
+    ],
+    "talk": "BpXA54vSxMw",
+    "asOf": "2023",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "proyecto-wanka",
+    "name": "Proyecto Wanka",
+    "kind": "estudiantes",
+    "university": "UNI",
+    "city": "Lima",
+    "subjects": ["ingeniería", "física", "computación"],
+    "about": "Estudiantes que construyen equipos y los mandan a la estratosfera en globos de la NASA.",
+    "does": [
+      "Construye equipos que vuelan en globo con el programa HASP de la NASA.",
+      "Midió partículas en la estratosfera con Wanka 1 y Wanka 2.",
+      "Prueba con Wanka 3 un sistema para orientar satélites pequeños.",
+      "Publica sus resultados en artículos y conferencias."
+    ],
+    "people": [{ "name": "Jorge Mírez", "role": "Asesor" }],
+    "join": "Las convocatorias suelen abrirse en diciembre o enero, cuando termina el proyecto en curso.",
+    "looksFor": "Empresas que apoyen con materiales.",
+    "channels": [],
+    "talk": "tncNkrwCGiY",
+    "asOf": "2023",
+    "checkedBy": "entrevista"
+  },
+  {
+    "slug": "space-unmsm",
+    "name": "SPACE",
+    "fullName": "Seminario Permanente de Astronomía y Ciencias Espaciales",
+    "kind": "divulgación",
+    "university": "UNMSM",
+    "faculty": "Facultad de Ciencias Físicas",
+    "city": "Lima",
+    "subjects": ["astronomía", "física"],
+    "about": "Los viernes invita a un especialista a hablar de astronomía para todo el mundo.",
+    "does": [
+      "Organiza los viernes astronómicos, charlas semanales con invitados peruanos y extranjeros.",
+      "Responde en vivo las preguntas del público.",
+      "Asesora a estudiantes de San Marcos que hacen su tesis en astronomía.",
+      "Prepara a escolares para las olimpiadas de astronomía."
+    ],
+    "people": [
+      { "name": "María Luisa Aguilar", "role": "Fundadora" },
+      { "name": "Teófilo Vargas", "role": "Director en 2020" },
+      { "name": "Jhon Yana Galarza", "role": "Colaborador" }
+    ],
+    "join": "Los estudiantes pasan una entrevista sencilla sobre su interés en divulgar; no miran el currículum. Quien no estudia también puede ayudar.",
+    "looksFor": "Personas que ayuden y apoyo privado para la divulgación.",
+    "channels": [
+      { "name": "Página del grupo", "url": "https://sites.google.com/unmsm.edu.pe/space" },
+      { "name": "Facebook", "url": "https://www.facebook.com/space.unmsm/" },
+      { "name": "Instagram", "url": "https://www.instagram.com/space.unmsm/" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCxvATFOXmfZJIG-dYOEc9Uw" },
+      { "name": "space@unmsm.edu.pe", "url": "mailto:space@unmsm.edu.pe" }
+    ],
+    "talk": "6Pwzec4VyQ4",
+    "asOf": "2020-11",
+    "checkedBy": "entrevista"
+  }
+]

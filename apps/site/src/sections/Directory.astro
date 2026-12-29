@@ -1,0 +1,101 @@
+---
+import GroupFilter from "../components/GroupFilter.astro";
+import GroupTiles from "../components/GroupTiles.astro";
+import { groups, sections } from "../data/groups";
+---
+
+<section data-directory>
+  <header>
+    <h1>Encuentra tu grupo de ciencia</h1>
+    <p>
+      {groups.length} grupos del Perú que investigan, estudian juntos o acercan la ciencia a la
+      gente. Mira qué hacen, cómo se entra y por dónde escribirles.
+    </p>
+  </header>
+
+  <GroupFilter class="filter" />
+
+  {sections.map(({ kind, title }) => (
+    <div class="kind" data-kind={kind}>
+      <h2>{title}</h2>
+      <GroupTiles groups={groups.filter((group) => group.kind === kind)} />
+    </div>
+  ))}
+
+  <p class="none" data-none hidden>
+    Todavía no conocemos un grupo así. Si tú sí, <a href="#contacto">cuéntanos</a>.
+  </p>
+</section>
+
+<script>
+  import { mountFilter } from "../groups/filter";
+
+  const directory = document.querySelector<HTMLElement>("[data-directory]");
+  const form = directory?.querySelector<HTMLFormElement>("[data-filter]");
+  if (directory && form) mountFilter(form, directory);
+</script>
+
+<style>
+  section {
+    padding: clamp(32px, 5vw, 80px) 0 var(--section);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 20px 48px;
+    padding-inline: var(--edge);
+  }
+
+  h1 {
+    max-width: 11ch;
+    color: var(--strong);
+    font-size: clamp(3rem, 1.2rem + 5.4vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  header p {
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  .filter {
+    margin-top: clamp(32px, 4vw, 64px);
+    padding-inline: var(--edge);
+  }
+
+  .kind {
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  .kind[hidden] {
+    display: none;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    padding-inline: var(--edge);
+    font-size: var(--text-margin);
+  }
+
+  .none {
+    margin-top: 32px;
+    padding-inline: var(--edge);
+    font-size: var(--text-title);
+    font-weight: 600;
+  }
+
+  .none[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

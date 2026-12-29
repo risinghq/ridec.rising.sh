@@ -35,7 +35,13 @@ These paths start at `apps/site`.
 - The search that plays a talk at the second a word is said: `src/search`
 - Articles by members and articles that retell a talk, one Markdown file each:
   `src/articles`
-- The programme of JOPICF 2026: `src/data/jopicf.ts`
+- The directory of science groups: `src/data/groups.json`. Each group says where
+  its facts come from and from when they are, and names the talk where it was
+  interviewed.
+- The events, with their programme: `src/data/events.json`. The photos of an
+  event are in `src/photos/EVENT`, and the first one opens its page. An event
+  without photos shows its date instead. Remove the location and other camera
+  data from a photo before you add it.
 - The attractor and its drawing: `src/lorenz`
 - The cover of each talk, which is its own stretch of the attractor in the
   colours of its list: `src/covers`. `bun run thumbnails` draws the covers with

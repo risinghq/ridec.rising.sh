@@ -1,6 +1,8 @@
 import { cardAddress } from "../cards/cards";
 import { articleUrl, summaryOf, type Article } from "./articles";
 import { chaptersOf } from "./chapters";
+import { eventUrl, placeOf, type Event } from "./events";
+import { groupUrl, universityName, type Group } from "./groups";
 import { personNamed, personUrl, speakersIn, type Person } from "./people";
 import { channels, fullAddress, site } from "./site";
 import { aboutOf, talkUrl, type Talk } from "./talks";
@@ -80,6 +82,49 @@ export function profileOf(person: Person): Thing {
     url: fullAddress(personUrl(person)),
     inLanguage: "es",
     mainEntity: personThing(person),
+  };
+}
+
+export function groupThing(group: Group): Thing {
+  const url = fullAddress(groupUrl(group));
+  const pages = group.channels.filter((channel) => channel.url.startsWith("https:"));
+
+  return {
+    "@type": "Organization",
+    "@id": `${url}#grupo`,
+    name: group.fullName ?? group.name,
+    alternateName: group.name,
+    description: group.about,
+    url,
+    knowsAbout: group.subjects,
+    ...(pages.length > 0 && { sameAs: pages.map((page) => page.url) }),
+    ...(group.since && { foundingDate: group.since }),
+    ...(group.university && {
+      parentOrganization: {
+        "@type": "CollegeOrUniversity",
+        name: universityName(group.university),
+      },
+    }),
+  };
+}
+
+export function eventThing(event: Event): Thing {
+  const url = fullAddress(eventUrl(event));
+
+  return {
+    "@type": "Event",
+    "@id": `${url}#evento`,
+    name: event.name,
+    description: event.about,
+    startDate: event.date,
+    endDate: event.endDate ?? event.date,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    image: fullAddress(cardAddress(eventUrl(event))),
+    location: { "@type": "Place", name: placeOf(event), address: event.city ?? "Perú" },
+    performer: event.sessions.map(({ speaker }) => ({ "@type": "Person", name: speaker })),
+    organizer: publisher,
+    url,
+    inLanguage: "es",
   };
 }
 

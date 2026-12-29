@@ -1,0 +1,104 @@
+---
+import { Picture } from "astro:assets";
+import { dateParts, datesOf, eventUrl, fileOf, placeOf, type Event } from "../data/events";
+
+type Props = {
+  event: Event;
+  class?: string;
+};
+
+const { event, class: placed, ...rest } = Astro.props;
+const [photo] = event.photos;
+const { day, month } = dateParts(event);
+---
+
+<a class:list={["card", placed]} href={eventUrl(event)} {...rest}>
+  {photo ? (
+    <Picture
+      src={fileOf(event, photo)}
+      alt=""
+      formats={["avif"]}
+      fallbackFormat="jpg"
+      widths={[480, 800, 1200, 1600]}
+      sizes="(max-width: 860px) 100vw, 60vw"
+      pictureAttributes={{ class: "photo" }}
+    />
+  ) : (
+    <span class="photo date" aria-hidden="true">
+      <span>{day}</span>
+      <span>{month}</span>
+    </span>
+  )}
+  <span class="facts">
+    <span class="name">{event.name}</span>
+    <span>
+      {datesOf(event)}. {placeOf(event)}
+    </span>
+  </span>
+</a>
+
+<style>
+  .card {
+    --focus: var(--sheet);
+
+    display: flex;
+    flex-direction: column;
+    background: var(--band);
+    color: var(--sheet);
+    text-decoration: none;
+  }
+
+  .photo {
+    display: block;
+    flex: 1;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .date {
+    display: grid;
+    align-content: center;
+    padding-inline: var(--edge);
+    background: var(--strong);
+    color: var(--on-strong);
+    font-size: clamp(3rem, 1rem + 7vw, 8rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+  }
+
+  .facts {
+    display: grid;
+    gap: 12px;
+    padding: 24px var(--edge) 32px;
+    color: var(--sheet-soft);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
+  .name {
+    color: var(--sheet);
+    font-size: var(--text-margin);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .card:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
+  }
+
+  .card:focus-visible {
+    outline-offset: -8px;
+  }
+</style>

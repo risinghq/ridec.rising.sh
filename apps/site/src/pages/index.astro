@@ -5,15 +5,17 @@ import Ask from "../sections/Ask.astro";
 import Doors from "../sections/Doors.astro";
 import Hero from "../sections/Hero.astro";
 import Latest from "../sections/Latest.astro";
+import Meet from "../sections/Meet.astro";
 import Readings from "../sections/Readings.astro";
 import Start from "../sections/Start.astro";
 ---
 
 <Page
   things={[organization, website]}
-  description="Estudiantes y profesionales que fomentan las ciencias básicas en el Perú. Mira nuestras charlas de física, química, biología y matemática."
+  description="Los grupos que hacen ciencia en el Perú: qué investigan y cómo se entra. Y charlas de física, química, biología y matemática para ver gratis."
 >
   <Hero slot="header" />
+  <Meet />
   <Start />
   <Doors />
   <Readings />

@@ -1,0 +1,250 @@
+---
+import KindGround from "../components/KindGround.astro";
+import { sectionOf, sourceOf, universityName, type Group } from "../data/groups";
+import { personNamed, personUrl } from "../data/people";
+
+type Props = {
+  group: Group;
+};
+
+const { group } = Astro.props;
+
+const facts = [
+  group.faculty,
+  group.university && universityName(group.university),
+  group.city,
+  group.since && `Desde ${group.since}`,
+].filter(Boolean);
+
+const members = group.people.map((member) => ({ ...member, person: personNamed(member.name) }));
+---
+
+<KindGround class="sign" kind={group.kind} as="header">
+  <p class="kind">{sectionOf(group).one}</p>
+  <h1>{group.name}</h1>
+  <p class="about">{group.about}</p>
+  <div class="who">
+    {group.fullName && <p class="full">{group.fullName}</p>}
+    <p>{facts.join(". ")}</p>
+  </div>
+</KindGround>
+
+<div class="columns">
+  <div class="told">
+    <section aria-labelledby="hace">
+      <h2 id="hace">Qué hace</h2>
+      <ul class="does">
+        {group.does.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </section>
+
+    {group.join && (
+      <section aria-labelledby="entrar">
+        <h2 id="entrar">Cómo entrar</h2>
+        <p>{group.join}</p>
+      </section>
+    )}
+
+    {group.looksFor && (
+      <section aria-labelledby="busca">
+        <h2 id="busca">Qué busca</h2>
+        <p>{group.looksFor}</p>
+      </section>
+    )}
+  </div>
+
+  <aside>
+    <section aria-labelledby="escribirles">
+      <h2 id="escribirles">Por dónde escribirles</h2>
+      {group.channels.length > 0 ? (
+        <ul class="rows">
+          {group.channels.map(({ name, url }) => (
+            <li>
+              <a href={url}>{name}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          No encontramos una página ni un correo del grupo. Si conoces uno,{" "}
+          <a href="#contacto">avísanos</a>.
+        </p>
+      )}
+    </section>
+
+    {members.length > 0 && (
+      <section aria-labelledby="personas">
+        <h2 id="personas">Personas</h2>
+        <ul class="rows">
+          {members.map(({ name, role, person }) => (
+            <li>
+              {person ? <a href={personUrl(person)}>{name}</a> : <span class="name">{name}</span>}
+              {role && <span class="role">{role}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="temas">
+      <h2 id="temas">Temas</h2>
+      <p class="subjects">
+        {group.subjects.map((subject) =>
+          subject === "todas las ciencias" ? (
+            <span>{subject}</span>
+          ) : (
+            <a href={`/grupos/?tema=${encodeURIComponent(subject)}`}>{subject}</a>
+          ),
+        )}
+      </p>
+    </section>
+
+    <p class="source">
+      {sourceOf(group)} ¿Eres del grupo y algo cambió? <a href="#contacto">Escríbenos</a>.
+    </p>
+  </aside>
+</div>
+
+<style>
+  .sign {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+    gap: clamp(20px, 2.5vw, 40px) 48px;
+    padding: clamp(32px, 5vw, 80px) var(--edge) clamp(32px, 4vw, 64px);
+  }
+
+  .kind {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 0.8rem + 8vw, 8.5rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .who {
+    display: grid;
+    gap: 8px;
+    max-width: 48ch;
+    color: var(--on-here-soft);
+    font-size: var(--text-small);
+    line-height: 1.45;
+  }
+
+  .full {
+    color: var(--on-here);
+    font-weight: 600;
+  }
+
+  .about {
+    max-width: 32ch;
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 56px 48px;
+    padding: clamp(48px, 6vw, 96px) var(--edge);
+  }
+
+  .told,
+  aside {
+    display: grid;
+    align-content: start;
+    gap: clamp(36px, 4vw, 56px);
+  }
+
+  .told {
+    max-width: var(--reading);
+  }
+
+  h2 {
+    margin-bottom: 16px;
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .does,
+  .rows {
+    list-style: none;
+  }
+
+  .does {
+    display: grid;
+    gap: 12px;
+  }
+
+  .rows {
+    border-top: 2px solid var(--ink);
+  }
+
+  .rows li {
+    display: grid;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rows a,
+  .name {
+    padding-block: 4px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .role {
+    padding-bottom: 4px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-weight: 600;
+  }
+
+  .subjects > * {
+    padding-block: 6px;
+  }
+
+  .subjects > ::first-letter {
+    text-transform: uppercase;
+  }
+
+  .columns a:hover {
+    color: var(--strong-deep);
+  }
+
+  .source {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 860px) {
+    .sign,
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

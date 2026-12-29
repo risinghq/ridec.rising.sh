@@ -3,9 +3,10 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.webp";
 
 const pages = [
+  { name: "Grupos", url: "/grupos/" },
   { name: "Charlas", url: "/charlas/" },
+  { name: "Eventos", url: "/eventos/" },
   { name: "Artículos", url: "/articulos/" },
-  { name: "Personas", url: "/personas/" },
   { name: "Nosotros", url: "/nosotros/" },
 ];
 ---
@@ -30,7 +31,7 @@ const pages = [
   >
     Buscar
   </a>
-  <a href="#contacto">Escríbenos</a>
+  <a href="#contacto">Suma tu grupo</a>
 </nav>
 
 <style>
@@ -97,6 +98,7 @@ const pages = [
 
     ul {
       order: 1;
+      gap: 8px;
       justify-content: space-between;
       width: 100%;
     }
