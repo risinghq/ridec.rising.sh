@@ -59,10 +59,13 @@ and sizes, and `base.css` what bare elements look like.
 
 ## The editor
 
-The editor is not online yet. `bun run editor` starts it on this computer, with
-its own database. Open `/_emdash/admin` there: the terminal prints a link that
-signs you in. With a new database the first try loads the content for half a
-minute and ends in an error. Open the link again.
+The editor is at https://editor.ridec.rising.sh/_emdash/admin. People sign in
+with a passkey. `bun run --filter @ridec/editor deploy` puts a new version online.
+
+`bun run editor` starts another one on this computer, with its own database.
+Open `/_emdash/admin` there: the terminal prints a link that signs you in. With
+a new database the first try loads the content for half a minute and ends in an
+error. Open the link again.
 
 `scripts/model.ts` says what people can write, and `scripts/make-seed.ts` fills
 a new editor with what the site has today.
@@ -80,10 +83,13 @@ Once it does, change all of that in the editor only. The next sync overwrites
 what was changed here, including the starts, breaks and descriptions that
 `add-transcripts.ts` writes. Transcripts and chapters stay in this repository.
 
-To put the editor online:
+To start again with a new database online:
 
-1. `bun run --filter @ridec/editor deploy`.
-2. Open its address at once and create the first account. The first person to do
-   so becomes the administrator.
-3. Choose to include the sample content: that is the content of the site.
+1. Create a D1 database, write its `id` in `apps/editor/cloudflare.config.ts` and
+   deploy.
+2. Do not open the editor for two minutes. Its timer builds the tables, and a
+   visit at the same time can leave some out.
+3. Open `/_emdash/admin` and create the first account. The first person to do so
+   becomes the administrator. Choose to include the sample content: that is the
+   content of the site.
 4. Set `EDITOR_URL` and start the `content` workflow by hand.
