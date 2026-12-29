@@ -1,9 +1,11 @@
 ---
-title: "¡Rosas azules!"
-author: "Brenda Gordillo"
+title: ¡Rosas azules!
+author: Brenda Gordillo
 date: 2022-05-22
 subject: biología
-related: [ICMjFcV--YA, XVKn6Z2FspM]
+related:
+  - ICMjFcV--YA
+  - XVKn6Z2FspM
 ---
 
 ➡️ En la naturaleza el color 🌈de las flores 🌷es uno los principales atractivos para los polinizadores (aves o insectos)🐝 de igual forma, en el mercado de las plantas ornamentales, también es atractivo para las personas. Es así que los colores muy poco observados, de forma natural, como los que asemejan al azul 🔵, son muy cotizados.💵
@@ -16,12 +18,11 @@ related: [ICMjFcV--YA, XVKn6Z2FspM]
 
 ❇️Apagando y encendiendo genes:
 
-Como solución a este problema, las empresas Suntory y Florigene recurrieron a la ingeniería genética 🧬 para crear rosas transgénicas que tuvieran el fenotipo más azul posible.
-👁️‍🗨️ El proceso se puede resumir en 3 grandes pasos:
+Como solución a este problema, las empresas Suntory y Florigene recurrieron a la ingeniería genética 🧬 para crear rosas transgénicas que tuvieran el fenotipo más azul posible. 👁️‍🗨️ El proceso se puede resumir en 3 grandes pasos:
 
 1. Supresión del gen DFR endógeno (expresado en una enzima que permite la biosíntesis de pigmentos rojos🌹, rosados🌷 y naranjas🥀), haciendo uso del ácido ribonucleico de interferencia (ARNi).
-2. Sobreexpresión del gen de viola F3′5′H.
-3. Sobreexpresión del gen DFR del iris (el que codifica para una enzima que permite la biosíntesis de pigmentos azules).
+1. Sobreexpresión del gen de viola F3′5′H.
+1. Sobreexpresión del gen DFR del iris (el que codifica para una enzima que permite la biosíntesis de pigmentos azules).
 
 Obteniendose una producción y acumulación de delfinidina más eficiente y exclusiva, y un color de flor más azul. 🟦
 
@@ -31,5 +32,5 @@ Obteniendose una producción y acumulación de delfinidina más eficiente y excl
 
 Referencias:
 
-- [_Plant and Cell Physiology_, volumen 48, número 11, página 1589](https://academic.oup.com/pcp/article/48/11/1589/1910852)
+- [_Plant and Cell Physiology_](https://academic.oup.com/pcp/article/48/11/1589/1910852)[, volumen 48, número 11, página 1589](https://academic.oup.com/pcp/article/48/11/1589/1910852)
 - [Nishihara y Nakatsuka (2009), «Genetic Engineering of Novel Flower Colors in Floricultural Plants»](https://link.springer.com/protocol/10.1007/978-1-60327-114-1_29)

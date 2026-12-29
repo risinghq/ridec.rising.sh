@@ -1,13 +1,13 @@
 ---
-title: "Las conchas de la playa guardan el clima del pasado"
-author: "RIdeC"
+title: Las conchas de la playa guardan el clima del pasado
+author: RIdeC
 date: 2026-12-27
 subject: biología
 fromTalk:
   talk: URP_SpSCExM
-  summary: "Una concha crece capa por capa y cada capa recuerda la temperatura del mar. Así se puede buscar El Niño miles de años antes del primer termómetro."
-  cover: ./slides/conchas-3.webp
-  coverAlt: "Conchas y caracoles actuales de la costa peruana, por dentro y por fuera"
+  summary: Una concha crece capa por capa y cada capa recuerda la temperatura del mar. Así se puede buscar El Niño miles de años antes del primer termómetro.
+  cover: ./slides/clima-en-las-conchas-3d6pcm.webp
+  coverAlt: Conchas y caracoles actuales de la costa peruana, por dentro y por fuera
 ---
 
 La concha negra que te comes en un cebiche solo vive bien en aguas cálidas. El choro de unos choritos a la chalaca prefiere las frías [25:47](#ver-1547). Ahora imagina que caminas por un cerro frente al mar y encuentras, enterrada, una concha de agua cálida en un lugar donde hoy el agua es fría.
@@ -24,14 +24,14 @@ Para hablar de clima no basta con el tiempo de esta semana. Hace falta un promed
 
 El nivel del mar sube y baja con los periodos fríos y cálidos del planeta. Además, los choques entre placas levantan la costa poco a poco. Por eso hay antiguas orillas que hoy quedan por encima del agua. Se llaman terrazas marinas, y las hay en el norte y en el sur del Perú [23:11](#ver-1391).
 
-![Playa al atardecer con cerros al fondo](./slides/conchas-1.webp)
-![Ladera seca con el mar detrás](./slides/conchas-2.webp)
+![Playa al atardecer con cerros al fondo](./slides/clima-en-las-conchas-hz3n1h.webp)
+![Ladera seca con el mar detrás](./slides/clima-en-las-conchas-hn0h70.webp)
 _La orilla de hoy y una terraza marina, que fue orilla hace mucho tiempo. Imágenes de la charla, [22:03](#ver-1323)._
 
 En esas terrazas quedaron los animales que vivían ahí. Muchas de sus conchas ya son fósiles o están en camino de serlo [24:13](#ver-1453).
 
-![Conchas y caracoles actuales sobre fondo negro](./slides/conchas-3.webp)
-![Conchas y caracoles fósiles sobre fondo negro](./slides/conchas-4.webp)
+![Conchas y caracoles actuales sobre fondo negro](./slides/clima-en-las-conchas-3d6pcm.webp)
+![Conchas y caracoles fósiles sobre fondo negro](./slides/clima-en-las-conchas-ppk983.webp)
 _Conchas actuales y conchas fósiles. Imágenes de la charla, [22:13](#ver-1333) y [24:21](#ver-1461)._
 
 ## Cada línea es un pedazo de la vida del animal

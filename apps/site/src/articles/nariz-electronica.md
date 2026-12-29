@@ -1,13 +1,13 @@
 ---
-title: "Una nariz electrónica puede delatar un pisco adulterado"
-author: "RIdeC"
+title: Una nariz electrónica puede delatar un pisco adulterado
+author: RIdeC
 date: 2026-12-27
 subject: química
 fromTalk:
   talk: q2w9sHCY3sc
-  summary: "Mezclar pisco con aguardiente de caña abarata la botella y engaña al comprador. Un equipo de la PUCP enseñó a una caja de sensores a notarlo."
-  cover: ./slides/pisco-2.webp
-  coverAlt: "Barras de óxido de zinc con plata vistas al microscopio electrónico"
+  summary: Mezclar pisco con aguardiente de caña abarata la botella y engaña al comprador. Un equipo de la PUCP enseñó a una caja de sensores a notarlo.
+  cover: ./slides/nariz-electronica-2q5mpw.webp
+  coverAlt: Barras de óxido de zinc con plata vistas al microscopio electrónico
 ---
 
 Toma una botella de pisco y reemplaza una parte con aguardiente de caña. Los dos son transparentes y los dos son aguardientes, uno de uva y otro de caña. La mezcla cuesta menos y se vende como pisco. Es una de las formas más sencillas de adulterarlo, cuenta Jorge Trevejo Pinedo [19:42](#ver-1182).
@@ -28,7 +28,7 @@ Cuando respiras cerca de una copa, los compuestos que se evaporan llegan a tu na
 
 Primero, el aire burbujea en la muestra y arrastra sus vapores. Luego los lleva a una cámara con hasta 12 sensores. Al final, una computadora compara las señales con las de mediciones anteriores [16:32](#ver-992).
 
-![Esquema: el aire pasa por la muestra, llega a la cámara de sensado y la señal va a una computadora](./slides/pisco-1.webp)
+![Esquema: el aire pasa por la muestra, llega a la cámara de sensado y la señal va a una computadora](./slides/nariz-electronica-6x7wav.webp)
 _El recorrido del olor: la muestra (1), la cámara con los sensores (2) y la computadora (3). Imagen de la charla, [16:43](#ver-1003)._
 
 ¿Y qué es un sensor de olor? En este caso, una capa muy fina de óxido de zinc o de óxido de estaño, a veces con un poco de plata o platino. Cuando un vapor toca esa capa, cambia su resistencia, es decir, cuánto le cuesta pasar a la corriente. Ese cambio sí se puede medir.
@@ -41,8 +41,8 @@ Un sensor no dice "esto es quebranta". Solo entrega una curva que sube y baja. C
 
 La salida fue resumir todos esos datos en dos números y dibujar cada medición como un punto. Si dos bebidas huelen distinto, sus puntos caen en zonas distintas. Con un solo sensor ya se separaban dos marcas y tres variedades: quebranta, italia y acholado [37:39](#ver-2259).
 
-![Gráfico con seis grupos de puntos separados entre sí](./slides/pisco-3.webp)
-![Gráfico con siete grupos de puntos, tres de ellos encimados](./slides/pisco-4.webp)
+![Gráfico con seis grupos de puntos separados entre sí](./slides/nariz-electronica-vz20sb.webp)
+![Gráfico con siete grupos de puntos, tres de ellos encimados](./slides/nariz-electronica-cknd6p.webp)
 _Cada punto es una medición. A la izquierda, seis piscos bien separados. A la derecha, mezclas con aguardiente de caña: arriba a la derecha, las que tienen poco se enciman. Imágenes de la charla, [37:36](#ver-2256) y [40:43](#ver-2443)._
 
 El segundo gráfico muestra también el límite. Las mezclas con poco aguardiente quedan pegadas unas a otras. Las que tienen más se alejan [40:43](#ver-2443).

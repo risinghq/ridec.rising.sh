@@ -1,9 +1,11 @@
 ---
-title: "Tráfico ilícito de animales silvestres"
-author: "Luz Bello Noa"
+title: Tráfico ilícito de animales silvestres
+author: Luz Bello Noa
 date: 2021-07-11
 subject: biología
-related: [uQB3M5NukQs, Mikq1FUFPZg]
+related:
+  - uQB3M5NukQs
+  - Mikq1FUFPZg
 ---
 
 El tráfico ilegal de vida silvestre se ha incrementado con los años y se sitúa entre los negocios ilícitos más atractivos, por la falta de sanciones reales y las ganancias que se obtienen, aproximadamente US$ 7 800 y 10 000 millones por año.

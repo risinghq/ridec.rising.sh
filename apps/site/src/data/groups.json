@@ -16,12 +16,21 @@
       "Organiza, junto con otros grupos, los Latin American Webinars on Physics."
     ],
     "people": [
-      { "name": "Alberto Gago", "role": "Fundador y líder del grupo" },
-      { "name": "Joel Jones", "role": "Profesor investigador" }
+      {
+        "name": "Alberto Gago",
+        "role": "Fundador y líder del grupo"
+      },
+      {
+        "name": "Joel Jones",
+        "role": "Profesor investigador"
+      }
     ],
     "join": "Escribe a uno de los asesores; hay una evaluación. Suelen entrar estudiantes desde sexto ciclo, también de otras universidades y de carreras como mecatrónica o electrónica.",
     "channels": [
-      { "name": "Página del grupo", "url": "https://investigacion.pucp.edu.pe/grupos/hep/" },
+      {
+        "name": "Página del grupo",
+        "url": "https://investigacion.pucp.edu.pe/grupos/hep/"
+      },
       {
         "name": "grupo.altas.energias@pucp.edu.pe",
         "url": "mailto:grupo.altas.energias@pucp.edu.pe"
@@ -47,7 +56,12 @@
       "Simula piezas de instrumentos con elementos finitos.",
       "Arma y calibra detectores con sus estudiantes."
     ],
-    "people": [{ "name": "Javier Solano", "role": "Coordinador del grupo" }],
+    "people": [
+      {
+        "name": "Javier Solano",
+        "role": "Coordinador del grupo"
+      }
+    ],
     "join": "Reciben estudiantes, también de otras universidades. Piden ganas de trabajar y de participar en las actividades.",
     "looksFor": "Investigadores de su área en regiones como Puerto Maldonado, Puno o Cusco.",
     "channels": [],
@@ -71,13 +85,25 @@
       "Organiza campamentos para observar lejos de la ciudad."
     ],
     "people": [
-      { "name": "Noé Camacho", "role": "Integrante" },
-      { "name": "Manuel Alba", "role": "Integrante" }
+      {
+        "name": "Noé Camacho",
+        "role": "Integrante"
+      },
+      {
+        "name": "Manuel Alba",
+        "role": "Integrante"
+      }
     ],
     "join": "Puede entrar cualquier persona con interés, tiempo y ganas de ayudar, sea cual sea su carrera. Los integrantes antiguos enseñan a manejar los telescopios.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/ata.astronomia" },
-      { "name": "Instagram", "url": "https://www.instagram.com/ata.astronomia/" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/ata.astronomia"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/ata.astronomia/"
+      }
     ],
     "talk": "ZADsj38BPEQ",
     "asOf": "2020-10",
@@ -102,9 +128,18 @@
     "join": "La directiva y los comités son para estudiantes de UTEC de cualquier carrera. En los eventos y proyectos abiertos participa gente de cualquier universidad, por convocatoria.",
     "looksFor": "Integrantes nuevos y personas que quieran fundar un espacio parecido. A ellas les ofrecen ayuda.",
     "channels": [
-      { "name": "Instagram", "url": "https://www.instagram.com/bioutec" },
-      { "name": "Facebook", "url": "https://www.facebook.com/BioUTEC" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UC-1YibxlgRnVWU3JGRX_uww" }
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/bioutec"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/BioUTEC"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UC-1YibxlgRnVWU3JGRX_uww"
+      }
     ],
     "talk": "n_ol2JjAoAY",
     "asOf": "2020-12",
@@ -129,10 +164,22 @@
     "join": "Abren una convocatoria cada tres meses, con formulario y entrevista. Los talleres piden conocimientos de ciencia; quienes vienen de otras áreas apoyan en organización, logística y finanzas.",
     "looksFor": "Voluntarios, aliados y quien contrate sus cursos y fiestas científicas.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/cienciaentucomunidad/" },
-      { "name": "Instagram", "url": "https://www.instagram.com/cienciaentucomunidad/" },
-      { "name": "LinkedIn", "url": "https://www.linkedin.com/company/ciencia-en-tu-comunidad/" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCApJ5Txufxmh2zkvtlQUeUA" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/cienciaentucomunidad/"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/cienciaentucomunidad/"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/company/ciencia-en-tu-comunidad/"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCApJ5Txufxmh2zkvtlQUeUA"
+      }
     ],
     "talk": "7Mbca2S5dMY",
     "asOf": "2020-10",
@@ -152,14 +199,31 @@
       "Publica un calendario donde cualquiera puede anunciar un evento científico."
     ],
     "since": "2012",
-    "people": [{ "name": "Nahuel Monteblanco", "role": "Coordinación general" }],
+    "people": [
+      {
+        "name": "Nahuel Monteblanco",
+        "role": "Coordinación general"
+      }
+    ],
     "join": "Cualquier persona puede inscribirse en el mapa. Para ser voluntario o representante, escribe al equipo.",
     "looksFor": "Voluntarios, representantes en otros países y universidades de regiones que quieran organizar charlas.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/cientificospe" },
-      { "name": "Instagram", "url": "https://www.instagram.com/cientificos.pe/" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCFXfRSgUSYSizLY30ATgl_Q" },
-      { "name": "cientificos.pe", "url": "https://www.cientificos.pe/" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/cientificospe"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/cientificos.pe/"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCFXfRSgUSYSizLY30ATgl_Q"
+      },
+      {
+        "name": "cientificos.pe",
+        "url": "https://www.cientificos.pe/"
+      }
     ],
     "talk": "CI8BOSS8rUE",
     "asOf": "2021-01",
@@ -182,9 +246,18 @@
       "Organiza un journal club de computación científica."
     ],
     "people": [
-      { "name": "José Tomás Gálvez Ghersi", "role": "Estudia el universo temprano" },
-      { "name": "José Fiestas", "role": "Estudia astrofísica" },
-      { "name": "Enrique Rojas", "role": "Estudia la alta atmósfera" }
+      {
+        "name": "José Tomás Gálvez Ghersi",
+        "role": "Estudia el universo temprano"
+      },
+      {
+        "name": "José Fiestas",
+        "role": "Estudia astrofísica"
+      },
+      {
+        "name": "Enrique Rojas",
+        "role": "Estudia la alta atmósfera"
+      }
     ],
     "join": "Aceptan estudiantes de UTEC y de otras universidades con interés en la investigación numérica. Saber programar ayuda, pero no es obligatorio. Hay que escribir a los investigadores.",
     "looksFor": "Personas que quieran presentar su trabajo en el journal club.",
@@ -209,16 +282,34 @@
       "Da charlas para todo público y expone en ferias de la universidad."
     ],
     "people": [
-      { "name": "Willy Anthony Izquierdo", "role": "Expresidente" },
-      { "name": "Anthony Figueroa", "role": "Junta directiva en 2020" },
-      { "name": "Cristian Calderón", "role": "Presidente en 2020" }
+      {
+        "name": "Willy Anthony Izquierdo",
+        "role": "Expresidente"
+      },
+      {
+        "name": "Anthony Figueroa",
+        "role": "Junta directiva en 2020"
+      },
+      {
+        "name": "Cristian Calderón",
+        "role": "Presidente en 2020"
+      }
     ],
     "join": "Entran estudiantes de la facultad, después de participar un ciclo en un subgrupo. Gente de otras universidades puede ir a los debates y eventos.",
     "looksFor": "Instituciones que ayuden a difundir sus eventos y apoyo para traer expositores.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/geft.uni" },
-      { "name": "Instagram", "url": "https://www.instagram.com/geftuni/" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCUzEOnTkHdl315EIPLD52SA" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/geft.uni"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/geftuni/"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCUzEOnTkHdl315EIPLD52SA"
+      }
     ],
     "talk": "h-MFINmEUsI",
     "asOf": "2020-11",
@@ -240,13 +331,27 @@
       "Dicta talleres y minicursos, casi siempre a cargo de sus estudiantes.",
       "Expone en ferias, por ejemplo sobre fractales."
     ],
-    "people": [{ "name": "Juan Valdivia Fuentes", "role": "Presidente en 2020" }],
+    "people": [
+      {
+        "name": "Juan Valdivia Fuentes",
+        "role": "Presidente en 2020"
+      }
+    ],
     "join": "Los miembros activos son solo de la UNI: asisten a buena parte de las charlas y exponen un tema al final del semestre. A los eventos puede ir cualquiera.",
     "looksFor": "Otras organizaciones para hacer eventos más grandes.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/GEMFCUNI" },
-      { "name": "Instagram", "url": "https://www.instagram.com/gem_uni" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCyALMJPXSZBnJ7DlF5yEOvw" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/GEMFCUNI"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/gem_uni"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCyALMJPXSZBnJ7DlF5yEOvw"
+      }
     ],
     "talk": "JU2bj8Ew6c4",
     "asOf": "2020-10",
@@ -268,10 +373,20 @@
       "Desarrolla sensores de gases y una nariz electrónica que detecta pisco adulterado.",
       "Estudia cómo ahorrar combustible en los quemadores de cocina."
     ],
-    "people": [{ "name": "Rosario Sun Kou", "role": "Coordinadora del grupo" }],
+    "people": [
+      {
+        "name": "Rosario Sun Kou",
+        "role": "Coordinadora del grupo"
+      }
+    ],
     "join": "Buscan estudiantes avanzados o egresados que conozcan las técnicas de cada proyecto. Entran como asistentes o tesistas, por convocatoria. Han recibido a estudiantes de otras universidades.",
     "looksFor": "Investigadores de temas cercanos para armar proyectos juntos.",
-    "channels": [{ "name": "grupo.gica@pucp.edu.pe", "url": "mailto:grupo.gica@pucp.edu.pe" }],
+    "channels": [
+      {
+        "name": "grupo.gica@pucp.edu.pe",
+        "url": "mailto:grupo.gica@pucp.edu.pe"
+      }
+    ],
     "talk": "0kzZRTczXCc",
     "checkedBy": "entrevista"
   },
@@ -290,7 +405,12 @@
       "Usa microondas para producir materiales, y tiene patentes con esta técnica.",
       "Simula moléculas en la computadora para calcular sus propiedades."
     ],
-    "people": [{ "name": "Aldo Javier Guzmán", "role": "Coordinador" }],
+    "people": [
+      {
+        "name": "Aldo Javier Guzmán",
+        "role": "Coordinador"
+      }
+    ],
     "join": "Piden voluntad, tiempo y dedicación. Cada estudiante puede proponer un tema. Han tenido estudiantes de otras universidades.",
     "channels": [],
     "talk": "c9V7qw7Djfo",
@@ -307,7 +427,12 @@
     "subjects": ["física", "materiales", "computación"],
     "about": "Estudia materiales diminutos con métodos de computadora.",
     "does": ["Presentó sus avances en Generando Lazos 2024 y buscó tesistas entre el público."],
-    "people": [{ "name": "Robert M. Guzmán Arellano", "role": "Expuso por el grupo en 2024" }],
+    "people": [
+      {
+        "name": "Robert M. Guzmán Arellano",
+        "role": "Expuso por el grupo en 2024"
+      }
+    ],
     "looksFor": "Tesistas.",
     "channels": [],
     "asOf": "2024-05",
@@ -333,8 +458,14 @@
     ],
     "since": "2019",
     "people": [
-      { "name": "Galo Patiño", "role": "Profesor responsable" },
-      { "name": "Oscar Baltuano", "role": "Profesor" }
+      {
+        "name": "Galo Patiño",
+        "role": "Profesor responsable"
+      },
+      {
+        "name": "Oscar Baltuano",
+        "role": "Profesor"
+      }
     ],
     "join": "Puede entrar gente de cualquier universidad y carrera, incluso de primeros años. Hay que estar matriculado o pertenecer a una institución.",
     "looksFor": "Colaboradores y tesistas de pregrado y posgrado.",
@@ -357,13 +488,27 @@
       "Organiza charlas abiertas con invitados peruanos y extranjeros."
     ],
     "since": "2020",
-    "people": [{ "name": "Alison Enríquez", "role": "Coordinación de actividades en 2020" }],
+    "people": [
+      {
+        "name": "Alison Enríquez",
+        "role": "Coordinación de actividades en 2020"
+      }
+    ],
     "join": "Entran estudiantes que pasan una selección. Cada club pide ciertos cursos aprobados. No hace falta experiencia; pesan el interés y el compromiso.",
     "looksFor": "Organizaciones aliadas para llevar la ciencia a la comunidad.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/journalclubunfv/" },
-      { "name": "Instagram", "url": "https://www.instagram.com/journalclub.unfv/" },
-      { "name": "journalclubunfv@gmail.com", "url": "mailto:journalclubunfv@gmail.com" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/journalclubunfv/"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/journalclub.unfv/"
+      },
+      {
+        "name": "journalclubunfv@gmail.com",
+        "url": "mailto:journalclubunfv@gmail.com"
+      }
     ],
     "talk": "-vsP77iuryg",
     "asOf": "2020-09",
@@ -384,12 +529,23 @@
       "Dicta talleres abiertos, por ejemplo sobre proyectos de tesis y presentaciones."
     ],
     "since": "2019",
-    "people": [{ "name": "Enrique Eduardo Sánchez Castro", "role": "Director en 2020" }],
+    "people": [
+      {
+        "name": "Enrique Eduardo Sánchez Castro",
+        "role": "Director en 2020"
+      }
+    ],
     "join": "Prefieren estudiantes desde tercer año que entiendan artículos en inglés. Las sesiones libres y los talleres están abiertos a todos.",
     "looksFor": "Estudiantes de últimos años y egresados que quieran abrir o dirigir un club nuevo.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/JournalClubUNMSM" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCSScH1eeAMcrvEw8aUD55fw" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/JournalClubUNMSM"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCSScH1eeAMcrvEw8aUD55fw"
+      }
     ],
     "talk": "pCsC0-7DNUs",
     "asOf": "2020-11",
@@ -410,9 +566,19 @@
       "Cierra cada ciclo con sesiones abiertas al público."
     ],
     "since": "2019",
-    "people": [{ "name": "Noé Camacho", "role": "Cofundador" }],
+    "people": [
+      {
+        "name": "Noé Camacho",
+        "role": "Cofundador"
+      }
+    ],
     "join": "Se postula por convocatoria, desde quinto ciclo. Estudiantes de ciclos menores y escolares de último año entran como oyentes.",
-    "channels": [{ "name": "Facebook", "url": "https://www.facebook.com/JournalClubUNT" }],
+    "channels": [
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/JournalClubUNT"
+      }
+    ],
     "talk": "DspIy1DNJHM",
     "asOf": "2021-01",
     "checkedBy": "entrevista"
@@ -430,14 +596,31 @@
     ],
     "since": "2020",
     "people": [
-      { "name": "Joan Cáceres", "role": "Integrante" },
-      { "name": "Sergio Núñez", "role": "Integrante" },
-      { "name": "Víctor Valera", "role": "Integrante" },
-      { "name": "Franz Coronado", "role": "Integrante" }
+      {
+        "name": "Joan Cáceres",
+        "role": "Integrante"
+      },
+      {
+        "name": "Sergio Núñez",
+        "role": "Integrante"
+      },
+      {
+        "name": "Víctor Valera",
+        "role": "Integrante"
+      },
+      {
+        "name": "Franz Coronado",
+        "role": "Integrante"
+      }
     ],
     "join": "Escribe a la página del grupo.",
     "looksFor": "Personas que ayuden a escribir, a hacer videos y a conducir entrevistas en vivo.",
-    "channels": [{ "name": "Facebook", "url": "https://www.facebook.com/caminos.feynman" }],
+    "channels": [
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/caminos.feynman"
+      }
+    ],
     "talk": "iY0PXBkVGFw",
     "asOf": "2020-12",
     "checkedBy": "entrevista"
@@ -458,15 +641,30 @@
     ],
     "since": "2013",
     "people": [
-      { "name": "José Ávila", "role": "Integrante" },
-      { "name": "Samuel Arbaiza", "role": "Integrante" },
-      { "name": "Grecia Gutiérrez", "role": "Integrante" }
+      {
+        "name": "José Ávila",
+        "role": "Integrante"
+      },
+      {
+        "name": "Samuel Arbaiza",
+        "role": "Integrante"
+      },
+      {
+        "name": "Grecia Gutiérrez",
+        "role": "Integrante"
+      }
     ],
     "join": "Basta con tener interés en las algas: no hace falta ser científico ni saber inglés. Se entra por convocatoria.",
     "looksFor": "Alianzas con universidades, y fotos o resúmenes de tesis para el boletín.",
     "channels": [
-      { "name": "Facebook", "url": "https://www.facebook.com/macroalgas.peru" },
-      { "name": "clubdemacroalgas@gmail.com", "url": "mailto:clubdemacroalgas@gmail.com" }
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/macroalgas.peru"
+      },
+      {
+        "name": "clubdemacroalgas@gmail.com",
+        "url": "mailto:clubdemacroalgas@gmail.com"
+      }
     ],
     "talk": "BObWXhFlDds",
     "asOf": "2023-02",
@@ -489,8 +687,14 @@
       "Asesora tesis de pregrado, maestría y doctorado."
     ],
     "people": [
-      { "name": "Roxana López Cruz", "role": "Coordinadora" },
-      { "name": "Emma Cambillo Moyano", "role": "Investigadora en estadística" }
+      {
+        "name": "Roxana López Cruz",
+        "role": "Coordinadora"
+      },
+      {
+        "name": "Emma Cambillo Moyano",
+        "role": "Investigadora en estadística"
+      }
     ],
     "join": "Los miembros estudiantes deben ser de San Marcos. Las investigadoras sí pueden recibir a estudiantes de otras universidades en sus proyectos. Piden entusiasmo y bases de matemática o estadística.",
     "looksFor": "Estudiantes que quieran hacer su tesis.",
@@ -518,7 +722,12 @@
       "Prueba con Wanka 3 un sistema para orientar satélites pequeños.",
       "Publica sus resultados en artículos y conferencias."
     ],
-    "people": [{ "name": "Jorge Mírez", "role": "Asesor" }],
+    "people": [
+      {
+        "name": "Jorge Mírez",
+        "role": "Asesor"
+      }
+    ],
     "join": "Las convocatorias suelen abrirse en diciembre o enero, cuando termina el proyecto en curso.",
     "looksFor": "Empresas que apoyen con materiales.",
     "channels": [],
@@ -543,18 +752,42 @@
       "Prepara a escolares para las olimpiadas de astronomía."
     ],
     "people": [
-      { "name": "María Luisa Aguilar", "role": "Fundadora" },
-      { "name": "Teófilo Vargas", "role": "Director en 2020" },
-      { "name": "Jhon Yana Galarza", "role": "Colaborador" }
+      {
+        "name": "María Luisa Aguilar",
+        "role": "Fundadora"
+      },
+      {
+        "name": "Teófilo Vargas",
+        "role": "Director en 2020"
+      },
+      {
+        "name": "Jhon Yana Galarza",
+        "role": "Colaborador"
+      }
     ],
     "join": "Los estudiantes pasan una entrevista sencilla sobre su interés en divulgar; no miran el currículum. Quien no estudia también puede ayudar.",
     "looksFor": "Personas que ayuden y apoyo privado para la divulgación.",
     "channels": [
-      { "name": "Página del grupo", "url": "https://sites.google.com/unmsm.edu.pe/space" },
-      { "name": "Facebook", "url": "https://www.facebook.com/space.unmsm/" },
-      { "name": "Instagram", "url": "https://www.instagram.com/space.unmsm/" },
-      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCxvATFOXmfZJIG-dYOEc9Uw" },
-      { "name": "space@unmsm.edu.pe", "url": "mailto:space@unmsm.edu.pe" }
+      {
+        "name": "Página del grupo",
+        "url": "https://sites.google.com/unmsm.edu.pe/space"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/space.unmsm/"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/space.unmsm/"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCxvATFOXmfZJIG-dYOEc9Uw"
+      },
+      {
+        "name": "space@unmsm.edu.pe",
+        "url": "mailto:space@unmsm.edu.pe"
+      }
     ],
     "talk": "6Pwzec4VyQ4",
     "asOf": "2020-11",

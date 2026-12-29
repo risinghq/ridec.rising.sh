@@ -1,13 +1,14 @@
 ---
-title: "¿Confinar electrones ultrarrápidos del grafeno?"
-author: "Alvaro Escudero"
+title: ¿Confinar electrones ultrarrápidos del grafeno?
+author: Alvaro Escudero
 date: 2022-06-25
 subject: física
-related: [A6MosJ88ODw, yVbmO-Z7r58]
+related:
+  - A6MosJ88ODw
+  - yVbmO-Z7r58
 ---
 
-Oskar Klein publicó 🧾 en 1929 unos resultados desconcertantes en su época relacionado al comportamiento que adopta un electrón según algunas soluciones de la ecuación de Dirac.
-Sabemos que en el mundo de la mecánica cuántica las cosas se vuelven algo distintas a lo que usualmente conocemos, como el efecto túnel 🚇.
+Oskar Klein publicó 🧾 en 1929 unos resultados desconcertantes en su época relacionado al comportamiento que adopta un electrón según algunas soluciones de la ecuación de Dirac. Sabemos que en el mundo de la mecánica cuántica las cosas se vuelven algo distintas a lo que usualmente conocemos, como el efecto túnel 🚇.
 
 Si lanzamos una pelota ⚽ contra una pared todos sabremos lo que ocurrirá después, está revotará pues no puede penetrar la pared 🧱 , sin embargo la mecánica cuántica nos revela que al lanzar un electrón a un potencial escalón de altura infinita el eletrón la atravesará formando una onda que se va atenuando en amplitud exponencialmente.
 

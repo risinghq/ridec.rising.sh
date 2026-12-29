@@ -1,9 +1,11 @@
 ---
 title: "Agujeros negros: aspectos históricos"
-author: "Alvaro Escudero"
+author: Alvaro Escudero
 date: 2023-02-01
 subject: física
-related: [crsbKX06hg8, dwnB0r2jODo]
+related:
+  - crsbKX06hg8
+  - dwnB0r2jODo
 ---
 
 ## ¿Qué son los agujeros negros?
@@ -22,9 +24,9 @@ En el 2019 el Event Horizon Telescope capturó la primera imagen (evidencia dire
 
 ¡¡Felicidades!! Ahora conoces más sobre los Agujeros Negros. Te invitamos a seguir nuestras redes para conocer más acerca de temas relacionados a la Física, Química, Matemática, Biología entre otras ciencias básicas!
 
-![Su existencia se teorizó a partir de la relatividad general de Albert Einstein, de 1915: la masa deforma el tejido espacio-tiempo, lo que causa la gravedad.](./slides/agujeros-negros-1.jpg)
-![Karl Schwarzschild estudió el radio que define el horizonte de un agujero negro. Si se comprimiese toda la masa de la Tierra en una esfera de 8,89 mm de radio, se formaría uno.](./slides/agujeros-negros-2.jpg)
-![Primera imagen de un agujero negro, del Event Horizon Telescope, en el centro de la galaxia Messier 87. Su masa equivale a 6,5 mil millones de veces la del Sol.](./slides/agujeros-negros-3.jpg)
+![Su existencia se teorizó a partir de la relatividad general de Albert Einstein, de 1915: la masa deforma el tejido espacio-tiempo, lo que causa la gravedad.](./slides/agujeros-negros-bskvph.jpg)
+![Karl Schwarzschild estudió el radio que define el horizonte de un agujero negro. Si se comprimiese toda la masa de la Tierra en una esfera de 8,89 mm de radio, se formaría uno.](./slides/agujeros-negros-z3w22d.jpg)
+![Primera imagen de un agujero negro, del Event Horizon Telescope, en el centro de la galaxia Messier 87. Su masa equivale a 6,5 mil millones de veces la del Sol.](./slides/agujeros-negros-czj2rv.jpg)
 
 _Referencias_:
 

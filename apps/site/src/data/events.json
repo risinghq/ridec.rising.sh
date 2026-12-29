@@ -37,15 +37,27 @@
       }
     ],
     "posters": [
-      { "name": "@ieee.ras.utec", "url": "https://www.instagram.com/ieee.ras.utec/" },
-      { "name": "@ieee.edsoc.upc", "url": "https://www.instagram.com/ieee.edsoc.upc/" },
-      { "name": "@chasqui.ll.peru", "url": "https://www.instagram.com/chasqui.ll.peru/" },
-      { "name": "@geft_unac", "url": "https://www.instagram.com/geft_unac/" }
+      {
+        "name": "@ieee.ras.utec",
+        "url": "https://www.instagram.com/ieee.ras.utec/"
+      },
+      {
+        "name": "@ieee.edsoc.upc",
+        "url": "https://www.instagram.com/ieee.edsoc.upc/"
+      },
+      {
+        "name": "@chasqui.ll.peru",
+        "url": "https://www.instagram.com/chasqui.ll.peru/"
+      },
+      {
+        "name": "@geft_unac",
+        "url": "https://www.instagram.com/geft_unac/"
+      }
     ],
     "recapUrl": "https://www.instagram.com/ridecperu/reel/DefSTSqS67f/",
     "photos": [
       {
-        "name": "cierre",
+        "name": "foto-pet9f3",
         "alt": "Ponentes, organizadores y asistentes juntos en el escenario del auditorio, con el logo de la JOPICF en la pantalla",
         "caption": "Al cierre de la jornada",
         "by": "AEPIF UNI"
@@ -72,42 +84,42 @@
     "posters": [],
     "photos": [
       {
-        "name": "publico",
+        "name": "foto-99bycj",
         "alt": "Asistentes sentados escuchan con atención",
         "caption": "Durante las preguntas"
       },
       {
-        "name": "exposicion",
+        "name": "foto-nw8mzq",
         "alt": "El ponente mira la pantalla, que muestra a los integrantes del GMCAN",
         "caption": "El ponente presenta al grupo"
       },
       {
-        "name": "auditorio",
+        "name": "foto-abvjzh",
         "alt": "El auditorio visto desde un costado, con asistentes sentados frente al escenario",
         "caption": "El auditorio de posgrado"
       },
       {
-        "name": "facultad",
+        "name": "foto-tx2x0j",
         "alt": "La entrada de la facultad entre árboles, con el afiche del evento en un panel",
         "caption": "El afiche, en la entrada de la facultad"
       },
       {
-        "name": "inicio",
+        "name": "foto-banrvs",
         "alt": "El ponente de pie junto al escenario, con el título de su charla en la pantalla",
         "caption": "Empieza la charla"
       },
       {
-        "name": "preguntas",
+        "name": "foto-ynbxk0",
         "alt": "Un asistente de pie mira su celular entre las personas sentadas",
         "caption": "Entre el público"
       },
       {
-        "name": "constancia",
+        "name": "foto-w83rq8",
         "alt": "Un integrante de RIdeC y el ponente, con una constancia, junto a la mesa del escenario",
         "caption": "La entrega de la constancia"
       },
       {
-        "name": "sorteo",
+        "name": "foto-28smyx",
         "alt": "Asistentes conversan de pie y sentados en el auditorio",
         "caption": "Después del sorteo"
       }
