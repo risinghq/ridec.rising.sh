@@ -91,6 +91,11 @@ Once it does, change all of that in the editor only. The next sync overwrites
 what was changed here, including the starts, breaks and descriptions that
 `add-transcripts.ts` writes. Transcripts and chapters stay in this repository.
 
+What a group looks for stays on the site for twelve months after the date of its
+information. Then it leaves with the next sync, and the first page of the editor
+lists the group. Ask the group again, correct its entry and change the date, and
+the line returns.
+
 ## Groups that write to us
 
 `/grupos/sumar/` asks for a new group and `/grupos/GROUP/corregir/` for a

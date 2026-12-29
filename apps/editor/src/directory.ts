@@ -1,6 +1,7 @@
 /** Collects the science groups and the events they took part in. */
 import { pictureOf } from "./article";
 import { addressOf, entriesOf, filled, referenced, type Media } from "./entries";
+import { isFresh } from "./freshness";
 import type { Channel, Event, Group, Member, Photo, Picture, Session } from "./published";
 
 type GroupEntry = {
@@ -40,11 +41,16 @@ type TalkEntry = { youtube_id: string };
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-export async function collectGroups(shownTalks: Set<string>): Promise<Group[]> {
+export async function collectGroups(
+  shownTalks: Set<string>,
+  toConfirm: string[],
+): Promise<Group[]> {
   const entries = await entriesOf<GroupEntry>("groups");
   const groups = await Promise.all(
     entries.map(async ({ id, data }) => {
       const [talk] = await talksIn("groups", id, "talk", shownTalks);
+      const fresh = isFresh(data.as_of);
+      if (data.looks_for && !fresh) toConfirm.push(data.name);
 
       return filled<Group>({
         slug: id,
@@ -60,7 +66,7 @@ export async function collectGroups(shownTalks: Set<string>): Promise<Group[]> {
         since: data.since,
         people: (data.people ?? []).map(({ name, role }) => filled({ name, role })),
         join: data.how_to_join,
-        looksFor: data.looks_for,
+        looksFor: fresh ? data.looks_for : undefined,
         channels: channelsIn(data.channels),
         talk,
         asOf: data.as_of,

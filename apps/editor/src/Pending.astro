@@ -1,17 +1,19 @@
 ---
 type Props = {
-  problems: string[];
+  title: string;
+  items: string[];
 };
 
-const { problems } = Astro.props;
+const { title, items } = Astro.props;
 ---
 
-{problems.length > 0 && (
+{items.length > 0 && (
   <section>
-    <h2>Por corregir</h2>
+    <h2>{title}</h2>
+    <slot />
     <ul>
-      {problems.map((problem) => (
-        <li>{problem}</li>
+      {items.map((item) => (
+        <li>{item}</li>
       ))}
     </ul>
   </section>
