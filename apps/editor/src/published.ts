@@ -1,4 +1,9 @@
 /** What the editor hands to the site. The site writes it to files and builds from them. */
+import type { Event } from "../../site/src/data/events";
+import type { Group } from "../../site/src/data/groups";
+
+export type { Event, Photo, Session } from "../../site/src/data/events";
+export type { Channel, Group, Member } from "../../site/src/data/groups";
 
 export type TalkRecord = {
   id: string;
@@ -50,7 +55,12 @@ export type Published = {
   talks: TalkRecord[];
   people: PersonRecord[];
   playlists: PlaylistRecord[];
+  groups: Group[];
+  events: Event[];
+  /** Of the events. Each name starts with the folder of its event. */
+  photos: Picture[];
   articles: { slug: string; markdown: string }[];
+  /** Of the articles. */
   pictures: Picture[];
   /** What stays out of the site, and why, in Spanish. */
   problems: string[];

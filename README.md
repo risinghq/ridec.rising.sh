@@ -69,15 +69,16 @@ a new editor with what the site has today.
 
 The site never asks the editor for anything while people read it. The editor
 shows what is published at `/contenido.json`, and `bun run sync EDITOR_URL`
-writes that to `talks.json`, `people.json`, `playlists.json` and `src/articles`.
-The `content` workflow does this every 15 minutes, checks that the site builds,
-commits what changed and deploys it. It does nothing until the repository
-variable `EDITOR_URL` has the address of the editor.
+writes that to `src/articles`, `src/photos` and the files of talks, people,
+lists, groups and events in `src/data`. It removes the location and other camera
+data from the photos of events. The `content` workflow does this every 15
+minutes, checks that the site builds, commits what changed and deploys it. It
+does nothing until the repository variable `EDITOR_URL` has the address of the
+editor.
 
-Once it does, change talks, people, lists and articles in the editor only. The
-next sync overwrites what was changed here, including the starts, breaks and
-descriptions that `add-transcripts.ts` writes. Transcripts and chapters stay in
-this repository.
+Once it does, change all of that in the editor only. The next sync overwrites
+what was changed here, including the starts, breaks and descriptions that
+`add-transcripts.ts` writes. Transcripts and chapters stay in this repository.
 
 To put the editor online:
 

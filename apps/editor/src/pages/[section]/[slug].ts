@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { SITE } from "../../site";
 
-const SECTIONS = ["charlas", "articulos", "personas"];
+const SECTIONS = ["grupos", "charlas", "eventos", "articulos", "personas"];
 
 /** The links to a published entry open on the editor's own domain. The page is on the site. */
 export const GET: APIRoute = ({ params, redirect }) =>
