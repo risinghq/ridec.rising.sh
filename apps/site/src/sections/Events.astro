@@ -15,7 +15,7 @@ import { events } from "../data/events";
   <ul>
     {events.map((event) => (
       <li>
-        <EventCard class="event" event={event} />
+        <EventCard event={event} />
       </li>
     ))}
   </ul>
@@ -23,7 +23,7 @@ import { events } from "../data/events";
 
 <style>
   section {
-    padding-top: clamp(32px, 5vw, 80px);
+    padding: clamp(32px, 5vw, 80px) var(--edge) var(--section);
   }
 
   header {
@@ -31,7 +31,7 @@ import { events } from "../data/events";
     grid-template-columns: 3fr 2fr;
     align-items: end;
     gap: 20px 48px;
-    padding: 0 var(--edge) clamp(32px, 4vw, 64px);
+    padding-bottom: clamp(32px, 4vw, 64px);
   }
 
   h1 {
@@ -49,21 +49,11 @@ import { events } from "../data/events";
     text-wrap: pretty;
   }
 
-  /* The latest event takes the whole width, and the others share theirs. */
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+    gap: 48px 40px;
     list-style: none;
-  }
-
-  li {
-    flex: 1 1 28rem;
-    min-width: 0;
-  }
-
-  .event {
-    height: 100%;
   }
 
   @media (max-width: 860px) {

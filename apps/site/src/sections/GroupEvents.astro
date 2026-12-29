@@ -1,6 +1,5 @@
 ---
-import EventCard from "../components/EventCard.astro";
-import type { Event } from "../data/events";
+import { datesOf, eventUrl, placeOf, type Event } from "../data/events";
 
 type Props = {
   events: Event[];
@@ -10,37 +9,55 @@ const { events } = Astro.props;
 ---
 
 <section aria-labelledby="eventos">
-  <h2 id="eventos">En persona</h2>
-  <div class="events">
+  <h2 id="eventos">Los conocimos en persona</h2>
+  <ul>
     {events.map((event) => (
-      <EventCard event={event} />
+      <li>
+        <a href={eventUrl(event)}>{event.name}</a>
+        <span>
+          {datesOf(event)}. {placeOf(event)}
+        </span>
+      </li>
     ))}
-  </div>
+  </ul>
 </section>
 
 <style>
   section {
-    display: grid;
-    grid-template-columns: var(--reading-columns);
-    gap: 28px var(--reading-gap);
     padding: 0 var(--edge) var(--section);
   }
 
   h2 {
-    font-size: var(--text-margin);
+    margin-bottom: 16px;
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
 
-  .events {
-    --edge: 28px;
-
-    display: grid;
-    gap: 28px;
-    max-width: 52rem;
+  ul {
+    max-width: var(--reading);
+    list-style: none;
   }
 
-  @media (max-width: 860px) {
-    section {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  li {
+    padding-block: 8px;
+  }
+
+  a,
+  span {
+    display: block;
+  }
+
+  a {
+    font-weight: 600;
+  }
+
+  a:hover {
+    color: var(--strong-deep);
+  }
+
+  span {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
   }
 </style>

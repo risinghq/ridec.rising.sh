@@ -1,6 +1,5 @@
 ---
 import { cities, EVERY_SUBJECT, groups, subjects, universities } from "../data/groups";
-import Choices from "./Choices.astro";
 
 type Props = {
   class?: string;
@@ -9,16 +8,20 @@ type Props = {
 const { class: placed, ...rest } = Astro.props;
 
 const themes = subjects.filter((subject) => subject !== EVERY_SUBJECT);
-const choices = [
-  { value: "", label: "todos", checked: true },
-  ...themes.map((theme) => ({ value: theme, label: theme })),
-];
 ---
 
 <form class={placed} data-filter hidden {...rest}>
-  <Choices legend="Tema" name="tema" type="radio" options={choices} />
+  <label>
+    <span>Tema</span>
+    <select name="tema">
+      <option value="">Todos los temas</option>
+      {themes.map((theme) => (
+        <option value={theme}>{theme[0].toUpperCase() + theme.slice(1)}</option>
+      ))}
+    </select>
+  </label>
 
-  <label class="where">
+  <label>
     <span>Lugar</span>
     <select name="lugar">
       <option value="">Todo el Perú</option>
@@ -45,45 +48,43 @@ const choices = [
 
 <style>
   form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: end;
-    gap: 20px clamp(32px, 5vw, 88px);
+    gap: 12px 20px;
   }
 
   form[hidden] {
     display: none;
   }
 
-  .where > span {
-    margin-bottom: 8px;
+  label {
+    display: grid;
+    flex: 0 1 15rem;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--text-small);
     font-weight: 600;
     line-height: 1.3;
   }
 
-  .where {
-    display: grid;
-  }
-
   select {
-    min-width: 13rem;
-    padding: 9px 12px;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 12px;
     border: 2px solid var(--ink);
     border-radius: 0;
     background: var(--ground);
     color: var(--ink);
     font: inherit;
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.4;
   }
 
   p {
     display: flex;
-    grid-column: 1 / -1;
     align-items: center;
     gap: 20px;
-    min-height: 44px;
+    min-height: 48px;
     font-weight: 600;
   }
 
@@ -102,12 +103,13 @@ const choices = [
     display: none;
   }
 
-  @media (max-width: 860px) {
-    form {
-      grid-template-columns: minmax(0, 1fr);
+  /* Both choices share a row, so the first group shows sooner. */
+  @media (max-width: 560px) {
+    label {
+      flex: 1 1 8rem;
     }
 
-    select {
+    p {
       width: 100%;
     }
   }

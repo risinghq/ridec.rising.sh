@@ -3,7 +3,6 @@ import { aboutOf, talks, talkUrl, type Talk } from "../../data/talks";
 import { trail, videoOf } from "../../data/things";
 import { passagesOf } from "../../data/transcripts";
 import Page from "../../layouts/Page.astro";
-import OrbitPlace from "../../sections/OrbitPlace.astro";
 import Transcript from "../../sections/Transcript.astro";
 import Watch from "../../sections/Watch.astro";
 
@@ -26,5 +25,4 @@ const { talk } = Astro.props;
 >
   <Watch talk={talk} />
   {passagesOf(talk).length > 0 && <Transcript talk={talk} />}
-  <OrbitPlace talk={talk} />
 </Page>

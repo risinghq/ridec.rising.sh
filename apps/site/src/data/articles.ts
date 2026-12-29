@@ -52,11 +52,6 @@ async function writtenByMembers(): Promise<Article[]> {
   return articles.filter((article) => !article.data.fromTalk);
 }
 
-export async function latestArticles(count: number): Promise<Article[]> {
-  const articles = await writtenByMembers();
-  return articles.slice(0, count);
-}
-
 /** Subjects with the most articles first, and each one's newest article first. */
 export async function articlesBySubject(): Promise<Subject[]> {
   const articles = await writtenByMembers();

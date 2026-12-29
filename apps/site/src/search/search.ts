@@ -46,7 +46,7 @@ export function mountSearch(page: HTMLElement): void {
 
     const moments = talks.reduce((sum, { passages }) => sum + passages.length, 0);
     const where = countOf(talks.length, "charla", "charlas");
-    return `Se escucha en ${countOf(moments, "momento", "momentos")} de ${where}. Toca una chispa para oírlo.`;
+    return `Se escucha en ${countOf(moments, "momento", "momentos")} de ${where}. Toca un minuto para oírlo.`;
   }
 
   async function search(): Promise<void> {

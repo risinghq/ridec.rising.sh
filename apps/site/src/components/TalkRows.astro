@@ -1,0 +1,91 @@
+---
+import { duration, talkUrl, type Talk } from "../data/talks";
+import Cover from "./Cover.astro";
+
+type Props = {
+  talks: Talk[];
+  /** The talk that the page shows. Beside it, the rows leave out who speaks. */
+  current?: Talk;
+};
+
+const { talks, current } = Astro.props;
+---
+
+<ol>
+  {talks.map((talk) => (
+    <li class:list={{ current: talk === current }}>
+      <a
+        href={`${talkUrl(talk)}#ver`}
+        data-talk={talk.id}
+        aria-current={talk === current ? "page" : undefined}
+      >
+        <Cover talk={talk} />
+        <span>
+          <span class="title">{talk.title}</span>
+          <span class="facts">
+            {[!current && talk.speaker, duration([talk])].filter(Boolean).join(", ")}
+          </span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    /* How far the current talk reaches past the others. */
+    --reach: 12px;
+
+    list-style: none;
+  }
+
+  /* No rule touches the current talk, since it is wider than the rules. */
+  li:not(.current) + li:not(.current) {
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding-block: 10px;
+    text-decoration: none;
+  }
+
+  .title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  a:hover .title {
+    text-decoration: underline;
+  }
+
+  .facts {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .watched .facts::after {
+    content: ", vista";
+  }
+
+  .current a {
+    margin-inline: calc(var(--reach) * -1);
+    padding-inline: var(--reach);
+    background: var(--strong);
+    color: var(--on-strong);
+  }
+
+  .current .facts {
+    color: inherit;
+  }
+</style>

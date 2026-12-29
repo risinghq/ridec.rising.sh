@@ -1,9 +1,7 @@
 ---
 import { playlists, route } from "../../data/playlists";
 import Page from "../../layouts/Page.astro";
-import Ask from "../../sections/Ask.astro";
 import OrbitChooser from "../../sections/OrbitChooser.astro";
-import Playlists from "../../sections/Playlists.astro";
 ---
 
 <Page
@@ -11,6 +9,4 @@ import Playlists from "../../sections/Playlists.astro";
   description={`${route.length} charlas y entrevistas de ciencia en español, en ${playlists.length} listas: universo, energía, naturaleza del Perú, biotecnología, posgrado y más.`}
 >
   <OrbitChooser />
-  <Ask />
-  <Playlists />
 </Page>

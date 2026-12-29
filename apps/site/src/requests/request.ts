@@ -32,7 +32,8 @@ export const TRAP = "asunto";
 
 export const LIMITS = { line: 120, text: 1500 };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** A slash or a colon means a web address, as in youtube.com/@canal.pe. */
+const EMAIL = /^[^\s@/:]+@[^\s@/:]+\.[^\s@/:]+$/;
 
 const PLACES: Record<string, string> = {
   "instagram.com": "Instagram",
@@ -101,6 +102,7 @@ function optional(form: FormData, field: string, limit = LIMITS.line): string | 
 function channelsIn(text: string): Channel[] {
   return text
     .split(/\s+/)
+    .map((written) => written.replace(/^mailto:/i, ""))
     .filter(Boolean)
     .map((address) => {
       if (EMAIL.test(address)) return { name: address, url: `mailto:${address}` };

@@ -1,86 +1,76 @@
 ---
 import { channels } from "../data/site";
+
+const pages = [
+  { name: "Suma tu grupo", url: "/grupos/sumar/" },
+  { name: "Artículos", url: "/articulos/" },
+  { name: "Personas", url: "/personas/" },
+];
 ---
 
 <footer id="contacto">
-  <div>
-    <h2>¿Tienes un grupo de ciencia?</h2>
-    <p>
-      <a href="/grupos/sumar/">Súmalo al directorio</a>. Si investigas, escríbenos y cuéntanos en
-      qué: la próxima charla puede ser contigo.
-    </p>
-  </div>
-
-  <div>
-    <a class="mail" href="mailto:ridecperu@gmail.com">
-      ridecperu@gmail.com
-    </a>
-    <ul>
-      {channels.map(({ name, url }) => (
-        <li>
-          <a href={url}>{name}</a>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <a class="mail" href="mailto:ridecperu@gmail.com">
+    ridecperu@gmail.com
+  </a>
+  <ul>
+    {pages.map(({ name, url }) => (
+      <li>
+        <a href={url}>{name}</a>
+      </li>
+    ))}
+  </ul>
+  <ul class="channels">
+    {channels.map(({ name, url }) => (
+      <li>
+        <a href={url}>{name}</a>
+      </li>
+    ))}
+  </ul>
 </footer>
 
 <style>
   footer {
-    --focus: var(--on-strong);
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 28px clamp(32px, 5vw, 88px);
-    padding: clamp(40px, 4.5vw, 72px) var(--edge) clamp(28px, 3vw, 48px);
-    background: var(--strong);
-    color: var(--on-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px clamp(32px, 5vw, 88px);
+    margin-inline: var(--edge);
+    padding-block: 28px 40px;
+    border-top: 2px solid var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
   }
 
-  h2 {
-    max-width: 18ch;
-    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
+  a {
+    display: block;
+    padding-block: 10px;
+    text-decoration: none;
   }
 
-  p {
-    max-width: 52ch;
-    margin-top: 12px;
-    font-weight: 500;
-    text-wrap: pretty;
-  }
-
-  .mail {
-    display: inline-block;
-    font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.75rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    text-decoration-thickness: 0.06em;
-  }
-
-  .mail:hover {
-    color: var(--sheet);
+  a:hover {
+    color: var(--strong-deep);
+    text-decoration: underline;
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
-    margin-top: 8px;
     list-style: none;
   }
 
-  li a {
-    display: block;
-    padding-block: 10px;
-    font-size: var(--text-small);
-    font-weight: 600;
+  .channels {
+    margin-left: auto;
+    color: var(--ink-soft);
   }
 
   @media (max-width: 860px) {
     footer {
-      grid-template-columns: minmax(0, 1fr);
+      flex-direction: column;
+    }
+
+    .channels {
+      margin-left: 0;
     }
   }
 </style>

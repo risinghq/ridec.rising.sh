@@ -1,6 +1,13 @@
 ---
 import KindGround from "../components/KindGround.astro";
-import { correctionUrl, sectionOf, sourceOf, universityName, type Group } from "../data/groups";
+import {
+  correctionUrl,
+  EVERY_SUBJECT,
+  sectionOf,
+  sourceOf,
+  universityName,
+  type Group,
+} from "../data/groups";
 import { personNamed, personUrl } from "../data/people";
 
 type Props = {
@@ -19,7 +26,7 @@ const facts = [
 const members = group.people.map((member) => ({ ...member, person: personNamed(member.name) }));
 ---
 
-<KindGround class="sign" kind={group.kind} as="header">
+<KindGround class="sign" kind={group.kind}>
   <p class="kind">{sectionOf(group).one}</p>
   <h1>{group.name}</h1>
   <p class="about">{group.about}</p>
@@ -31,6 +38,30 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
 
 <div class="columns">
   <div class="told">
+    <section class="enter" aria-labelledby="entrar">
+      <h2 id="entrar">Cómo entrar</h2>
+      {group.join && <p>{group.join}</p>}
+      {group.looksFor && (
+        <p>
+          <strong>Qué buscan:</strong> {group.looksFor}
+        </p>
+      )}
+      {group.channels.length > 0 ? (
+        <ul class="channels">
+          {group.channels.map(({ name, url }) => (
+            <li>
+              <a href={url}>{name}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="unknown">
+          No encontramos una página ni un correo del grupo. Si conoces uno,{" "}
+          <a href={correctionUrl(group)}>avísanos</a>.
+        </p>
+      )}
+    </section>
+
     {group.does.length > 0 && (
       <section aria-labelledby="hace">
         <h2 id="hace">Qué hace</h2>
@@ -41,41 +72,9 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
         </ul>
       </section>
     )}
-
-    {group.join && (
-      <section aria-labelledby="entrar">
-        <h2 id="entrar">Cómo entrar</h2>
-        <p>{group.join}</p>
-      </section>
-    )}
-
-    {group.looksFor && (
-      <section aria-labelledby="busca">
-        <h2 id="busca">Qué busca</h2>
-        <p>{group.looksFor}</p>
-      </section>
-    )}
   </div>
 
   <aside>
-    <section aria-labelledby="escribirles">
-      <h2 id="escribirles">Por dónde escribirles</h2>
-      {group.channels.length > 0 ? (
-        <ul class="rows">
-          {group.channels.map(({ name, url }) => (
-            <li>
-              <a href={url}>{name}</a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>
-          No encontramos una página ni un correo del grupo. Si conoces uno,{" "}
-          <a href={correctionUrl(group)}>avísanos</a>.
-        </p>
-      )}
-    </section>
-
     {members.length > 0 && (
       <section aria-labelledby="personas">
         <h2 id="personas">Personas</h2>
@@ -90,22 +89,20 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
       </section>
     )}
 
-    <section aria-labelledby="temas">
-      <h2 id="temas">Temas</h2>
+    <div class="source">
       <p class="subjects">
         {group.subjects.map((subject) =>
-          subject === "todas las ciencias" ? (
+          subject === EVERY_SUBJECT ? (
             <span>{subject}</span>
           ) : (
             <a href={`/grupos/?tema=${encodeURIComponent(subject)}`}>{subject}</a>
           ),
         )}
       </p>
-    </section>
-
-    <p class="source">
-      {sourceOf(group)} ¿Algo cambió? <a href={correctionUrl(group)}>Corrige esta página</a>.
-    </p>
+      <p>
+        {sourceOf(group)} ¿Algo cambió? <a href={correctionUrl(group)}>Corrige esta página</a>.
+      </p>
+    </div>
   </aside>
 </div>
 
@@ -195,14 +192,36 @@ const members = group.people.map((member) => ({ ...member, person: personNamed(m
     gap: 12px;
   }
 
-  .rows {
-    border-top: 2px solid var(--ink);
+  .enter p + p {
+    margin-top: 12px;
+  }
+
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: 12px;
+    list-style: none;
+  }
+
+  .channels a {
+    display: block;
+    padding-block: 10px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .unknown {
+    color: var(--ink-soft);
   }
 
   .rows li {
     display: grid;
     padding: 6px 0;
-    border-bottom: 1px solid var(--rule);
+  }
+
+  .rows li + li {
+    border-top: 1px solid var(--rule);
   }
 
   .rows a,

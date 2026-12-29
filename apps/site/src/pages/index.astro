@@ -1,13 +1,9 @@
 ---
 import { organization, website } from "../data/things";
 import Page from "../layouts/Page.astro";
-import Ask from "../sections/Ask.astro";
-import Doors from "../sections/Doors.astro";
 import Hero from "../sections/Hero.astro";
-import Latest from "../sections/Latest.astro";
+import Invitations from "../sections/Invitations.astro";
 import Meet from "../sections/Meet.astro";
-import Readings from "../sections/Readings.astro";
-import Start from "../sections/Start.astro";
 ---
 
 <Page
@@ -16,9 +12,5 @@ import Start from "../sections/Start.astro";
 >
   <Hero slot="header" />
   <Meet />
-  <Start />
-  <Doors />
-  <Readings />
-  <Ask />
-  <Latest />
+  <Invitations />
 </Page>
