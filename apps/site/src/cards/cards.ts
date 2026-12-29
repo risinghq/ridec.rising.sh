@@ -42,14 +42,6 @@ const sections: [path: string, card: Card][] = [
     },
   ],
   [
-    "/grupos/",
-    {
-      title: "Encuentra tu grupo de ciencia",
-      by: `${groups.length} grupos del Perú`,
-      kind: "Qué hacen, cómo se entra y por dónde escribirles",
-    },
-  ],
-  [
     "/eventos/",
     {
       title: "Nos vemos en persona",

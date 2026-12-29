@@ -2,22 +2,29 @@
 import { Image } from "astro:assets";
 import logo from "../assets/logo.webp";
 
+type Props = {
+  /** Lies on the night sky of the home page, light in both themes. */
+  overSky?: boolean;
+};
+
+const { overSky = false } = Astro.props;
+
 const pages = [
-  { name: "Grupos", url: "/grupos/" },
-  { name: "Charlas", url: "/charlas/" },
-  { name: "Eventos", url: "/eventos/" },
-  { name: "Nosotros", url: "/nosotros/" },
+  { name: "Grupos", url: "/#grupos", section: "/grupos/" },
+  { name: "Charlas", url: "/charlas/", section: "/charlas/" },
+  { name: "Eventos", url: "/eventos/", section: "/eventos/" },
+  { name: "Nosotros", url: "/nosotros/", section: "/nosotros/" },
 ];
 ---
 
-<nav aria-label="Principal">
+<nav class:list={{ "over-sky": overSky }} aria-label="Principal">
   <a class="logo" href="/" aria-label="RIdeC, inicio">
     <Image src={logo} alt="" width={176} densities={[1, 2]} loading="eager" />
   </a>
   <ul>
-    {pages.map(({ name, url }) => (
+    {pages.map(({ name, url, section }) => (
       <li>
-        <a href={url} aria-current={Astro.url.pathname.startsWith(url) ? "true" : undefined}>
+        <a href={url} aria-current={Astro.url.pathname.startsWith(section) ? "true" : undefined}>
           {name}
         </a>
       </li>
@@ -77,6 +84,16 @@ const pages = [
     .logo img {
       filter: invert(1);
     }
+  }
+
+  .over-sky {
+    --focus: var(--sheet);
+
+    color: var(--sheet);
+  }
+
+  .over-sky .logo img {
+    filter: invert(1);
   }
 
   ul {

@@ -1,0 +1,245 @@
+---
+/** Peru cut open. Each thing in the drawing is the work of a group and opens it. */
+
+import { groups, groupUrl, type Group } from "../data/groups";
+import { placeInPeru } from "../data/places";
+import Nav from "../layouts/Nav.astro";
+import { spots } from "../peru/areas";
+import phone from "../peru/phone.webp";
+import wide from "../peru/wide.webp";
+
+/** Its words show until someone points at another room. */
+const FIRST_ROOM = "gica-pucp";
+
+const things = spots.flatMap((spot) => {
+  const group = groups.find(({ slug }) => slug === spot.slug);
+  const place = group && placeInPeru(group);
+  return place ? [{ ...spot, group, place }] : [];
+});
+
+/** "GICA, PUCP", and only "GEM UNI" when the name already says where. */
+function whoIs({ name, university }: Group): string {
+  return university && !name.includes(university) ? `${name}, ${university}` : name;
+}
+---
+
+<header>
+  <Nav overSky />
+
+  <div class="opening">
+    <h1>Esto se investiga en el Perú</h1>
+    <p>
+      {groups.length} grupos de ciencia, de la estratosfera al fondo del mar. Elige algo y conoce a
+      quienes lo hacen.
+    </p>
+  </div>
+
+  <div class="drawing">
+    <picture>
+      <source
+        media="(min-width: 701px)"
+        srcset={wide.src}
+        width={wide.width}
+        height={wide.height}
+      />
+      <img src={phone.src} width={phone.width} height={phone.height} alt="" fetchpriority="high" />
+    </picture>
+
+    <ul>
+      {things.map(({ slug, isRoom, isInTheDark, wide: onDesk, phone: onPhone, group, place }) => (
+        <li
+          class:list={{
+            room: isRoom,
+            first: slug === FIRST_ROOM,
+            night: isInTheDark,
+            wordless: !onPhone.words,
+          }}
+          style={{
+            "--wide-area": onDesk.area,
+            "--wide-words": onDesk.words,
+            "--phone-area": onPhone.area,
+            "--phone-words": onPhone.words,
+          }}
+        >
+          <a href={groupUrl(group)}>
+            <span class="area" />
+            <span class="words">
+              <span class="line">{place.line}</span> <span class="who">{whoIs(group)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  /* The drawing has its own light, so nothing here changes in the dark. */
+  header {
+    --focus: var(--on-strong);
+
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#16161f, #24304a 18%, #7f93b4 35%, #d9e0ec 50%, #eef0f5 60%);
+    color: var(--on-strong);
+  }
+
+  .opening {
+    position: absolute;
+    top: max(8.5vw, 100px);
+    left: var(--edge);
+    z-index: 1;
+    width: 52vw;
+    color: var(--sheet);
+  }
+
+  h1 {
+    font-size: 7.2vw;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .opening p {
+    max-width: 34ch;
+    margin-top: 1.8vw;
+    font-size: var(--text-title);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .drawing {
+    position: relative;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .area,
+  .words {
+    position: absolute;
+  }
+
+  .area {
+    inset: var(--wide-area);
+  }
+
+  .words {
+    inset: var(--wide-words);
+    line-height: 1.2;
+  }
+
+  .line {
+    display: block;
+    font-size: clamp(1rem, 1.55vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .who {
+    display: block;
+    margin-top: 0.3em;
+    font-size: clamp(1rem, 1.15vw, 1.25rem);
+  }
+
+  a:hover .line {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.15em;
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible .area {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 701px) {
+    .room .line {
+      font-size: clamp(1.25rem, 2.2vw, 2.5rem);
+    }
+
+    .room .words {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .room a:is(:hover, :focus-visible) .words,
+    ul:not(:has(.room a:is(:hover, :focus-visible))) .first .words {
+      opacity: 1;
+    }
+
+    .room a:is(:hover, :focus-visible) .area,
+    ul:not(:has(.room a:is(:hover, :focus-visible))) .first .area {
+      outline: clamp(3px, 0.3vw, 6px) solid var(--strong);
+      outline-offset: -2px;
+    }
+  }
+
+  @media (min-width: 701px) and (max-width: 1100px) {
+    li:not(.room) .who {
+      display: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .opening {
+      position: static;
+      width: auto;
+      padding: 28px var(--edge) 0;
+    }
+
+    h1 {
+      font-size: 12.4vw;
+    }
+
+    .opening p {
+      margin-top: 16px;
+      font-size: var(--text-body);
+    }
+
+    /* The top of the drawing is empty sky. */
+    .drawing {
+      margin-top: -52vw;
+    }
+
+    .area {
+      inset: var(--phone-area);
+    }
+
+    .words {
+      inset: var(--phone-words);
+    }
+
+    .night {
+      color: var(--sheet);
+    }
+
+    /* Still read aloud. The list below the drawing shows them. */
+    .who {
+      opacity: 0;
+    }
+
+    .wordless .words {
+      inset: var(--phone-area);
+      overflow: hidden;
+      opacity: 0;
+    }
+  }
+</style>
