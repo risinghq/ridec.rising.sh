@@ -20,11 +20,18 @@ async function keepGroup(editor: EmDashRuntime, { group, contact }: Joining): Pr
   const id = await keep(editor, "groups", { data: groupFields(group) });
   if (!id) return false;
 
-  const request = await keep(editor, "requests", {
-    data: { title: `Sumar: ${group.name}`, contact },
-    references: { group: [id] },
-  });
-  return request !== undefined;
+  let isKept = false;
+  try {
+    const request = await keep(editor, "requests", {
+      data: { title: `Sumar: ${group.name}`, contact },
+      references: { group: [id] },
+    });
+    isKept = request !== undefined;
+    return isKept;
+  } finally {
+    // Alone, the group's draft does not say who sent it, and sending again would repeat it.
+    if (!isKept) await discard(editor, "groups", id);
+  }
 }
 
 async function keepCorrection(
@@ -52,6 +59,14 @@ async function keep(
 
   if (result.error.code === "VALIDATION_ERROR") return undefined;
   throw new Error(`${collection}: ${result.error.message}`);
+}
+
+/** The editor only deletes for good what is already in its trash. */
+async function discard(editor: EmDashRuntime, collection: string, id: string): Promise<void> {
+  const trashed = await editor.handleContentDelete(collection, id);
+  const deleted = trashed.success && (await editor.handleContentPermanentDelete(collection, id));
+
+  if (!deleted || !deleted.success) console.error(`${collection}: the draft ${id} was not deleted`);
 }
 
 function groupFields(group: NewGroup): Record<string, unknown> {

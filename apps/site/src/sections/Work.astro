@@ -1,95 +1,43 @@
 ---
 import { groups } from "../data/groups";
+import { speakers } from "../data/people";
 import { route } from "../data/playlists";
-
-const work = [
-  {
-    name: "Charlas",
-    about:
-      "Especialistas del Perú y del extranjero cuentan en qué investigan. Todas quedan grabadas.",
-    url: "/charlas/",
-    link: `Ver las ${route.length} charlas`,
-  },
-  {
-    name: "Grupos",
-    about:
-      "En Generando Lazos conversamos con los grupos que investigan y divulgan ciencia en el Perú. Con lo que cuentan armamos un directorio.",
-    url: "/grupos/",
-    link: `Conocer a los ${groups.length} grupos`,
-  },
-  {
-    name: "Artículos",
-    about: "Textos de física, química, biología y matemática para leer sin prisa.",
-    url: "/articulos/",
-    link: "Leer los artículos",
-  },
-  {
-    name: "Eventos",
-    about:
-      "Nos juntamos en las universidades. En setiembre de 2026 organizamos la JOPICF con AEPIF en la Facultad de Ciencias de la UNI.",
-    url: "/eventos/",
-    link: "Ver los eventos",
-  },
-];
 ---
 
 <section aria-labelledby="hacemos">
   <h2 id="hacemos">Qué hacemos</h2>
-  <ul>
-    {work.map(({ name, about, url, link }) => (
-      <li>
-        <h3>{name}</h3>
-        <div>
-          <p>{about}</p>
-          <a href={url}>{link}</a>
-        </div>
-      </li>
-    ))}
-  </ul>
+  <div>
+    <p>
+      Conversamos con quienes investigan y lo grabamos: van{" "}
+      <a href="/charlas/">{route.length} charlas</a> con{" "}
+      <a href="/personas/">{speakers.length} personas</a>. Con lo que nos cuentan los grupos armamos
+      un <a href="/grupos/">directorio</a>, que ya tiene {groups.length}.
+    </p>
+    <p>
+      También <a href="/articulos/">escribimos</a> y{" "}
+      <a href="/eventos/">nos juntamos en las universidades</a>.
+    </p>
+  </div>
 </section>
 
 <style>
   section {
     display: grid;
     grid-template-columns: var(--reading-columns);
-    gap: 32px var(--reading-gap);
+    gap: 24px var(--reading-gap);
     padding: var(--section) var(--edge);
   }
 
-  h2 {
-    font-size: var(--text-margin);
-  }
-
-  ul {
-    max-width: calc(var(--reading) + 8rem);
-    border-bottom: 2px solid var(--ink);
-    list-style: none;
-  }
-
-  li {
+  div {
     display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 8px 32px;
-    padding: 24px 0 16px;
-    border-top: 2px solid var(--ink);
-  }
-
-  h3 {
-    font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    gap: 1em;
+    max-width: var(--reading);
+    font-size: var(--text-title);
+    line-height: 1.4;
   }
 
   p {
     text-wrap: pretty;
-  }
-
-  a {
-    display: inline-block;
-    padding-block: 10px;
-    font-weight: 600;
   }
 
   a:hover {
@@ -97,8 +45,7 @@ const work = [
   }
 
   @media (max-width: 860px) {
-    section,
-    li {
+    section {
       grid-template-columns: minmax(0, 1fr);
     }
   }

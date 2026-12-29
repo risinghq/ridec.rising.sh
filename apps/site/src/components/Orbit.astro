@@ -1,18 +1,11 @@
 ---
-import { playlists, route, type Playlist } from "../data/playlists";
-import { talkUrl, type Talk } from "../data/talks";
+/** Every talk on one line. The page's script lights the playlists. */
+
+import { playlists, route } from "../data/playlists";
+import { talkUrl } from "../data/talks";
 import { ORBIT_BOX, stopAt, stretch } from "../lorenz/orbit";
 
-type Props = {
-  /** The playlist to light. Without one, the page's script lights them. */
-  playlist?: Playlist;
-  current?: Talk;
-  class?: string;
-};
-
-const { playlist, current, class: placed, ...rest } = Astro.props;
-
-const drawn = (playlist ? [playlist] : playlists).map((entry) => {
+const drawn = playlists.map((entry) => {
   const first = route.indexOf(entry.talks[0]);
 
   return {
@@ -23,20 +16,14 @@ const drawn = (playlist ? [playlist] : playlists).map((entry) => {
 });
 ---
 
-<div class:list={["orbit", placed]} {...rest}>
+<div class="orbit">
   <img src="/orbita.svg" alt="" width="540" height="540" />
   <svg viewBox={ORBIT_BOX} aria-hidden="true">
     {drawn.map(({ id, line, stops }) => (
-      <g class:list={{ lit: playlist }} data-playlist={id}>
+      <g data-playlist={id}>
         <path d={line}></path>
         {stops.map(({ talk, position: [across, down] }) => (
-          <a
-            class:list={{ current: talk === current }}
-            href={talkUrl(talk)}
-            tabindex="-1"
-            data-talk={talk.id}
-            data-title={talk.title}
-          >
+          <a href={talkUrl(talk)} tabindex="-1" data-talk={talk.id} data-title={talk.title}>
             <circle class="target" cx={across} cy={down} r="1.1" />
             <circle class="stop" cx={across} cy={down} r="0.55" />
           </a>
@@ -84,7 +71,7 @@ const drawn = (playlist ? [playlist] : playlists).map((entry) => {
   }
 
   .stop {
-    fill: var(--orbit-ground, var(--ground));
+    fill: var(--ground);
     stroke: currentColor;
     stroke-width: 0.16;
     transform-box: fill-box;
@@ -100,7 +87,6 @@ const drawn = (playlist ? [playlist] : playlists).map((entry) => {
     fill: currentColor;
   }
 
-  .current .stop,
   .marked .stop {
     fill: var(--strong);
     transform: scale(2.2);

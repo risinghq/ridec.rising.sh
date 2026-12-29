@@ -106,7 +106,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
 
     display: grid;
     grid-template-areas: "form orbit" "told orbit";
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 84vh));
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(32vw, 56vh));
     grid-template-rows: 1fr 1fr;
     gap: 28px clamp(24px, 3vw, 56px);
     padding: clamp(24px, 3vw, 48px) var(--edge);
@@ -118,7 +118,7 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     container-type: inline-size;
     grid-area: form;
     align-self: end;
-    font-size: clamp(3rem, 1rem + 7.4vw, 8.5rem);
+    font-size: clamp(3rem, 1rem + 6vw, 6.5rem);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -377,10 +377,16 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
 
   @media (max-width: 860px) {
     .ask {
-      grid-template-areas: "form" "orbit" "told";
+      grid-template-areas: "form" "told";
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto;
       gap: 20px;
+    }
+
+    /* On a phone the results come first. The orbit repeats them. */
+    .orbit,
+    .caption {
+      display: none;
     }
 
     .talk {

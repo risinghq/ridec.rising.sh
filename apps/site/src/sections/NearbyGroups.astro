@@ -1,6 +1,5 @@
 ---
-import Button from "../components/Button.astro";
-import GroupTiles from "../components/GroupTiles.astro";
+import GroupList from "../components/GroupList.astro";
 import { groups, type Group } from "../data/groups";
 
 type Props = {
@@ -22,25 +21,18 @@ const nearby = groups
 
 <section aria-labelledby="cerca">
   <h2 id="cerca">Grupos parecidos</h2>
-  <GroupTiles groups={nearby} />
-  <div class="all">
-    <Button href="/grupos/">Ver los {groups.length} grupos</Button>
-  </div>
+  <GroupList groups={nearby} />
 </section>
 
 <style>
   section {
-    padding-bottom: var(--section);
+    padding: 0 var(--edge) var(--section);
   }
 
   h2 {
-    margin-bottom: 28px;
-    padding-inline: var(--edge);
-    font-size: var(--text-margin);
-  }
-
-  .all {
-    margin-top: 28px;
-    padding-inline: var(--edge);
+    margin-bottom: 20px;
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
 </style>

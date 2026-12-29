@@ -3,12 +3,11 @@ import type { Kind } from "../data/groups";
 
 type Props = {
   kind: Kind;
-  as?: "div" | "header" | "a";
-  href?: string;
   class?: string;
 };
 
-const { kind, as: Tag = "div", class: placed, ...rest } = Astro.props;
+/* The rest carries the mark that lets the section which places this style it. */
+const { kind, class: placed, ...rest } = Astro.props;
 
 const looks: Record<Kind, string> = {
   investigación: "dark",
@@ -17,9 +16,9 @@ const looks: Record<Kind, string> = {
 };
 ---
 
-<Tag class:list={["ground", looks[kind], placed]} {...rest}>
+<header class:list={["ground", looks[kind], placed]} {...rest}>
   <slot />
-</Tag>
+</header>
 
 <style>
   .ground {

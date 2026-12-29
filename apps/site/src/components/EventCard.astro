@@ -4,15 +4,14 @@ import { dateParts, datesOf, eventUrl, fileOf, placeOf, type Event } from "../da
 
 type Props = {
   event: Event;
-  class?: string;
 };
 
-const { event, class: placed, ...rest } = Astro.props;
+const { event } = Astro.props;
 const [photo] = event.photos;
 const { day, month } = dateParts(event);
 ---
 
-<a class:list={["card", placed]} href={eventUrl(event)} {...rest}>
+<a class="card" href={eventUrl(event)}>
   {photo ? (
     <Picture
       src={fileOf(event, photo)}
@@ -39,20 +38,13 @@ const { day, month } = dateParts(event);
 
 <style>
   .card {
-    --focus: var(--sheet);
-
-    display: flex;
-    flex-direction: column;
-    background: var(--band);
-    color: var(--sheet);
+    display: block;
     text-decoration: none;
   }
 
   .photo {
     display: block;
-    flex: 1;
     aspect-ratio: 16 / 9;
-    min-height: 0;
     overflow: hidden;
   }
 
@@ -66,7 +58,7 @@ const { day, month } = dateParts(event);
   .date {
     display: grid;
     align-content: center;
-    padding-inline: var(--edge);
+    padding-inline: 24px;
     background: var(--strong);
     color: var(--on-strong);
     font-size: clamp(3rem, 1rem + 7vw, 8rem);
@@ -77,28 +69,23 @@ const { day, month } = dateParts(event);
 
   .facts {
     display: grid;
-    gap: 12px;
-    padding: 24px var(--edge) 32px;
-    color: var(--sheet-soft);
+    gap: 6px;
+    margin-top: 16px;
+    color: var(--ink-soft);
     font-size: var(--text-small);
-    font-weight: 500;
   }
 
   .name {
-    color: var(--sheet);
-    font-size: var(--text-margin);
+    color: var(--ink);
+    font-size: var(--text-title);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   .card:hover .name {
+    color: var(--strong-deep);
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.12em;
-  }
-
-  .card:focus-visible {
-    outline-offset: -8px;
   }
 </style>

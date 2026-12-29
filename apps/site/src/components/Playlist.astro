@@ -1,7 +1,7 @@
 ---
 import { playlists, type Playlist } from "../data/playlists";
 import { duration, talkUrl, type Talk } from "../data/talks";
-import Cover from "./Cover.astro";
+import TalkRows from "./TalkRows.astro";
 
 type Props = {
   playlist: Playlist;
@@ -16,38 +16,57 @@ const next = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
 ---
 
 <nav class:list={["playlist", placed]} aria-labelledby="lista" {...rest}>
-  <h2 id="lista">{playlist.name}</h2>
+  <details open data-playlist-beside>
+    <summary>
+      <h2 id="lista">{playlist.name}</h2>
+      <span class="place">
+        Charla {place + 1} de {playlist.talks.length}, {duration(playlist.talks)} en total
+      </span>
+    </summary>
+    <TalkRows talks={playlist.talks} current={current} />
+  </details>
+
+  {/* On a phone the list lies between the video and what was said, so it starts closed.
+      It runs here, before the page is drawn, so nothing jumps. */}
+  <script is:inline>
+    if (matchMedia("(max-width: 960px)").matches)
+      document.querySelector("[data-playlist-beside]").open = false;
+  </script>
+
   <p>
-    Charla {place + 1} de {playlist.talks.length}, {duration(playlist.talks)} en total
+    <a href={talkUrl(next.talks[0])}>Después: {next.name}</a>
+    <a href="/charlas/">Todas las listas</a>
   </p>
-
-  <ol>
-    {playlist.talks.map((talk) => (
-      <li class:list={{ current: talk === current }}>
-        <a
-          href={`${talkUrl(talk)}#ver`}
-          data-talk={talk.id}
-          aria-current={talk === current ? "page" : undefined}
-        >
-          <Cover talk={talk} />
-          <span>
-            <span class="title">{talk.title}</span>
-            <span class="length">{duration([talk])}</span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ol>
-
-  <a class="onward" href={talkUrl(next.talks[0])}>
-    Después: {next.name}
-  </a>
 </nav>
 
 <style>
   .playlist {
-    /* How far the current talk reaches past the others. */
-    --reach: 12px;
+    /* It lies on the dark ground of the video. */
+    --ink-soft: var(--sheet-soft);
+    --rule: var(--rule-dark);
+  }
+
+  summary {
+    position: relative;
+    padding: 0 32px 16px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--ink-soft);
+    content: "+";
+  }
+
+  [open] > summary::after {
+    content: "−";
   }
 
   h2 {
@@ -56,69 +75,23 @@ const next = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
     line-height: 1.15;
   }
 
-  p {
-    margin-top: 4px;
-    color: var(--sheet-soft);
-    font-size: var(--text-small);
-  }
-
-  ol {
-    margin-top: 16px;
-    list-style: none;
-  }
-
-  /* No rule touches the current talk, since it is wider than the rules. */
-  li:not(.current) + li:not(.current) {
-    border-top: 1px solid var(--rule-dark);
-  }
-
-  li a {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-    padding-block: 10px;
-    text-decoration: none;
-  }
-
-  .title {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.25;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-
-  .length {
-    color: var(--sheet-soft);
-    font-size: 0.9375rem;
-  }
-
-  .watched .length::after {
-    content: ", vista";
-  }
-
-  li a:hover .title {
-    text-decoration: underline;
-  }
-
-  .current a {
-    margin-inline: calc(var(--reach) * -1);
-    padding-inline: var(--reach);
-    background: var(--strong);
-    color: var(--on-strong);
-  }
-
-  .current .length {
-    color: inherit;
-  }
-
-  .onward {
+  .place {
     display: block;
-    padding-block: 16px;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: 8px;
     font-size: var(--text-small);
     font-weight: 600;
+  }
+
+  p a {
+    padding-block: 10px;
   }
 </style>

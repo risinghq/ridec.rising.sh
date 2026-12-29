@@ -1,0 +1,87 @@
+---
+/** What else there is besides the groups: one talk to watch and the latest event. */
+
+import CoverToPlay from "../components/CoverToPlay.astro";
+import EventCard from "../components/EventCard.astro";
+import { events } from "../data/events";
+import { route } from "../data/playlists";
+import { talkUrl } from "../data/talks";
+
+const [talk] = route;
+---
+
+<div class="invitations">
+  <section aria-labelledby="charla">
+    <h2 id="charla">Mira una charla</h2>
+    <a class="talk" href={`${talkUrl(talk)}#ver`}>
+      <CoverToPlay talk={talk} />
+      <span class="title">{talk.title}</span>
+      <span class="facts">{talk.speaker}</span>
+    </a>
+    <a class="all" href="/charlas/">
+      Ver las {route.length} charlas
+    </a>
+  </section>
+
+  <section aria-labelledby="evento">
+    <h2 id="evento">Nos vemos en persona</h2>
+    <EventCard event={events[0]} />
+    <a class="all" href="/eventos/">
+      Ver los eventos
+    </a>
+  </section>
+</div>
+
+<style>
+  .invitations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 72px clamp(32px, 5vw, 88px);
+    padding: var(--section) var(--edge);
+  }
+
+  h2 {
+    margin-bottom: clamp(20px, 2vw, 32px);
+  }
+
+  .talk {
+    display: block;
+    text-decoration: none;
+  }
+
+  .title {
+    display: block;
+    margin-top: 16px;
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .talk:hover .title {
+    color: var(--strong-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .facts {
+    display: block;
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .all {
+    display: inline-block;
+    margin-top: 12px;
+    padding-block: 10px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .invitations {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -47,13 +47,14 @@ function readForm(form: HTMLFormElement): Choice {
 }
 
 function choose(form: HTMLFormElement, { subject, place }: Choice): void {
-  for (const radio of form.querySelectorAll<HTMLInputElement>(`[name=${SUBJECT}]`)) {
-    radio.checked = radio.value === subject;
-  }
+  select(form, SUBJECT, subject);
+  select(form, PLACE, place);
+}
 
-  const places = form.querySelector<HTMLSelectElement>(`[name=${PLACE}]`)!;
-  const isKnown = [...places.options].some((option) => option.value === place);
-  places.value = isKnown ? place : "";
+function select(form: HTMLFormElement, name: string, value: string): void {
+  const list = form.querySelector<HTMLSelectElement>(`[name=${name}]`)!;
+  const isKnown = [...list.options].some((option) => option.value === value);
+  list.value = isKnown ? value : "";
 }
 
 function apply(choice: Choice, form: HTMLFormElement, directory: HTMLElement): void {

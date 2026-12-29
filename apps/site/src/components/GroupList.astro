@@ -1,0 +1,80 @@
+---
+import { groupUrl, type Group } from "../data/groups";
+
+type Props = {
+  groups: Group[];
+  class?: string;
+};
+
+const { groups, class: placed, ...rest } = Astro.props;
+---
+
+<ul class={placed} {...rest}>
+  {groups.map((group) => (
+    <li
+      data-group
+      data-subjects={group.subjects.join("|")}
+      data-places={[group.university, group.city].filter(Boolean).join("|")}
+    >
+      <a href={groupUrl(group)}>
+        <span class="name">{group.name}</span>
+        <span class="about">{group.about}</span>
+        <span class="place">
+          {[group.university, group.city].filter(Boolean).join(", ") || "En línea"}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0 clamp(24px, 3vw, 48px);
+    list-style: none;
+  }
+
+  li {
+    border-top: 1px solid var(--rule);
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  a {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    height: 100%;
+    padding: 20px 0 28px;
+    text-decoration: none;
+  }
+
+  .name {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  a:hover .name {
+    color: var(--strong-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .about {
+    max-width: 42ch;
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .place {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+</style>
