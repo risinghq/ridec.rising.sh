@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { route } from "../data/playlists";
 import { talkUrl, year, type Talk } from "../data/talks";
 import { passagesOf } from "../data/transcripts";
+import { namedPages } from "./named";
 import { gapsOf, packPlaces, type Places } from "./packing";
 import {
   BLOCK_PASSAGES,
@@ -79,5 +80,5 @@ export function searchTable(): SearchTable {
   }));
 
   const starts = [...wordFiles.keys()].filter((name) => name.length <= START_LETTERS);
-  return { talks, common, words: `/palabras/${version}`, starts };
+  return { talks, pages: namedPages, common, words: `/palabras/${version}`, starts };
 }

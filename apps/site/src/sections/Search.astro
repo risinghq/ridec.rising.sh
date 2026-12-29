@@ -1,5 +1,6 @@
 ---
 import Button from "../components/Button.astro";
+import FoundPages from "../components/FoundPages.astro";
 import { route } from "../data/playlists";
 import { ORBIT_BOX } from "../lorenz/orbit";
 import { searchTable, spokenTalks } from "../search/table";
@@ -55,7 +56,9 @@ const table = JSON.stringify(searchTable()).replaceAll("<", "\\u003c");
     </div>
   </section>
 
-  <section class="results" aria-label="Lo que se dijo" data-results>
+  <section class="results" aria-label="Resultados" data-results>
+    <FoundPages />
+
     <template data-talk>
       <li class="talk">
         <div class="about">

@@ -12,8 +12,18 @@ export type SpokenTalk = {
   seconds: number;
 };
 
+/** The page of a group, an event or a person, found by what it is about. */
+export type NamedPage = {
+  url: string;
+  name: string;
+  facts: string;
+  /** The roots that find it, each one once. */
+  roots: string[];
+};
+
 export type SearchTable = {
   talks: SpokenTalk[];
+  pages: NamedPage[];
   /** Roots said so often that they tell nothing apart, except inside a phrase. */
   common: string[];
   /** The folder with the word files. */

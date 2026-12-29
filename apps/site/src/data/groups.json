@@ -76,11 +76,8 @@
     ],
     "join": "Puede entrar cualquier persona con interés, tiempo y ganas de ayudar, sea cual sea su carrera. Los integrantes antiguos enseñan a manejar los telescopios.",
     "channels": [
-      {
-        "name": "Facebook",
-        "url": "https://www.facebook.com/ATA-Agrupaci%C3%B3n-Trujillana-de-Astronom%C3%ADa-785870821462946"
-      },
-      { "name": "Instagram", "url": "https://www.instagram.com/ata_trujillo/" }
+      { "name": "Facebook", "url": "https://www.facebook.com/ata.astronomia" },
+      { "name": "Instagram", "url": "https://www.instagram.com/ata.astronomia/" }
     ],
     "talk": "ZADsj38BPEQ",
     "asOf": "2020-10",
@@ -158,7 +155,12 @@
     "people": [{ "name": "Nahuel Monteblanco", "role": "Coordinación general" }],
     "join": "Cualquier persona puede inscribirse en el mapa. Para ser voluntario o representante, escribe al equipo.",
     "looksFor": "Voluntarios, representantes en otros países y universidades de regiones que quieran organizar charlas.",
-    "channels": [{ "name": "cientificos.pe", "url": "https://www.cientificos.pe/" }],
+    "channels": [
+      { "name": "Facebook", "url": "https://www.facebook.com/cientificospe" },
+      { "name": "Instagram", "url": "https://www.instagram.com/cientificos.pe/" },
+      { "name": "YouTube", "url": "https://www.youtube.com/channel/UCFXfRSgUSYSizLY30ATgl_Q" },
+      { "name": "cientificos.pe", "url": "https://www.cientificos.pe/" }
+    ],
     "talk": "CI8BOSS8rUE",
     "asOf": "2021-01",
     "checkedBy": "entrevista"

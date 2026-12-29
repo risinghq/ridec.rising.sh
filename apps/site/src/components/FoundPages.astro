@@ -1,0 +1,87 @@
+---
+import Button from "./Button.astro";
+---
+
+{/* The script fills it with the groups, events and people that fit a search. */}
+<section class="found" aria-labelledby="paginas" data-pages hidden>
+  <template data-page>
+    <li>
+      <a>
+        <span class="name" data-name></span>
+        <span class="facts" data-facts></span>
+      </a>
+    </li>
+  </template>
+
+  <h2 id="paginas">Grupos, eventos y personas</h2>
+  <div>
+    <ul data-page-list></ul>
+    <Button class="more" type="button" data-more-pages hidden />
+  </div>
+</section>
+
+<style>
+  .found {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    gap: 16px var(--reading-gap);
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+
+  .found[hidden] {
+    display: none;
+  }
+
+  h2 {
+    padding-top: 16px;
+    font-size: var(--text-title);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  ul {
+    max-width: calc(5rem + var(--reading));
+    border-top: 2px solid var(--ink);
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: baseline;
+    gap: 2px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  a:hover .name {
+    color: var(--strong-deep);
+    text-decoration: underline;
+  }
+
+  .facts {
+    color: var(--ink-soft);
+  }
+
+  .more {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .found {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
