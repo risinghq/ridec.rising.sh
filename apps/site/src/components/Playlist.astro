@@ -1,8 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import { playlists, type Playlist } from "../data/playlists";
-import { posterOf } from "../data/posters";
 import { duration, talkUrl, type Talk } from "../data/talks";
+import Cover from "./Cover.astro";
 
 type Props = {
   playlist: Playlist;
@@ -30,7 +29,7 @@ const next = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
           data-talk={talk.id}
           aria-current={talk === current ? "page" : undefined}
         >
-          <Image src={posterOf(talk)} alt="" width={128} densities={[1, 2]} />
+          <Cover talk={talk} />
           <span>
             <span class="title">{talk.title}</span>
             <span class="length">{duration([talk])}</span>
@@ -80,12 +79,6 @@ const next = playlists[(playlists.indexOf(playlist) + 1) % playlists.length];
     gap: 14px;
     padding-block: 10px;
     text-decoration: none;
-  }
-
-  img {
-    display: block;
-    width: 112px;
-    height: auto;
   }
 
   .title {

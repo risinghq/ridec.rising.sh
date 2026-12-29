@@ -1,0 +1,74 @@
+---
+import { lookOf } from "../covers/looks";
+import { duration, type Talk } from "../data/talks";
+import Cover from "./Cover.astro";
+
+/** Goes inside the link that plays the talk. The player changes the words of `data-label`. */
+type Props = {
+  talk: Talk;
+  /** The largest thing on the page, so the browser gets it first. */
+  isMain?: boolean;
+};
+
+const { talk, isMain = false } = Astro.props;
+const { line, onLine } = lookOf(talk);
+---
+
+<span class="frame">
+  <Cover talk={talk} loading={isMain ? "eager" : "lazy"} fetchpriority={isMain ? "high" : "auto"} />
+  <span class="badge" style={{ "--badge": line, "--on-badge": onLine }}>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M6 3.5v17L20.5 12z"></path>
+    </svg>
+    <span class="label" data-label>
+      Ver la charla
+    </span>
+    <span class="time">{duration([talk])}</span>
+  </span>
+</span>
+
+<style>
+  .frame {
+    position: relative;
+    display: block;
+  }
+
+  /* In the colours of the orbit, which stand out on every cover. */
+  .badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(14px, 1.4vw, 18px) 28px clamp(14px, 1.4vw, 18px) 22px;
+    background: var(--badge);
+    color: var(--on-badge);
+    line-height: 1.2;
+  }
+
+  @media (max-width: 560px) {
+    .badge {
+      gap: 8px;
+      padding: 10px 16px 10px 12px;
+      font-size: var(--text-small);
+    }
+  }
+
+  path {
+    fill: currentColor;
+  }
+
+  .label {
+    font-weight: 700;
+  }
+
+  .time {
+    font-weight: 500;
+  }
+
+  :global(a:hover) > .frame .label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

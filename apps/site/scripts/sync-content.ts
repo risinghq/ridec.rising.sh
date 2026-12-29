@@ -3,7 +3,6 @@ import { $ } from "bun";
 import { existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Picture, Published } from "../../editor/src/published";
-import { addMissingPosters } from "./posters";
 
 const data = join(import.meta.dirname, "../src/data");
 const articles = join(import.meta.dirname, "../src/articles");
@@ -70,7 +69,6 @@ writeRecords("talks.json", published.talks);
 writeRecords("people.json", published.people);
 writeRecords("playlists.json", published.playlists);
 await writePictures(published.pictures, editor);
-await addMissingPosters(published.talks.map((talk) => checkName(talk.id, /^[\w-]{11}$/)));
 writeArticles(published.articles);
 await $`bunx oxfmt ${data} ${articles}`.quiet();
 

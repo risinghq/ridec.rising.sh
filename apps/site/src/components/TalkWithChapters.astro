@@ -1,10 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import { chaptersOf } from "../data/chapters";
-import { posterOf } from "../data/posters";
-import { duration, talkUrl, type Talk } from "../data/talks";
+import { talkUrl, type Talk } from "../data/talks";
 import { clock } from "../search/moment";
-import PlayBadge from "./PlayBadge.astro";
+import CoverToPlay from "./CoverToPlay.astro";
 
 type Props = {
   talk: Talk;
@@ -16,13 +14,7 @@ const chapters = chaptersOf(talk);
 
 <article>
   <a class="talk" href={`${talkUrl(talk)}#ver`}>
-    <Image
-      src={posterOf(talk)}
-      alt=""
-      widths={[480, 720, 960]}
-      sizes="(max-width: 860px) 100vw, 58vw"
-    />
-    <PlayBadge>Ver la charla, {duration([talk])}</PlayBadge>
+    <CoverToPlay talk={talk} />
     <span class="title">{talk.title}</span>
   </a>
 
@@ -44,16 +36,6 @@ const chapters = chaptersOf(talk);
   .talk {
     display: block;
     text-decoration: none;
-  }
-
-  .talk:hover {
-    --badge: var(--strong-light);
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   .title {

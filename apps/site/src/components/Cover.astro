@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { COVER_HEIGHT, COVER_WIDTH, coverAddress } from "../covers/cover";
+import type { Talk } from "../data/talks";
+
+type Props = HTMLAttributes<"img"> & {
+  /** Its title must stand beside the cover, which has no words. */
+  talk: Talk;
+};
+
+const { talk, class: placed, ...rest } = Astro.props;
+---
+
+<img
+  class={placed}
+  src={coverAddress(talk)}
+  alt=""
+  width={COVER_WIDTH}
+  height={COVER_HEIGHT}
+  loading="lazy"
+  decoding="async"
+  {...rest}
+/>
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

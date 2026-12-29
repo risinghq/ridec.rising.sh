@@ -1,9 +1,7 @@
 ---
-import { Image } from "astro:assets";
-import PlayBadge from "../components/PlayBadge.astro";
+import CoverToPlay from "../components/CoverToPlay.astro";
 import { playlists, route } from "../data/playlists";
-import { posterOf } from "../data/posters";
-import { duration, talkUrl } from "../data/talks";
+import { talkUrl } from "../data/talks";
 
 const first = route[0];
 ---
@@ -13,13 +11,7 @@ const first = route[0];
 
   <div class="columns">
     <a class="first" href={`${talkUrl(first)}#ver`}>
-      <Image
-        src={posterOf(first)}
-        alt=""
-        widths={[480, 720, 960]}
-        sizes="(max-width: 860px) 100vw, 58vw"
-      />
-      <PlayBadge>Ver la charla, {duration([first])}</PlayBadge>
+      <CoverToPlay talk={first} />
       <span class="title">{first.title}</span>
       <span class="facts">{first.speaker}</span>
     </a>
@@ -57,16 +49,6 @@ const first = route[0];
     display: block;
     align-self: start;
     text-decoration: none;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .first:hover {
-    --badge: var(--strong-light);
   }
 
   .title {
