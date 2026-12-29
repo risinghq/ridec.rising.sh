@@ -3,10 +3,10 @@ import "../../../site/src/layouts/tokens.css";
 import "../../../site/src/layouts/base.css";
 import Button from "../../../site/src/components/Button.astro";
 import { collectPublished } from "../collect";
-import Problems from "../Problems.astro";
+import Pending from "../Pending.astro";
 import { SITE } from "../site";
 
-const { problems } = await collectPublished();
+const { problems, toConfirm } = await collectPublished();
 ---
 
 <!doctype html>
@@ -24,7 +24,14 @@ const { problems } = await collectPublished();
         Lo que publiques aquí sale en <a href={SITE}>{new URL(SITE).host}</a> en menos de una hora.
       </p>
       <Button href="/_emdash/admin">Entrar al editor</Button>
-      <Problems problems={problems} />
+      <Pending title="Por corregir" items={problems} />
+      <Pending title="Por confirmar con el grupo" items={toConfirm}>
+        <p>
+          Lo que buscan estos grupos no sale en el sitio, porque lo dijeron hace más de un año o no
+          sabemos cuándo. Pregúntales si los datos de su ficha siguen al día y corrige lo que haya
+          cambiado. Luego pon la fecha de su respuesta y elige «grupo» como origen de los datos.
+        </p>
+      </Pending>
     </main>
   </body>
 </html>

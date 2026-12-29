@@ -164,11 +164,12 @@ function placeTalks(talks: TalkRecord[], playlists: PlaylistRecord[], problems: 
 
 export async function collectPublished(): Promise<Published> {
   const problems: string[] = [];
+  const toConfirm: string[] = [];
   const people = await collectPeople();
   const { talks, playlists } = placeTalks(await collectTalks(), await collectPlaylists(), problems);
   const shownTalks = new Set(talks.map((talk) => talk.id));
 
-  const groups = await collectGroups(shownTalks);
+  const groups = await collectGroups(shownTalks, toConfirm);
   const shownGroups = new Set(groups.map((group) => group.slug));
   const { events, photos } = await collectEvents(shownTalks, shownGroups, problems);
 
@@ -188,5 +189,6 @@ export async function collectPublished(): Promise<Published> {
     articles: articles.map(({ slug, markdown }) => ({ slug, markdown })),
     pictures: [...pictures.values()],
     problems,
+    toConfirm: toConfirm.sort((a, b) => a.localeCompare(b, "es")),
   };
 }

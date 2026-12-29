@@ -64,4 +64,6 @@ export type Published = {
   pictures: Picture[];
   /** What stays out of the site, and why, in Spanish. */
   problems: string[];
+  /** Groups that said what they look for over a year ago, or nobody knows when. It stays out too. */
+  toConfirm: string[];
 };
