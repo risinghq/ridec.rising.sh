@@ -14,7 +14,7 @@ export default defineConfig({
     // Beside the database, in the eastern United States: one page asks it many questions in turn.
     placement: { mode: "targeted", region: "aws:us-east-1" },
     // The links that sign people in carry their key in the query string.
-    observability: { redactQueryString: true, logs: { enabled: true } },
+    observability: { enabled: true, redactQueryString: true, issues: { enabled: true } },
     triggers: [triggers.scheduled({ schedule: "* * * * *" })],
     env: {
       // Passkeys only work on this address: changing it locks out every account.
