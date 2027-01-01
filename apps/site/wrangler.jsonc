@@ -3,6 +3,11 @@
   "name": "ridec",
   "main": "./src/worker.ts",
   "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "issues": { "enabled": true }
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
